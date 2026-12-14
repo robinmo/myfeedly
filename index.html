@@ -11,27 +11,22 @@
     <link rel="alternate" type="application/rss+xml" title="osmos::feed" href="feed.atom" />
     <link href="index.css?v1.14.4" rel="stylesheet" />
     <style>
-  /* 1. 直接覆盖 osmosfeed 官方浅色配色变量，绝对安全不破坏布局 */
   :root {
-    --base00: #ffffff; /* 网页主背景：纯白 */
-    --base01: #f6f8fa; /* 卡片/输入框背景：浅灰 */
-    --base02: #e1e4e8; /* 边框分割线 */
-    --base03: #6a737d; /* 次要信息（时间、来源） */
-    --base04: #444d56; /* 摘要正文 */
-    --base05: #24292e; /* 主标题文字 */
-    --base06: #1b1f23;
-    --base07: #000000;
-    --base08: #2bb24c; /* Feedly 标志性翠绿色 */
-    --base0D: #2bb24c; /* 链接与交互高亮色 */
+    --base00: #ffffff;
+    --base01: #f6f8fa;
+    --base02: #e1e4e8;
+    --base03: #6a737d;
+    --base04: #444d56;
+    --base05: #24292e;
+    --base08: #2bb24c;
+    --base0D: #2bb24c;
   }
 
-  /* 2. 优化整体字体与阅读宽度的舒适度 */
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
     line-height: 1.6 !important;
   }
 
-  /* 3. 顶部订阅源快捷筛选胶囊栏 */
   #feed-filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -66,7 +61,24 @@
 
 <script>
   window.addEventListener("DOMContentLoaded", () => {
-    // 自动识别 osmosfeed 渲染出的所有文章条目
+    // 1. 拦截所有外部文章标题的点击，改为触发 osmosfeed 自带的站内全文弹窗
+    document.body.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href^='http']");
+      // 排除弹窗内部的正文链接，只拦截列表里的文章标题链接
+      if (link && !link.closest("dialog")) {
+        const card = link.closest("article, li, .article-item");
+        if (card) {
+          // 查找该文章卡片内负责触发站内阅读的按钮或摘要区域
+          const readerTrigger = card.querySelector("button, [data-action='read'], summary, p");
+          if (readerTrigger) {
+            e.preventDefault(); // 阻止跳转原网站
+            readerTrigger.click(); // 触发站内弹窗阅读
+          }
+        }
+      }
+    });
+
+    // 2. 生成顶部订阅源筛选胶囊栏
     const items = Array.from(document.querySelectorAll("li, article, .article-item")).filter(el => {
       return el.querySelector("a[href^='http']") && el.innerText.trim().length > 15;
     });
@@ -84,7 +96,6 @@
       sourceMap.set(host, (sourceMap.get(host) || 0) + 1);
     });
 
-    // 在第一篇文章上方插入清爽的胶囊筛选栏
     const bar = document.createElement("div");
     bar.id = "feed-filter-bar";
 
@@ -107,7 +118,6 @@
       bar.appendChild(createPill(host, count, host));
     });
 
-    // 将筛选栏安全地插入到列表容器最前方
     const container = items[0].parentElement;
     if (container) {
       container.parentElement.insertBefore(bar, container);
@@ -256,8 +266,8 @@
       </section>
 
     <footer>
-      <a class="footer-link" href="https://github.com/robinmo/myfeedly/actions/runs/49255154309">
-        <time id="build-timestamp" datetime="2026-12-14T09:32:51.792Z">2026-12-14T09:32:51.792Z</time>
+      <a class="footer-link" href="https://github.com/robinmo/myfeedly/actions/runs/49256103308">
+        <time id="build-timestamp" datetime="2026-12-14T09:38:14.896Z">2026-12-14T09:38:14.896Z</time>
       </a>
       <a class="footer-link" href="https://github.com/osmoscraft/osmosfeed">osmosfeed 1.15.1</a>
     </footer>
