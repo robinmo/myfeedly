@@ -2,351 +2,38 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://robinmo.github.io/myfeedly/index.html</id>
     <title>osmos::feed</title>
-    <updated>2026-12-14T09:24:21.656Z</updated>
+    <updated>2026-12-14T09:32:51.810Z</updated>
     <generator>osmosfeed 1.15.1</generator>
     <link rel="alternate" href="https://robinmo.github.io/myfeedly/index.html"/>
     <link rel="self" href="https://robinmo.github.io/myfeedly/feed.atom"/>
     <entry>
-        <title type="html"><![CDATA[Weight Space Programming Explained]]></title>
-        <id>6b1c2d8c4c030a962e79ea46</id>
-        <link href="https://www.freecodecamp.org/news/weight-space-programming-explained/"/>
-        <updated>2026-12-11T17:06:20.000Z</updated>
-        <summary type="html"><![CDATA[On November 2, 2026, 4 researchers at MIT CSAIL published a blog post with a bold title: "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights". This title is hard]]></summary>
+        <title type="html"><![CDATA[科技爱好者周刊（第 423 期）：密码学发生了什么事]]></title>
+        <id>http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html</id>
+        <link href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html"/>
+        <updated>2026-12-10T23:55:00.000Z</updated>
+        <summary type="html"><![CDATA[这里记录每周值得分享的科技内容，周五发布。...]]></summary>
         <author>
-            <name>ishaan gupta</name>
+            <name>阮一峰的网络日志</name>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Styling <audio> and <video> with CSS]]></title>
-        <id>https://css-tricks.com/?p=398648</id>
-        <link href="https://css-tricks.com/styling-audio-video-css/"/>
-        <updated>2026-12-11T14:41:32.000Z</updated>
-        <summary type="html"><![CDATA[We style our images with CSS, obviously. But what about styling videos? Or audio? Declan Chidlow dives into the tricky terrain that is styling audio and video in CSS.
-Styling <audio> and <video> with CSS originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
+        <title type="html"><![CDATA[科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI]]></title>
+        <id>http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html</id>
+        <link href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html"/>
+        <updated>2026-12-04T00:08:05.000Z</updated>
+        <summary type="html"><![CDATA[这里记录每周值得分享的科技内容，周五发布。...]]></summary>
         <author>
-            <name>Declan Chidlow</name>
+            <name>阮一峰的网络日志</name>
         </author>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences]]></title>
-        <id>https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/</id>
-        <link href="https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/"/>
-        <updated>2026-12-11T08:00:00.000Z</updated>
-        <summary type="html"><![CDATA[UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave. From skeuomorphism and flat design to neumorphism, glassmorphism, and Apple’s Liquid Glass, explore where different styles work best and how to combine their strengths to make interfaces more engaging and accessible.]]></summary>
+        <title type="html"><![CDATA[科技爱好者周刊（第 421 期）：AI 的疯狂造富]]></title>
+        <id>http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html</id>
+        <link href="http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html"/>
+        <updated>2026-11-27T00:10:30.000Z</updated>
+        <summary type="html"><![CDATA[这里记录每周值得分享的科技内容，周五发布。...]]></summary>
         <author>
-            <name>hello@smashingmagazine.com (Soumyo Chaki)</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[::highlight()]]></title>
-        <id>https://css-tricks.com/?page_id=394722</id>
-        <link href="https://css-tricks.com/almanac/pseudo-selectors/h/highlight/"/>
-        <updated>2026-12-10T15:11:28.000Z</updated>
-        <summary type="html"><![CDATA[The ::highlight() pseudo-element applies custom highlighting styles to specific text or text fragments on the page.
-::highlight() originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Sunkanmi Fafowora</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Build AI Agents from Scratch with JavaScript]]></title>
-        <id>6b1992efc43d132532901243</id>
-        <link href="https://www.freecodecamp.org/news/build-ai-agents-from-scratch-with-javascript/"/>
-        <updated>2026-12-09T17:42:07.000Z</updated>
-        <summary type="html"><![CDATA[An AI agent is a model that can request actions, plus your code, which runs those actions in a loop until the task is done. In this course, that loop is written by hand with the OpenAI API and no fram]]></summary>
-        <author>
-            <name>Beau Carnes</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[7 CSS Features I Use For Writing Concise Code]]></title>
-        <id>https://css-tricks.com/?p=396696</id>
-        <link href="https://css-tricks.com/7-css-features-for-concise-code/"/>
-        <updated>2026-12-09T15:05:36.000Z</updated>
-        <summary type="html"><![CDATA[A few modern CSS rules — or at least modern ways of using existing ones — I have found that make my CSS cleaner and more concise in 2026 than previous approaches I’ve relied on in the past.
-7 CSS Features I Use For Writing Concise Code originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Preethi</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Meet Maturing Design Systems, A Brand-New Smashing Book]]></title>
-        <id>https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/</id>
-        <link href="https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/"/>
-        <updated>2026-12-09T11:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability. Pre-order the print edition or get the eBook right away.]]></summary>
-        <author>
-            <name>hello@smashingmagazine.com (Cosima Mielke)</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How to Manage Context for Long-Running AI Agents]]></title>
-        <id>6b1855f7be1b12ad83f67867</id>
-        <link href="https://www.freecodecamp.org/news/how-to-manage-context-for-long-running-ai-agents/"/>
-        <updated>2026-12-08T19:09:42.000Z</updated>
-        <summary type="html"><![CDATA[If your agent has ever forgotten one of your earlier requirements, then you'll know how much of a pain it is to have to repeat yourself. You could just paste the instruction back into the chat to remi]]></summary>
-        <author>
-            <name>Dami Oshun</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Material and Cupertino Decoupling in Flutter: How to Migrate Without Breaking Your Dependencies]]></title>
-        <id>6b1855a920b23b157a1df3bf</id>
-        <link href="https://www.freecodecamp.org/news/material-and-cupertino-decoupling-in-flutter-migrate-without-breaking-dependencies/"/>
-        <updated>2026-12-08T19:08:25.000Z</updated>
-        <summary type="html"><![CDATA[Every Flutter app I have written starts the same way. The first import in almost every file is import 'package:flutter/material.dart';, and I've never thought twice about it. Then the Flutter team ann]]></summary>
-        <author>
-            <name>Gidudu Nicholas</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How to Debug Scroll-Driven Animations with Chrome DevTools AI assistance]]></title>
-        <id>6b1854af2d49eaf3aac6cbbf</id>
-        <link href="https://www.freecodecamp.org/news/how-to-debug-scroll-driven-animations-with-chrome-devtools-ai-assistance/"/>
-        <updated>2026-12-08T19:04:15.000Z</updated>
-        <summary type="html"><![CDATA[As a web developer, you've likely been asked if you can make certain elements animate as users scroll your website. In the past, you would normally use a JavaScript library to do this. But now you can]]></summary>
-        <author>
-            <name>Ophy Boamah</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How to Build an Agentic Home Network Security System with A2A, A2UI, Flutter, Serverpod 4 and Antigravity]]></title>
-        <id>6b185418846a264a743b33c2</id>
-        <link href="https://www.freecodecamp.org/news/how-to-build-an-agentic-home-network-security-system/"/>
-        <updated>2026-12-08T19:01:44.000Z</updated>
-        <summary type="html"><![CDATA[If you find it hard to imagine that you can build and deploy a full-stack app in 10 minutes with a working back-end, then this tutorial is for you. Here, we'll work through a practical example and bui]]></summary>
-        <author>
-            <name>Anna Muzykina</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How to Build a Job Search Engine with PostgreSQL and pgvector]]></title>
-        <id>6b1842222961247607cd089b</id>
-        <link href="https://www.freecodecamp.org/news/build-job-search-engine-postgresql-pgvector/"/>
-        <updated>2026-12-08T17:45:06.000Z</updated>
-        <summary type="html"><![CDATA[Job boards allow you to search through their listings for a role that you like and want to apply for. They often do this with a plain old keyword search or the relatively new vector (semantic) search.]]></summary>
-        <author>
-            <name>Chidera Humphrey</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[What’s !important Newsletter #23]]></title>
-        <id>https://css-tricks.com/?post_type=newsletters&amp;p=398903</id>
-        <link href="https://css-tricks.com/newsletter/whats-important-23/"/>
-        <updated>2026-12-08T14:45:43.000Z</updated>
-        <summary type="html"><![CDATA[Here’s Kevin Powell saying something positive about vibe coding as a pathway to learning how to code, which is nice given how divisive AI is, especially in our industry. It’s also nice to see that vibe coding doesn’t necessarily suppress the desire to learn how to code, a stance that’s slightly more hopeful than others. And Kevin’s right, there have been many different pathways to learning how to code over the years, and this is just another one. Mine was Myspace. Anyway, regardless of what your front-end learning path looks like, this issue of What’s !important is pretty stacked and definitely for you!
-What’s !important Newsletter #23 originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Geoff Graham</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How To Make Your Design System Documentation AI-Ready]]></title>
-        <id>https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/</id>
-        <link href="https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"/>
-        <updated>2026-12-08T10:00:00.000Z</updated>
-        <summary type="html"><![CDATA[What happens when AI agents read your design system documentation? Drawing on around 1,000 agent runs, Luke Murphy shows what agents do with your docs, where they fall over, and what you can change on the page.]]></summary>
-        <author>
-            <name>hello@smashingmagazine.com (Luke Murphy)</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How to Build a Container Runtime in Go]]></title>
-        <id>6b1738fad14f0ce59994ecc5</id>
-        <link href="https://www.freecodecamp.org/news/how-to-build-a-container-runtime-in-go/"/>
-        <updated>2026-12-07T22:53:45.000Z</updated>
-        <summary type="html"><![CDATA[When you run docker run alpine sh, it feels like you just booted into a tiny virtual machine. You get a new hostname, a new filesystem, the shell is PID 1, and the rest of your system seems to have di]]></summary>
-        <author>
-            <name>Karan Pratap Singh</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Let’s Create random() CSS Shapes]]></title>
-        <id>https://css-tricks.com/?p=398876</id>
-        <link href="https://css-tricks.com/random-css-shapes/"/>
-        <updated>2026-12-07T15:08:32.000Z</updated>
-        <summary type="html"><![CDATA[In case you missed it, we got a new random()! Follow along to master this new CSS feature while creating cool shapes!
-Let’s Create random() CSS Shapes originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Temani Afif</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[How to Build a Retro Dashboard with WebDataRocks, Highcharts, and Pure CSS]]></title>
-        <id>6b16c8faf6b7d6fe39c7f860</id>
-        <link href="https://www.freecodecamp.org/news/how-to-build-a-retro-dashboard-with-webdatarocks-highcharts-and-pure-css/"/>
-        <updated>2026-12-07T14:55:53.000Z</updated>
-        <summary type="html"><![CDATA[Hi! I'm Daria, and I'm back with another data visualization pet project. In my previous tutorial, I built a university ranking dashboard that you can check out here. This time, I wanted to try somethi]]></summary>
-        <author>
-            <name>Daria Filozop</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[What Changed in DMARC in 2026? How to Update Your Records for RFC 9989]]></title>
-        <id>6b16c80352129e28ee2b8462</id>
-        <link href="https://www.freecodecamp.org/news/dmarc-rfc-9989-changes/"/>
-        <updated>2026-12-07T14:51:47.000Z</updated>
-        <summary type="html"><![CDATA[If you own a domain that sends email, whether it's for a company, an app that sends password resets and receipts, or a personal website, DMARC is one way to keep email that pretends to come from your]]></summary>
-        <author>
-            <name>Furqan Ashraf</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Strings in text-overflow: A Win for Truncated Text!]]></title>
-        <id>https://css-tricks.com/?p=398723</id>
-        <link href="https://css-tricks.com/css-text-overflow-strings/"/>
-        <updated>2026-12-04T14:58:11.000Z</updated>
-        <summary type="html"><![CDATA[What does text-overflow: <string> do, exactly? Well, text-overflow: ellipsis adds an ellipsis (…) to the end of the line box, replacing however many characters it takes up. 
-Strings in text-overflow: A Win for Truncated Text! originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Daniel Schwarz</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[translate3d()]]></title>
-        <id>https://css-tricks.com/?page_id=394943</id>
-        <link href="https://css-tricks.com/almanac/functions/t/translate3d/"/>
-        <updated>2026-12-03T16:26:16.000Z</updated>
-        <summary type="html"><![CDATA[The translate3d() transform function moves an element in a three-dimensional space along the x, y, and z axes.
-translate3d() originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Gabriel Shoyombo</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Expanded Font Fallbacks]]></title>
-        <id>https://css-tricks.com/?p=396152</id>
-        <link href="https://css-tricks.com/expanded-font-fallbacks/"/>
-        <updated>2026-12-02T15:03:43.000Z</updated>
-        <summary type="html"><![CDATA[I’m replacing the heading font in a project with a new variable file. Easy enough to register the new font with @font-face right?
-@font-face {
-  font-family: "NewFont";
-  src: url("./fonts/NewFont-Variable.woff2") format("woff2") tech(variations);
-  font-display: swap;
-  font-weight: 200 700;
-}
-It’s declared on …
-Expanded Font Fallbacks originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Geoff Graham</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[alpha()]]></title>
-        <id>https://css-tricks.com/?page_id=398844</id>
-        <link href="https://css-tricks.com/almanac/functions/a/alpha/"/>
-        <updated>2026-12-01T17:39:54.000Z</updated>
-        <summary type="html"><![CDATA[The CSS alpha() function takes a relative color and adds transparency to it.
-alpha() originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Geoff Graham</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes]]></title>
-        <id>https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/</id>
-        <link href="https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/"/>
-        <updated>2026-12-01T10:00:00.000Z</updated>
-        <summary type="html"><![CDATA[A practical cross-browser testing checklist covers what to test, how to automate those checks, and what teams have learned from running them on every release.]]></summary>
-        <author>
-            <name>hello@smashingmagazine.com (Naima Nasrullah)</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[CSS timeline-scope: One Scroll, Multiple Carousels]]></title>
-        <id>https://css-tricks.com/?p=395601</id>
-        <link href="https://css-tricks.com/css-timeline-scope-multiple-carousels/"/>
-        <updated>2026-11-30T14:51:09.000Z</updated>
-        <summary type="html"><![CDATA[When an element tracks a timeline, like a scroll timeline or view timeline, that timeline can drive an animation in any of the parent element’s children or descendants because they’re all in scope. One scroll, many elements.
-CSS timeline-scope: One Scroll, Multiple Carousels originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Preethi</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[A Little Magic In December’s Hustle (2026 Wallpapers Edition)]]></title>
-        <id>https://smashingmagazine.com/2026/11/desktop-wallpaper-calendars-december-2026/</id>
-        <link href="https://smashingmagazine.com/2026/11/desktop-wallpaper-calendars-december-2026/"/>
-        <updated>2026-11-30T10:00:00.000Z</updated>
-        <summary type="html"><![CDATA[With December just around the corner, how about some new desktop wallpapers to welcome the last month of the year — and the holiday season, if you’re celebrating? Our latest collection has got you covered. Enjoy!]]></summary>
-        <author>
-            <name>hello@smashingmagazine.com (Cosima Mielke)</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Using light-dark() without getting caught out]]></title>
-        <id>https://css-tricks.com/?p=398761</id>
-        <link href="https://css-tricks.com/using-light-dark-without-getting-caught-out/"/>
-        <updated>2026-11-27T16:01:31.000Z</updated>
-        <summary type="html"><![CDATA[I honestly hadn't thought about "getting caught" by light-dark() — particularly when leaning heavily on it for this site — but Martin Underhill explains the user and rendering considerations, making me reflect on my choices as well.
-Using light-dark() without getting caught out originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Geoff Graham</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[RSS Club: Preview Art-Directed Scrollytelling Article]]></title>
-        <id>https://css-tricks.com/?p=398743</id>
-        <link href="https://css-tricks.com/rss-club-preview-art-directed-scrollytelling-article/"/>
-        <updated>2026-11-25T15:32:42.000Z</updated>
-        <summary type="html"><![CDATA[Hey folks! I’m just so dang excited about this little project I’m working on with long-time author Lee Meyer that I had to share it with you before it goes out.
-We’re going full 2013-meets-2026 with an art-directed piece that …
-RSS Club: Preview Art-Directed Scrollytelling Article originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Geoff Graham</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Style Queries as Conditional Modifiers]]></title>
-        <id>https://css-tricks.com/?p=398126</id>
-        <link href="https://css-tricks.com/css-style-queries-as-conditional-modifiers/"/>
-        <updated>2026-11-25T14:06:34.000Z</updated>
-        <summary type="html"><![CDATA[Where style queries shine is when the condition and the styles need to live in different places, or when one condition needs to affect several things at once: components that keep working, and adapt sensibly, no matter where they end up.
-Style Queries as Conditional Modifiers originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Kevin Powell</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[What’s !important Newsletter #22]]></title>
-        <id>https://css-tricks.com/?post_type=newsletters&amp;p=398637</id>
-        <link href="https://css-tricks.com/newsletter/whats-important-22/"/>
-        <updated>2026-11-23T19:33:31.000Z</updated>
-        <summary type="html"><![CDATA[Black Friday. Not a happy-sounding name, but…deals, you know? Geoff already put a Black Friday 2026 Deals post together almost two weeks ago, but I always do a last-minute sweep for things to put in the newsletter, so before we get into it, I’ll link to a few deals that I saw while scanning my go-to blogs. Enjoy!
-What’s !important Newsletter #22 originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Geoff Graham</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Using Fallbacks for a Robust Front-End]]></title>
-        <id>https://css-tricks.com/?p=396490</id>
-        <link href="https://css-tricks.com/using-frontend-fallbacks/"/>
-        <updated>2026-11-23T14:21:44.000Z</updated>
-        <summary type="html"><![CDATA[It’s important to use fallbacks to build a robust front end, either to quietly and discreetly avoid the error or to communicate it to our users.
-Using Fallbacks for a Robust Front-End originally handwritten and published with love on CSS-Tricks. You should really get the newsletter as well.]]></summary>
-        <author>
-            <name>Steve Frenzel</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Meet AI 2027 Conference (Dec 1)]]></title>
-        <id>https://smashingmagazine.com/2026/11/online-smashingconf-ai-2027/</id>
-        <link href="https://smashingmagazine.com/2026/11/online-smashingconf-ai-2027/"/>
-        <updated>2026-11-17T12:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Roll up your sleeves! Meet shiny new [AI 2027 Conference](https://smashingconf.com/ai-2027-conference), a friendly online conference on AI-ready design systems, AI + Figma and AI design patterns. What to expect in 2027 and where teams are getting AI right. [Jump to tickets.](https://smashingconf.com/ai-2027-conference/registration)]]></summary>
-        <author>
-            <name>hello@smashingmagazine.com (Iris Lješnjanin)</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[AI Sped Up The Build: How Can Accessibility Testing Keep Up?]]></title>
-        <id>https://smashingmagazine.com/2026/11/ai-sped-up-build-how-can-accessibility-testing-keep-up/</id>
-        <link href="https://smashingmagazine.com/2026/11/ai-sped-up-build-how-can-accessibility-testing-keep-up/"/>
-        <updated>2026-11-17T08:00:00.000Z</updated>
-        <summary type="html"><![CDATA[AI has sped up how teams design and build, but quality assurance (QA) testing hasn’t kept pace, and the web may be getting less accessible. Drawing on new research, Andrew Chung explains what separates the teams whose accessibility efforts are keeping up, and how to embed human judgment into AI-enabled workflows without slowing delivery.]]></summary>
-        <author>
-            <name>hello@smashingmagazine.com (Andrew Chung)</name>
+            <name>阮一峰的网络日志</name>
         </author>
     </entry>
 </feed>
