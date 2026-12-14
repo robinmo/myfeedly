@@ -5,36 +5,71 @@
 
 cacheUrl: https://robinmo.github.io/myfeedly/cache.json
 sources:
-  # ================= 中文独立开发者精选 =================
-  # 阮一峰的网络日志（含每周五《科技爱好者周刊》，独立开发与开源风向标）
-  - href: https://ruanyifeng.com
+  # ================= 中文独立开发者与技术周刊 =================
+  # 阮一峰的网络日志（含每周五《科技爱好者周刊》）
+  - href: https://www.ruanyifeng.com/blog/atom.xml
 
-  # 椒盐豆豉（独立开发者，专注全栈开发、出海工具与真实运营数据分享）
-  - href: https://douchi.space
+  # 椒盐豆豉（独立开发者，全栈与出海工具分享）
+  - href: https://blog.douchi.space/index.xml
 
-  # 庭说 / Randy's Blog（知名全栈独立开发者，常分享产品设计、技术栈与远程工作）
-  - href: https://lutaonan.com
+  # 庭说 / Randy's Blog（全栈独立开发者）
+  - href: https://lutaonan.com/rss.xml
 
-  # 伪全栈开发 / Owen's Blog（专注独立开发、数字游民生活与工程实践）
-  - href: https://owenyoung.com
-
-  # 程序员的喵 / bang（iOS 资深开发者，JSPatch 作者，深度技术与独立思考）
+  # 程序员的喵 / bang（iOS 资深开发者，JSPatch 作者）
   - href: https://cnbang.net
 
-  # 肘子的 Swift 记事本（专注 Apple 生态独立开发、SwiftUI 与技术写作变现）
+  # 肘子的 Swift 记事本（专注 Apple 生态独立开发与 SwiftUI）
   - href: https://fatbobman.com
 
-  # OneV's Den / 王巍（知名 iOS 开发者，长期分享苹果生态开发与独立工具心得）
+  # 肘子的 Swift 周报
+  - href: https://fatbobman.com
+
+  # OneV's Den / 王巍（知名 iOS 开发者）
   - href: https://onevcat.com
 
-  # DIYgod（RSSHub、xLog 等知名开源项目作者，独立产品与创作者经济探索）
+  # 戴铭的博客（专注 SwiftUI 与编译原理）
+  - href: https://github.io
+
+  # DIYgod（RSSHub / Folo 作者）
   - href: https://diygod.cc
 
-  # 莫比乌斯 / 吕立青（全栈开发者，关注 AI 应用开发、产品思考与效率工具）
+  # 伪全栈开发 / Owen's Blog（独立开发与数字游民）
+  - href: https://owenyoung.com
+
+  # 莫比乌斯 / 吕立青（全栈与 AI 应用开发）
   - href: https://jimmylv.name
 
-  # 理想生活实验室 / 涂鸦王国以外的独立随笔（技术与产品观察：Tw93，Pake/Mole 作者）
+  # Tw93（Pake / Mole 作者）
   - href: https://tw93.fun
+
+  # 酷壳 - CoolShell（陈皓，经典技术架构文库）
+  - href: https://coolshell.cn
+
+  # ================= Apple 官方与海外 iOS 开发者 =================
+  # Apple 开发者官方版本发布动态
+  - href: https://apple.com
+
+  # Swift.org 官方博客
+  - href: https://swift.org
+
+  # iOS Dev Weekly（全球最权威 iOS 开发周刊）
+  - href: https://iosdevweekly.com
+
+  # SwiftLee（Antoine van der Lee）
+  - href: https://avanderlee.com
+
+  # Hacking with Swift（Paul Hudson）
+  - href: https://hackingwithswift.com
+
+  # Donny Wals
+  - href: https://donnywals.com
+
+  # Swift with Majid
+  - href: https://swiftwithmajid.com
+
+  # Hacker News 精选
+  - href: https://hnrss.org
+
 
   # 酷壳 - CoolShell（陈皓，虽然已停更但历史文章仍是中文独立与架构领域的经典）
   - href: https://coolshell.cn
