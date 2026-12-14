@@ -1,153 +1,104 @@
 <style>
+  /* 1. 直接覆盖 osmosfeed 官方浅色配色变量，绝对安全不破坏布局 */
   :root {
-    --base00: #ffffff;
-    --base01: #f6f7f8;
-    --base02: #e5e7eb;
-    --base03: #8c959f;
-    --base04: #57606a;
-    --base05: #24292f;
-    --base08: #2bb24c;
-    --base0D: #2bb24c;
+    --base00: #ffffff; /* 网页主背景：纯白 */
+    --base01: #f6f8fa; /* 卡片/输入框背景：浅灰 */
+    --base02: #e1e4e8; /* 边框分割线 */
+    --base03: #6a737d; /* 次要信息（时间、来源） */
+    --base04: #444d56; /* 摘要正文 */
+    --base05: #24292e; /* 主标题文字 */
+    --base06: #1b1f23;
+    --base07: #000000;
+    --base08: #2bb24c; /* Feedly 标志性翠绿色 */
+    --base0D: #2bb24c; /* 链接与交互高亮色 */
   }
 
+  /* 2. 优化整体字体与阅读宽度的舒适度 */
   body {
-    margin: 0 !important;
-    padding: 0 !important;
-    max-width: none !important;
-    background-color: #ffffff !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+    line-height: 1.6 !important;
+  }
+
+  /* 3. 顶部订阅源快捷筛选胶囊栏 */
+  #feed-filter-bar {
     display: flex;
-    min-height: 100vh;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 24px 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eaecef;
   }
 
-  /* 左侧 Feedly 风格固定边栏 */
-  #feedly-sidebar {
-    width: 240px;
-    background-color: #f6f7f8;
-    border-right: 1px solid #e5e7eb;
-    padding: 20px 12px;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    overflow-y: auto;
-    box-sizing: border-box;
-    z-index: 100;
-  }
-
-  #feedly-sidebar h2 {
+  .feed-pill {
+    padding: 4px 12px;
+    border-radius: 16px;
     font-size: 13px;
-    text-transform: uppercase;
-    color: #8c959f;
-    letter-spacing: 0.5px;
-    margin: 0 0 12px 10px;
-  }
-
-  .feed-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 10px;
-    margin-bottom: 4px;
-    border-radius: 6px;
+    background-color: #f6f8fa;
+    color: #444d56;
+    border: 1px solid #e1e4e8;
     cursor: pointer;
-    font-size: 14px;
-    color: #333;
-    transition: background 0.15s;
+    transition: all 0.15s ease;
   }
 
-  .feed-item:hover {
+  .feed-pill:hover {
     background-color: #ebedef;
   }
 
-  .feed-item.active {
-    background-color: #e6f4ea;
-    color: #2bb24c;
-    font-weight: 600;
-  }
-
-  .feed-count {
-    font-size: 12px;
-    color: #8c959f;
-  }
-
-  /* 右侧主阅读区 */
-  main, body > div:not(#feedly-sidebar) {
-    margin-left: 240px !important;
-    flex: 1;
-    max-width: 820px !important;
-    padding: 32px 48px !important;
-  }
-
-  article {
-    padding: 18px 0 !important;
-    border-bottom: 1px solid #f0f0f0 !important;
-  }
-
-  /* 手机端自适应 */
-  @media (max-width: 768px) {
-    body { flex-direction: column; }
-    #feedly-sidebar {
-      position: static;
-      width: 100%;
-      border-right: none;
-      border-bottom: 1px solid #e5e7eb;
-      max-height: 200px;
-    }
-    main, body > div:not(#feedly-sidebar) {
-      margin-left: 0 !important;
-      padding: 16px !important;
-    }
+  .feed-pill.active {
+    background-color: #2bb24c;
+    color: #ffffff;
+    border-color: #2bb24c;
+    font-weight: 500;
   }
 </style>
 
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const articles = Array.from(document.querySelectorAll("article"));
-    if (!articles.length) return;
-
-    // 统计所有订阅源及其文章数
-    const sourceMap = new Map();
-    articles.forEach(article => {
-      // 提取文章所属域名或来源文本
-      const link = article.querySelector("a[href^='http']");
-      let sourceName = "其他来源";
-      if (link) {
-        try {
-          sourceName = new URL(link.href).hostname.replace(/^www\./, "");
-        } catch (e) {}
-      }
-      article.dataset.feedSource = sourceName;
-      sourceMap.set(sourceName, (sourceMap.get(sourceName) || 0) + 1);
+  window.addEventListener("DOMContentLoaded", () => {
+    // 自动识别 osmosfeed 渲染出的所有文章条目
+    const items = Array.from(document.querySelectorAll("li, article, .article-item")).filter(el => {
+      return el.querySelector("a[href^='http']") && el.innerText.trim().length > 15;
     });
 
-    // 构建左侧边栏
-    const sidebar = document.createElement("aside");
-    sidebar.id = "feedly-sidebar";
-    sidebar.innerHTML = `<h2>订阅源列表</h2>`;
+    if (items.length === 0) return;
 
-    const createNavItem = (label, count, filterValue, isActive = false) => {
-      const div = document.createElement("div");
-      div.className = "feed-item" + (isActive ? " active" : "");
-      div.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${label}</span><span class="feed-count">${count}</span>`;
-      div.onclick = () => {
-        document.querySelectorAll(".feed-item").forEach(el => el.classList.remove("active"));
-        div.classList.add("active");
-        articles.forEach(art => {
-          art.style.display = (filterValue === "ALL" || art.dataset.feedSource === filterValue) ? "" : "none";
+    const sourceMap = new Map();
+    items.forEach(item => {
+      const link = item.querySelector("a[href^='http']");
+      let host = "其他";
+      try {
+        host = new URL(link.href).hostname.replace(/^www\./, "");
+      } catch (e) {}
+      item.dataset.sourceHost = host;
+      sourceMap.set(host, (sourceMap.get(host) || 0) + 1);
+    });
+
+    // 在第一篇文章上方插入清爽的胶囊筛选栏
+    const bar = document.createElement("div");
+    bar.id = "feed-filter-bar";
+
+    const createPill = (text, count, hostKey, isActive = false) => {
+      const btn = document.createElement("button");
+      btn.className = "feed-pill" + (isActive ? " active" : "");
+      btn.textContent = `${text} (${count})`;
+      btn.onclick = () => {
+        document.querySelectorAll(".feed-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        items.forEach(item => {
+          item.style.display = (hostKey === "ALL" || item.dataset.sourceHost === hostKey) ? "" : "none";
         });
       };
-      return div;
+      return btn;
     };
 
-    // 添加“全部文章”选项
-    sidebar.appendChild(createNavItem("全部文章 (All)", articles.length, "ALL", true));
-
-    // 添加各独立订阅源
-    sourceMap.forEach((count, name) => {
-      sidebar.appendChild(createNavItem(name, count, name));
+    bar.appendChild(createPill("全部文章", items.length, "ALL", true));
+    sourceMap.forEach((count, host) => {
+      bar.appendChild(createPill(host, count, host));
     });
 
-    document.body.prepend(sidebar);
+    // 将筛选栏安全地插入到列表容器最前方
+    const container = items[0].parentElement;
+    if (container) {
+      container.parentElement.insertBefore(bar, container);
+    }
   });
 </script>
