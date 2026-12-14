@@ -1,0 +1,153 @@
+<style>
+  :root {
+    --base00: #ffffff;
+    --base01: #f6f7f8;
+    --base02: #e5e7eb;
+    --base03: #8c959f;
+    --base04: #57606a;
+    --base05: #24292f;
+    --base08: #2bb24c;
+    --base0D: #2bb24c;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background-color: #ffffff !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* 左侧 Feedly 风格固定边栏 */
+  #feedly-sidebar {
+    width: 240px;
+    background-color: #f6f7f8;
+    border-right: 1px solid #e5e7eb;
+    padding: 20px 12px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+    z-index: 100;
+  }
+
+  #feedly-sidebar h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #8c959f;
+    letter-spacing: 0.5px;
+    margin: 0 0 12px 10px;
+  }
+
+  .feed-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: background 0.15s;
+  }
+
+  .feed-item:hover {
+    background-color: #ebedef;
+  }
+
+  .feed-item.active {
+    background-color: #e6f4ea;
+    color: #2bb24c;
+    font-weight: 600;
+  }
+
+  .feed-count {
+    font-size: 12px;
+    color: #8c959f;
+  }
+
+  /* 右侧主阅读区 */
+  main, body > div:not(#feedly-sidebar) {
+    margin-left: 240px !important;
+    flex: 1;
+    max-width: 820px !important;
+    padding: 32px 48px !important;
+  }
+
+  article {
+    padding: 18px 0 !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+  }
+
+  /* 手机端自适应 */
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    #feedly-sidebar {
+      position: static;
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid #e5e7eb;
+      max-height: 200px;
+    }
+    main, body > div:not(#feedly-sidebar) {
+      margin-left: 0 !important;
+      padding: 16px !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const articles = Array.from(document.querySelectorAll("article"));
+    if (!articles.length) return;
+
+    // 统计所有订阅源及其文章数
+    const sourceMap = new Map();
+    articles.forEach(article => {
+      // 提取文章所属域名或来源文本
+      const link = article.querySelector("a[href^='http']");
+      let sourceName = "其他来源";
+      if (link) {
+        try {
+          sourceName = new URL(link.href).hostname.replace(/^www\./, "");
+        } catch (e) {}
+      }
+      article.dataset.feedSource = sourceName;
+      sourceMap.set(sourceName, (sourceMap.get(sourceName) || 0) + 1);
+    });
+
+    // 构建左侧边栏
+    const sidebar = document.createElement("aside");
+    sidebar.id = "feedly-sidebar";
+    sidebar.innerHTML = `<h2>订阅源列表</h2>`;
+
+    const createNavItem = (label, count, filterValue, isActive = false) => {
+      const div = document.createElement("div");
+      div.className = "feed-item" + (isActive ? " active" : "");
+      div.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${label}</span><span class="feed-count">${count}</span>`;
+      div.onclick = () => {
+        document.querySelectorAll(".feed-item").forEach(el => el.classList.remove("active"));
+        div.classList.add("active");
+        articles.forEach(art => {
+          art.style.display = (filterValue === "ALL" || art.dataset.feedSource === filterValue) ? "" : "none";
+        });
+      };
+      return div;
+    };
+
+    // 添加“全部文章”选项
+    sidebar.appendChild(createNavItem("全部文章 (All)", articles.length, "ALL", true));
+
+    // 添加各独立订阅源
+    sourceMap.forEach((count, name) => {
+      sidebar.appendChild(createNavItem(name, count, name));
+    });
+
+    document.body.prepend(sidebar);
+  });
+</script>
