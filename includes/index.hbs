@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{siteTitle}}</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #24292f;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      line-height: 1.7;
+    }
+    header {
+      border-bottom: 2px solid #2bb24c;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #1b1f23;
+    }
+    .article-card {
+      border-bottom: 1px solid #eaecef;
+      padding: 16px 0;
+    }
+    /* 使用原生 details/summary 实现点击标题原地展开全文 */
+    details summary {
+      list-style: none;
+      cursor: pointer;
+      outline: none;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    .article-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #24292f;
+      margin: 0 0 6px 0;
+      transition: color 0.15s;
+    }
+    details summary:hover .article-title,
+    details[open] .article-title {
+      color: #2bb24c;
+    }
+    .article-meta {
+      font-size: 13px;
+      color: #6a737d;
+      margin-bottom: 8px;
+    }
+    .article-summary {
+      font-size: 14px;
+      color: #57606a;
+      margin: 0;
+    }
+    /* 展开后的完整正文样式 */
+    .article-full-content {
+      margin-top: 16px;
+      padding: 20px;
+      background-color: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid #eaecef;
+      overflow-x: auto;
+    }
+    .article-full-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .origin-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #2bb24c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{siteTitle}}</h1>
+    <span style="font-size:13px;color:#6a737d;">点击标题即可原地展开全文</span>
+  </header>
+
+  <main>
+    {{#each dates}}
+      {{#each articles}}
+        <article class="article-card">
+          <details>
+            <summary>
+              <div class="article-meta">
+                <span>{{source.title}}</span> · <time>{{publishedOn}}</time>
+              </div>
+              <h2 class="article-title">{{title}}</h2>
+              {{#if description}}
+                <p class="article-summary">{{description}}</p>
+              {{/if}}
+            </summary>
+            
+            <div class="article-full-content">
+              {{#if content}}
+                {{{content}}}
+              {{else}}
+                <p>{{description}}</p>
+              {{/if}}
+              <hr style="border:none;border-top:1px solid #e1e4e8;margin:16px 0;">
+              <a class="origin-link" href="{{link}}" target="_blank" rel="noopener">↗ 跳转到原网页查看</a>
+            </div>
+          </details>
+        </article>
+      {{/each}}
+    {{/each}}
+  </main>
+</body>
+</html>
