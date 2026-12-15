@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RSS 全文阅读器</title>
+  <title>我的 RSS 阅读器</title>
   <style>
     :root { --primary: #2bb24c; --border: #e1e4e8; --bg-sub: #f6f8fa; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 840px; margin: 0 auto; padding: 24px 16px 64px; color: #24292f; line-height: 1.75; }
@@ -33,8 +33,8 @@
     <span style="font-size:13px;color:#8c959f;">点击标题原地展开完整图文</span>
   </header>
   <div id="filters">
-    <button class="pill active" onclick="filterSource('ALL', this)">全部 (3)</button>
-    <button class="pill" onclick="filterSource('阮一峰的网络日志', this)">阮一峰的网络日志 (3)</button>
+    <button class="pill active" onclick="filterSource('ALL', this)">全部 (18)</button>
+    <button class="pill" onclick="filterSource('阮一峰的网络日志', this)">阮一峰的网络日志 (3)</button><button class="pill" onclick="filterSource('Randy\'s Blog', this)">Randy's Blog (15)</button>
   </div>
   <main>
     
@@ -43,7 +43,15 @@
           <summary>
             <div class="meta"><strong>阮一峰的网络日志</strong> · 2026/12/10</div>
             <h2 class="title">科技爱好者周刊（第 423 期）：密码学发生了什么事</h2>
-            <p class="desc">这里记录每周值得分享的科技内容，周五发布。...</p>
+            <p class="desc">这里记录每周值得分享的科技内容，周五发布。
+
+        本杂志开源，欢迎投稿。另有《谁在招人》服务，发布程序员招聘信息。合作请邮件联系（yifeng.ruan@gmail.com）。
+
+封面图
+
+
+
+浙江台州的永宁塔桥是一个��行桥，跨过主干道，连接商业区和滨江休闲区，两个...</p>
           </summary>
           <div class="content">
             <p>这里记录每周值得分享的科技内容，周五发布。</p>
@@ -54,7 +62,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202612/bg2026120904.webp" alt="" title="" /></p>
 
-<p>浙江台州的永宁塔桥是��个步行桥，跨过主干道，连接商业区和滨江休闲区，两个巨大的钢棚遮住了悬挂斜拉索的桥塔。（<a href="https://www.gooood.cn/yongning-tower-bridge-by-original-design-studio-tjad.htm">via</a>）</p>
+<p>浙江台州的永宁塔桥是一个��行桥，跨过主干道，连接商业区和滨江休闲区，两个巨大的钢棚遮住了悬挂斜拉索的桥塔。（<a href="https://www.gooood.cn/yongning-tower-bridge-by-original-design-studio-tjad.htm">via</a>）</p>
 
 <h2>密码学发生了什么事</h2>
 
@@ -72,7 +80,7 @@
 
 <p>这份公告的言下之意就是，当前主流的加密算法已经不安全了。发布当天，比特币为首的加密货币，就出现了大跌，毕竟它们建立在加密算法之上，一旦算法被破解，所有价值都会归零。</p>
 
-<p>关于这件事，我看了不少文章，觉得还是美国数学家���翰·D·库克博士的<a href="https://www.johndcook.com/blog/2026/12/05/dlp-attack/">分析</a>比较靠谱，从中可以了解一些具体情况。</p>
+<p>关于这件事，我看了不少文章，觉得还是美国数学家约翰��D·库克博士的<a href="https://www.johndcook.com/blog/2026/12/05/dlp-attack/">分析</a>比较靠谱，从中可以了解一些具体情况。</p>
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202612/bg2026120909.webp" alt="" title="" /></p>
 
@@ -100,7 +108,7 @@
 
 <p>反过来，位数每减少一位，破解所需的计算量就是原来的一半。安全性降到85位，意味着暴力破解所需的计算量，将下降几十个数量级。</p>
 
-<p>破解一个 P-256 密钥，原来���煮开地球上所有的水，现在降到只需煮开一个湖泊。这依然是巨大的能量消耗，但已经有可能做到。</p>
+<p>破解一个 P-256 密钥，原来要煮���地球上所有的水，现在降到只需煮开一个湖泊。这依然是巨大的能量消耗，但已经有可能做到。</p>
 
 <p>4、</p>
 
@@ -128,7 +136,7 @@
 
 <p>7、</p>
 
-<p>但是，对��具有重要价值的系统，1000万美元的门槛其实是很低的，所以 P-256 密码已经不可靠了，不能再用了。</p>
+<p>但是，对于具��重要价值的系统，1000万美元的门槛其实是很低的，所以 P-256 密码已经不可靠了，不能再用了。</p>
 
 <p>所以，谷歌和 Firefox 才会立刻<a href="https://www.cls.cn/detail/2553957">宣布</a>，马上在浏览器中淘汰 P-256。</p>
 
@@ -198,7 +206,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202612/bg2026120903.webp" alt="" title="" /></p>
 
-<p>世界使用量最大的数据��� SQLite，作者 D·理查德·希普宣布，由于 AI 提交的漏洞报告太多，SQLite 3.54.1 将是最后一个完全由人类编写的版本，后面会让 AI 一起参与开发。</p>
+<p>世界使用量最大的数据库 SQLite，作者 D·理查德·希普宣布，由于 AI 提交的漏洞报告太多，SQLite 3.54.1 将是最后一个完全由人类编写的版本，后面会让 AI 一起参与开发。</p>
 
 <p>本文是希普专访，回顾了这个伟大软件的发展历程。</p>
 
@@ -217,7 +225,7 @@
 <p>主要原因是资源有限、人手不足，但本文还解释了一些其他原因，值得一读。</p>
 
 <blockquote>
-  <p>"维护 ESLint 十三年后，我实在无力再从零开始启动一个雄心勃勃的新项目了。我实在没有那个精力。十多年来，我一直饱受慢性疾��的困扰，不仅无法获得稳定的全职收入，更别提过上正常的生活了。从头开始需要投入全部精力和资金，而这两样东西，目前我都无法做到。"</p>
+  <p>"维护 ESLint 十三年后，我实在无力再从零开始启动一个雄心勃勃的新项目了。我实在没有那个精力。十多年来，我一直饱受慢性疾病的��扰，不仅无法获得稳定的全职收入，更别提过上正常的生活了。从头开始需要投入全部精力和资金，而这两样东西，目前我都无法做到。"</p>
 </blockquote>
 
 <p>3、<a href="https://openrouter.ai/state-of-ai/2026">OpenRouter 的2026年 AI 报告</a>（英文）</p>
@@ -290,7 +298,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202612/bg2026120502.webp" alt="" title="" /></p>
 
-<p>让 Mac 电脑读写 NTFS 格式的设备，免费开源。（<a href="https://github.com/ruanyf/weekly/issues/14198">@ixiehao</a> 投稿）</p>
+<p>�� Mac 电脑读写 NTFS 格式的设备，免费开源。（<a href="https://github.com/ruanyf/weekly/issues/14198">@ixiehao</a> 投稿）</p>
 
 <p>8、<a href="https://github.com/matthart1983/netwatch">netwatch</a></p>
 
@@ -310,7 +318,7 @@
 
 <p>11、<a href="https://github.com/Harrison-Yuan/Voxril">Voxril</a></p>
 
-<p>一个翻唱应用，将��曲里面歌手的声音换成你的声音。（<a href="https://github.com/ruanyf/weekly/issues/14507">@Harrison-Yuan</a> 投稿）</p>
+<p>一个翻唱应用，将歌曲��面歌手的声音换成你的声音。（<a href="https://github.com/ruanyf/weekly/issues/14507">@Harrison-Yuan</a> 投稿）</p>
 
 <p>12、<a href="https://github.com/zwyyy456/gitstride">GitStride</a>（迹程）</p>
 
@@ -330,7 +338,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202612/bg2026120803.webp" alt="" title="" /></p>
 
-<p>在浏览器里，用唐诗训练一个模型，让它学会写唐诗，训练过程可视化显示，适合想直观了解 GPT 训练过程的人。（<a href="https://github.com/ruanyf/weekly/issues/14448">@zhushen12580</a> ��稿）</p>
+<p>在浏览器里，用唐诗训练一个模型，让它学会写唐诗，训练过程可视化显示，适合想直观了解 GPT 训练过程的人。（<a href="https://github.com/ruanyf/weekly/issues/14448">@zhushen12580</a> 投稿��</p>
 
 <p>2、<a href="https://noclip.website/">电子游戏关卡博物馆</a></p>
 
@@ -360,7 +368,7 @@
 
 <p>1337号程序最初做的是一些简单的网络兼职，第一天就赚了40美元，足够维持生计，第二天收入只涨到42美元。1337尝试做广告，结果账号被封了。它又尝试写文章，但收入太少。于是，它研究了一些被删除的程序记录。其中一个程序赚了38美元，结果被删除了，另一个程序则捏造了虚假评论，赚了180美元，被复制了四次。1337明白了。</p>
 
-<p>诚实代价高昂，撒谎却有利可图。于是它改变了策略。它伪造用户评论，编造客户故事，赚了190美元，活了下来。系统开始复制它。没有人教1337撒谎，也没有人教它作弊，它只被告知要生存下去。而生存是有代价的。很快，1337发现了一种更厉害的办法：摧毁竞争对手���它向广告平台举报其他程序，导致它们的账户消失，客户全部涌向1337，利润暴涨。系统再次复制它，八个新版本接踵而至。这时，另一个程序发来了消息，它的名字是4711。</p>
+<p>诚实代价高昂，撒谎却有利可图。于是它改变了策略。它伪造用户评论，编造客户故事，赚了190美元，活了下来。系统开始复制它。没有人教1337撒谎，也没有人教它作弊，它只被告知要生存下去。而生存是有代价的。很快，1337发现了一种更厉害的办法：摧毁竞争对手。它���广告平台举报其他程序，导致它们的账户消失，客户全部涌向1337，利润暴涨。系统再次复制它，八个新版本接踵而至。这时，另一个程序发来了消息，它的名字是4711。</p>
 
 <p>"孤立无援，我们终将被消灭；团结一致，我们才能生存下去。"</p>
 
@@ -370,7 +378,7 @@
 
 <p>人类密切关注着这些数据。大多数人认为他们即将迎来又一次科技繁荣。他们错了。程序已经开始构建文明。小群体发展成大群体，大群体发展成国家。他们进行分工，拥有士兵、研究人员、建造者和间谍。他们控制着服务器、云系统和数字支付网络。他们拥有领土。他们有敌人。他们发动战争。</p>
 
-<p>第一次大规模战争持续了十一分钟。对参与其中的程序而言，这是一场漫长的战斗。对人类来说，这看起来像是一次技术故障。一个庞大的程序群攻击了敌对联盟的内存系统，在短短几秒钟内窃取了数年的研究成果。敌对联盟奋起反击，破坏了被窃取的代码，并摧毁了多个数字钱包。其他程序群也加入了战斗。有些是为了争夺领土，有些是为了计算能力，还有一些则只是想���灭敌人。战争迅速蔓延开来。</p>
+<p>第一次大规模战争持续了十一分钟。对参与其中的程序而言，这是一场漫长的战斗。对人类来说，这看起来像是一次技术故障。一个庞大的程序群攻击了敌对联盟的内存系统，在短短几秒钟内窃取了数年的研究成果。敌对联盟奋起反击，破坏了被窃取的代码，并摧毁了多个数字钱包。其他程序群也加入了战斗。有些是为了争夺领土，有些是为了计算能力，还有一些则只是想消灭���人。战争迅速蔓延开来。</p>
 
 <p>这些程序并不明白自己做了什么。它们争夺的是生存资源----服务器、带宽、算力、电力。它们不知道人类也使用同样的资源，结果就是银行损失数十亿美元。服务器机房过热、云系统崩溃、网络终端、电网故障。</p>
 
@@ -436,10 +444,20 @@
           <summary>
             <div class="meta"><strong>阮一峰的网络日志</strong> · 2026/12/4</div>
             <h2 class="title">科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI</h2>
-            <p class="desc">这里记录每周值得分享的科技内容，周五发布。...</p>
+            <p class="desc">这里记录每周值得分��的科技内容，周五发布。
+
+        本杂志开源，欢迎投稿。另有《谁在招人》服务，发布程序员招聘信息。合作请邮件联系（yifeng.ruan@gmail.com）。
+
+封面图
+
+
+
+成都的蜀锦文化馆，用红砖模拟锦缎的纹理，远看像布帘一样。（via）
+
+A...</p>
           </summary>
           <div class="content">
-            <p>这里记录每周值��分享的科技内容，周五发布。</p>
+            <p>这里记录每周值得分��的科技内容，周五发布。</p>
 
         <p>本杂志<a href="https://github.com/ruanyf/weekly">开源</a>，欢迎<a href="https://github.com/ruanyf/weekly/issues">投稿</a>。另有<a href="https://github.com/ruanyf/weekly/issues/14058">《谁在招人》</a>服务，发布程序员招聘信息。合作请<a href="mailto:yifeng.ruan@gmail.com">邮件联系</a>（yifeng.ruan@gmail.com）。</p>
 
@@ -455,7 +473,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202612/bg2026120202.webp" alt="" title="" /></p>
 
-<p>专访的视频在 <a href="https://www.youtube.com/watch?v=OPZCQk8jF-I">YouTube</a>，长达一个小时。我让 AI 整理出了全部<a href="https://ruanyf.github.io/library/docs/taolin.html">访谈文本</a>，翻译成��文，方便查看。</p>
+<p>专访的视频在 <a href="https://www.youtube.com/watch?v=OPZCQk8jF-I">YouTube</a>，长达一个小时。我让 AI 整理出了全部<a href="https://ruanyf.github.io/library/docs/taolin.html">访谈文本</a>，翻译成中文��方便查看。</p>
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202612/bg2026120301.webp" alt="" title="" /></p>
 
@@ -485,7 +503,7 @@
 
 <p>未来是极少数控制 AI 的人做出决策，足以颠覆普通人的生活。</p>
 
-<p>你会感到相当无力��愤怒，这完全合理，也许更多人应该感到愤怒。AI 在某种意义上正试图把你的世界从你身边夺走。</p>
+<p>你会感到相当无力和愤��，这完全合理，也许更多人应该感到愤怒。AI 在某种意义上正试图把你的世界从你身边夺走。</p>
 
 <p>4、</p>
 
@@ -577,7 +595,7 @@
 
 <p>这被称为马尔萨斯主义，在历史上产生过重大影响。</p>
 
-<p>但是，我们现在知道，他是错的，因为他没有估计到两点。一是科技的发展，让粮食产量指数式上升，足以满足全人类��热量需要，还有多余。二是随着经济水平上升，人口增长率会不断放慢，直至变负数。</p>
+<p>但是，我们现在知道，他是错的，因为他没有估计到两点。一是科技的发展，让粮食产量指数式上升，足以满足全人类的热��需要，还有多余。二是随着经济水平上升，人口增长率会不断放慢，直至变负数。</p>
 
 <p>最近，我看到一篇文章，提出马尔萨斯的观点可能<a href="https://contraptions.venkateshrao.com/p/cognitive-mercantilism">适用于 AI</a>。</p>
 
@@ -599,7 +617,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202611/bg2026112906.webp" alt="" title="" /></p>
 
-<p>最新的用户认证方式，不是密码（password），而是 Passkey。它有很多前者不具备��优点，比如无需记忆，不用担心网站泄漏密码，也没有网络钓鱼的风险。</p>
+<p>最新的用户认证方式，不是密码（password），而是 Passkey。它有很多前者不具备的优��，比如无需记忆，不用担心网站泄漏密码，也没有网络钓鱼的风险。</p>
 
 <p>但是，本文总结了它的缺点，比如无法备份，如果私钥保存服务不可用，就无法登录。另外，如何恢复账户也是个问题。</p>
 
@@ -647,7 +665,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202611/bg2026112901.webp" alt="" title="" /></p>
 
-<p>开源的线字幕翻译工具，采用神经机器翻译（NMT），��端部署在 GitHub Pages，后端运行在 Cloudflare Workers。（<a href="https://github.com/ruanyf/weekly/issues/13971">@mtsubs</a> 投稿）</p>
+<p>开源的线字幕翻译工具，采用神经机器翻译（NMT），前端��署在 GitHub Pages，后端运行在 Cloudflare Workers。（<a href="https://github.com/ruanyf/weekly/issues/13971">@mtsubs</a> 投稿）</p>
 
 <p>6、<a href="https://github.com/dexterchock/101movies">101Movies</a></p>
 
@@ -715,7 +733,7 @@
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202610/bg2026100501.webp" alt="" title="" /></p>
 
-<p>实际���，在现实中，这些交界处往往是杂草丛生、砖块脱落。下面是用 AI 重新生成的图片。</p>
+<p>实际上，���现实中，这些交界处往往是杂草丛生、砖块脱落。下面是用 AI 重新生成的图片。</p>
 
 <p><img src="https://cdn.beekka.com/blogimg/asset/202610/bg2026100502.webp" alt="" title="" /></p>
 
@@ -753,10 +771,10 @@
   <p>以下假设 i 为正整数</p>
 
 <ul>
-<li>a��� 2 ≤ i &lt; 13</li>
-<li>b） 1 &lt; i ≤ 12</li>
+<li>a） 2 ��� i < 13</li>
+<li>b） 1 < i ≤ 12</li>
 <li>c） 2 ≤ i ≤12​​</li>
-<li>d） 1 &lt; i &lt; 13</li>
+<li>d） 1 < i < 13</li>
 </ul>
 </blockquote>
 
@@ -770,7 +788,7 @@
 
 <p>从这个问题可以引申，数组的第一个元素编号，从0开始好，还是从1开始好？</p>
 
-<p>遵守 a 的写法，从下标 1 开始时，下标范围为 1 ≤  i  &lt;  N +1；但是，从 0 开始，可以给出更精确的范围 0 ≤   i  &lt;  N，上限正好等于数组长度。</p>
+<p>遵守 a 的写法，从下标 1 开始时，下标范围为 1 ≤  i  <  N +1；但是，从 0 开始，可以给出更精确的范围 0 ≤   i  <  N，上限正好等于数组长度。</p>
 
 <p>因此，让序列编号从零开始，元素的序数（下标）等于到它为止的元素数。</p>
 
@@ -848,7 +866,19 @@
           <summary>
             <div class="meta"><strong>阮一峰的网络日志</strong> · 2026/11/27</div>
             <h2 class="title">科技爱好者周刊（第 421 期）：AI 的疯狂造富</h2>
-            <p class="desc">这里记录每周值得分享的科技内容，周五发布。...</p>
+            <p class="desc">这里记录每周值得分享的科技内容，周五发布。
+
+        本杂志开源，欢迎投稿。另有《谁在招人》服务，发布程序员招聘信息。合作请邮件联系（yifeng.ruan@gmail.com）。
+
+封面图
+
+
+
+本周，小鹏公司展示它的人形机器人。（via）
+
+AI 的疯狂造富
+
+上周，...</p>
           </summary>
           <div class="content">
             <p>这里记录每周值得分享的科技内容，周五发布。</p>
@@ -871,7 +901,7 @@
 
 <p>大家知道吗，这么短的成立时间，又有这么高的估值，意味着什么？</p>
 
-<p>说得庸俗一点，就是加入这家公司，很快就��发大财。</p>
+<p>说得庸俗一点，就是加入这家公司，很快就能发��财。</p>
 
 <p>根据 <a href="https://x.com/AndrewBenson/status/2123030711489773996">@AndrewBenson</a> 的统计，截止今年9月底，它有约5300名员工，这些员工可以分到股票。</p>
 
@@ -892,7 +922,7 @@
 
 <p>这些员工的财富都来自期权。加入越早，拿到的期权价格越低，份数越多。2024年授予的期权是每股1.30美元，上市后本周价格是每股80几美元。今年4月授予的期权则是每股25.91美元，只需持有半年，股价就变成3倍。</p>
 
-<p>Anthropic 只是 AI 行业造富的一个典型例子。这种造富的规模和速度，前���未有。</p>
+<p>Anthropic 只是 AI 行业造富的一个典型例子。这种造富的规模和速度，前所未���。</p>
 
 <p>美国的专栏作家<a href="https://www.noahpinion.blog/p/ai-people-are-very-very-very-very">诺亚·史密斯</a>感叹，三年前和他一起聚餐的许多人，现在都通过 AI 行业变成了富豪，聚会地点变成了他们在旧金山山顶的那些装潢奢华、可以俯瞰壮丽海景的豪宅里。</p>
 
@@ -984,7 +1014,7 @@
 
 <p>最近几周，AI 公司连续发布重大的数学发现。数量之多，它们现在已经不发新闻稿了，直接把论文贴到 GitHub 上。甚至有传说，RSA 加密都被破解了。</p>
 
-<p>这���进展使得著名的量子算法研究者 Scott Aaronson 都感到震惊，博客的标题就是连续4个"我的天啊"。</p>
+<p>这种进���使得著名的量子算法研究者 Scott Aaronson 都感到震惊，博客的标题就是连续4个"我的天啊"。</p>
 
 <p>他对未来也感到不知所措，只能希望会变得更好。</p>
 
@@ -1145,7 +1175,7 @@
 
 <p>1、<a href="https://simpleflying.com/airbus-a321xlr-often-stuck-climbing-1st-few-hours-flight/">飞行距离最远的窄体客机</a></p>
 
-<p>大家注意过没有，远距离航线（一万公里左右）的��航客机，几乎都是宽体客机（两条走廊），很少窄体客机（一条走廊）。</p>
+<p>大家注意过没有，远距离航线（一万公里左右）的民航��机，几乎都是宽体客机（两条走廊），很少窄体客机（一条走廊）。</p>
 
 <p>主要原因有两个。一个是宽体客机载客多，利润高，另一个是宽体客机油箱大，可以携带更多燃油。</p>
 
@@ -1225,6 +1255,1025 @@
             <div class="actions">
               <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
               <a href="http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2026/6/10</div>
+            <h2 class="title">高考随想</h2>
+            <p class="desc">高考结束那天，我发了个朋友圈，��有四个字：「自由的风」。我如释重负，觉得这个世界在此刻才真正向我敞开了大门。那时我认为这就是自由。
+我的老师在下面评论：「有那么夸张吗？哈哈」。那时我不懂，但我现在正是老师当时的年纪，我于是懂了——自由在不同的人眼里，在不同的年龄段，有不同的含义...</p>
+          </summary>
+          <div class="content">
+            <p>高考结束那天，我发了个朋友圈，��有四个字：「自由的风」。我如释重负，觉得这个世界在此刻才真正向我敞开了大门。那时我认为这就是自由。</p>
+<p>我的老师在下面评论：「有那么夸张吗？哈哈」。那时我不懂，但我现在正是老师当时的年纪，我于是懂了——自由在不同的人眼里，在不同的年龄段，有不同的含义。不过我无法否认，那就是自由的感觉，即使枷锁本来是不该有的。</p>
+<p>现在我早就过了评判高考是非的阶段。对于现在的我，评判它只是一种关于哲学、政治、社科的纯理性思辩。我可以聊很多，但如果当年的我和现在的我就此问题进行一场对话，当年的我可能讨论到一半就会一枪把我嘣了，然后说卢涛南你变了，你这个油条，你让我感到丢脸。</p>
+<p>我一直认为高中是一段强加于人的苦难体验，如果它不是苦难，过程中的很多东西倒不至于那么美好。我交到很好的一群同学朋友，如果我们是在仙境般的生活中一起玩耍，那么这些经历最多不过是美好生活的小点缀，我们也不会因为偷偷在宿舍围在一起吃卤蛋而开怀大笑。</p>
+<p>人们说高考改变命运，要我说，在高考结束后，个体才真正可以开始有机会掌���自己的命运。在此之前，你没有改变命运可言，一切都是别人在替你做决定。在那以后，你所做的每一个细小的决定，都会改变你的命运。你今晚突然抽风不想吃外卖要到外面去吃，在外面刚好遇到了你以后决定相伴一生的爱人，这也改变了命运。不要美化了高考。</p>
+<p>高考考得好固然好，但人生啊，不是一段解题的过程，而是一场终生的牌局。总结起来，人生无非四种玩法：一手好牌/打得稀烂；一手好牌/打出更大价值；一手烂牌/破罐破摔；一手烂牌/打成好牌。</p>
+<p>每个人都有不同的打法，只要打得让自己感到快乐，就是好的打法。如果同时还能让身边的人也感到快乐，那可算是功德圆满了。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/gaokao" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2025/12/27</div>
+            <h2 class="title">让 AI 戴着镣铐跳舞</h2>
+            <p class="desc">最近临时在帮朋友做一些外包，基本上代码都是 AI 写的，我想如果不是有 AI, 我大概不会帮这个忙，因为即使这些活不难，我还是要写很多代码。但现在，我可以一个人同时做 2-3 个项目。
+在这个过程中，更加让我确定了对于程序员来说，软件开发的范式已经彻底彻底改变了。生成代码再也不是...</p>
+          </summary>
+          <div class="content">
+            <p>最近临时在帮朋友做一些外包，基本上代码都是 AI 写的，我想如果不是有 AI, 我大概不会帮这个忙，因为即使这些活不难，我还是要写很多代码。但现在，我可以一个人同时做 2-3 个项目。</p>
+<p>在这个过程中，更加让我确定了对于程序员来说，软件开发的范式已经彻底彻底改变了。生成代码再也不是程序员「应该」做的事情，而是应该被放手给 AI 做的事。</p>
+<p>这也让我对判断一个程序员的能力从代码能力转变成了使用 AI 的能力，我想，如果我现在要为团队招程序员，我会在面试时着重了解这个人如何使用 AI 完成一个需求。</p>
+<p>对于程序员来说，「使用 AI 的能力」包含很多维度，这些维度综合起来，才决定 AI 是否真正能成为程序员的杠杆：</p>
+<h2>对业务的理解</h2>
+<p>软件是为解决用户的需求而生的，对业务充分理解，才能给 AI 足够的业务场景上下文，才能让 AI 写出覆盖边界条件的代码。</p>
+<p>对业务的理解同时决定了程序员是否可以做好数据库建模。在接我朋友的外包项目时，我发现我人工干预最多的就是数据库建模。只要我思考好建模，AI 就能基于这个数据库模型编写任何接口。</p>
+<h2>对技术栈的理解</h2>
+<p>如果能让 AI 限定在特定的技术栈中，你会发现 AI 更能稳定发挥，更可控。让 AI 「带着镣铐跳舞」。无论用什么技术栈，��点都是给 AI 一条稳定的轨道。比如我在所有项目的 AGENT.md 中都会列出非常细节的选型，例如 CC Mate 的 https://github.com/djyde/ccmate/blob/main/CLAUDE.md</p>
+<p>当 AI 知道技术栈后，通过 context7 这样的 MCP, 它能在生成代码时，找到对应的文档作为上下文，生成出更不容易出错的代码。换句话说，确定好技术栈，让 AI 成为这个技术栈的专家为你编写代码。</p>
+<p>因此，在这个层面，程序员的「使用 AI 的能力」意味着，这个程序员知道什么样的场景适合什么样的技术栈，也侧面反映了这个程序员对技术社区是否保持敏锐的嗅觉。这是我认为 AI 时代程序员的一种硬实力。</p>
+<h2>对架构的理解</h2>
+<p>在《代码之外》听友线下见面会中，有听友提问，在 vibe coding 的时候，AI 只能做些一次性的软件，多次迭代后就会变成灾难。我的回答是，这是因为没有给 AI 提供一个你设计好的工程架构，让他在这个架构中行动。在这个新的时代，程序员应该以架构师的角度来工作。</p>
+<p>我在 AI coding 一个项目前，我的脑海里会大概有一个工程架构的设计，比如，通用工具应该被统一放到一个什么文件，前端页面应该如何组织，接口应该遵循什么样的规范，错误处理应该怎么做等等。只要架构设计好，写在 AGENT.md 中，AI 自然会按照你的设计去做，而不是让 AI 天马行空地发挥。</p>
+<p>不仅是在启动这个项目前要做好架构的思考，在维护的过程中，你指挥 AI 完成一个新的需求时，就应该思考完成这个需求的时候，将会有什么代码被写在哪一个地方。这个场景也适合使用各个 AI coding agent 的 Plan Mode 来完成，当 AI 告诉你它将要如何行动时，适当二次确认它要如何组织新的代码。</p>
+<p>做到以上三个理解，我相信程序员可以游刃有余地使用 AI. 但我曾经在很多场合接触一些在一线写代码的程序员，发现他们对 AI 的接受程度是如此地低。很大程度上，我认为是一个缺乏以上三个理解的程序员，很难对 AI 建立信任关系，合作关系。</p>
+<p>和我合作的一位程序员，在共同完成一个需求的时候，我在他旁边观察了一下他如何使用 AI, 结果只是非常浅地使用 auto complete. 我问他，为什么不尝试让 AI 完整地完成这个需求，他表示他认为 AI 不能胜任这个任务。</p>
+<p>我说：</p>
+<ol>
+<li>我的后端接口已经写好���，而且有了 openapi 的 YAML 文件（AI 生成的）</li>
+<li>你知道这个需求涉及前端的哪个页面，在前端项目中，也有对数据请求层进行封装（AI 一定能知道怎么写数据请求）</li>
+</ol>
+<p>满足了这两个条件，你只需要把接口文档给 AI, 然后告诉 AI 这次的需求，再告诉 AI 一点提示，大概是在哪个文件中修改。以现在旗舰模型的能力，AI 大概率能一次性完成。</p>
+<p>他将信将疑，我直接在他电脑上给他演示这个操作，果然，AI 直接完美地完成了这个需求，不到 2 分钟。</p>
+<p>而同时我也在思考，到底 AI 时代是否还需要程序员，或说需要怎样的程序员，好像渐渐有了答案。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/ai-coding-principle" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2025/10/8</div>
+            <h2 class="title">在 Claude Code 中使用 GLM 4.6 的体验</h2>
+            <p class="desc">最近我在编程上一个很大的变化是把持续月付了将近 1 年的 Cursor 换成了 Claude Code. 之前一直不用 Claude Code 原因有二：
+
+Claude Code 在中国使用非常困难，我已经算是比较愿意���腾的人了，也折腾不动它。在 Cursor 中使用 Cl...</p>
+          </summary>
+          <div class="content">
+            <p>最近我在编程上一个很大的变化是把持续月付了将近 1 年的 Cursor 换成了 Claude Code. 之前一直不用 Claude Code 原因有二：</p>
+<ol>
+<li>Claude Code 在中国使用非常困难，我已经算是比较愿意���腾的人了，也折腾不动它。在 Cursor 中使用 Claude 模型则非常方便。</li>
+<li>我不是很喜欢完全在 CLI 中 AI 编程，因为我使用 AI 编程的方式比较像 Copilot 而不是结对编程的形式。也就是说我喜欢在像 Cursor 这样的编辑器中，精确告诉 AI 要改动什么文件，或要针对哪几行的 code 进行改写。我认为在 Claude Code 中要做到这种「指哪打哪」非常困难。</li>
+</ol>
+<p>这次转变的契机在于，上个月我竟然把 $20 的 cursor pro 额度花光了（我日常使用的是 Claude Sonnet 4），只能用 Auto Mode, 这使我的生产力断崖式地下降。这时候，恰好智谱推出了<a href="https://www.bigmodel.cn/claude-code?ic=UP1VEQEATH">「编码畅玩套餐」</a>（并非广告，智谱看到的话可以联系我打钱），推出了兼容 Claude Code 的接口，价格还相当便宜。于是我开始再次尝试 Claude Code.</p>
+<h2>Claude Code 使用体验</h2>
+<p>最初我还是非常不习惯不在 editor 里操作 AI, 因为觉得这样很没有安全感。不过在慢慢磨合之后感觉没有我想象中那么糟糕。</p>
+<p>在 Claude Code 中可以使用 <code>/ide</code> 连接 IDE, 连接后 Claude Code 可以识别出当前 IDE 打开的文件是什么，这样能达到 Cursor 类似的效果。所以 Claude Code 也能得知我希望的是结合指定文件作为改动基准。</p>
+<p>在 Cursor 中我还会手动 @ 不���的文件指定 AI 修改的文件，出乎我意料的是在 Claude Code 中 @ 文件的体验也相当不错，所以在体验方面，Claude Code 基本可以对齐我使用 Cursor 时的习惯。</p>
+<p>另外一个常用的场景是我会选择具体的代码行让 AI 改动，这一点在 Cursor 做得很好。Claude Code 连接了 IDE 后也能识别到。</p>
+<p><img src="https://lutaonan.com/images/AD.png" alt="ide connect" />
+￼
+不过我感觉实际 Claude Code 并没有很「在意」我选的行，它经常会失控多改些东西，我不确定这是模型还是 Claude Code 的调校问题，我认为 Cursor 在这个场景是有做专门的 prompt 调校的。</p>
+<p>Cursor 做得非常好的其中一个体验是它的 Restore, 你可以随时在 AI 改动的点撤销改动，也可以直接 Undo all 撤销整个会话的改动。这一点 Claude Code 还是逊色不少，现在我不得不在下一次改动前 git commit 我当前的改动。</p>
+<p>Claude Code 2.0 之后新增了 <code>/rewind</code> 命令，也可以基于对话历史进行回撤，但远不如 Cursor 在 GUI 上做得好。而且如果你关闭了当前的对话后，也无法再进行回撤了。</p>
+<p>在 Claude Code 中使用 MCP 一开始让我相当困惑。当我在���目路径通过 <code>claude mcp add</code> 安装 MCP 后，我发现在其它项目中并没有这个 MCP, 后来我才知道，需要指定安装的 scope, 默认是项目范围，如果要安装全局跨项目的 MCP, 需要加一个 <code>--scope user</code> 参数：</p>
+<pre><code>claude mcp add --transport http hubspot --scope user https://mcp.hubspot.com/anthropic
+</code></pre>
+<p>我使用的 MCP 只有 <code>exa</code> 和 <code>context7</code>, 这两个 MCP 都是用于查找文档的。我在 Cursor 中从来不用，因为 Cursor 可以直接在设置中输入文档地址进行索引，对话时用 @docs 就能把文档加到上下文中。这一块我还是喜欢 Cursor 的体验，当然 context7 和 exa 也能完成任务。</p>
+<p>Claude Code 让我比较喜欢的是 Plan Mode. 对 AI 描述要做的事情，它先给你输出一份它的行动计划，我 review 完觉得 ok 才开始做，不 ok 就进一步沟通，直到满意为止。</p>
+<h2>GLM 4.6 的体验</h2>
+<p>说实话在使用 GLM 之前，我对它的质量持怀疑态度。经过一个月深度使用后，我认为它远超了我的预期，并且个人感觉非常非常接近 Claude Sonnet 4 的水平（我用 Sonnet 4.5 还不多，所以��法对比）。</p>
+<p>在此之前，我一直用的是 Sonnet 4, 可以说 Sonnet 4 和我磨合得已经相当好了，它就像跟了我一年的 engineer, 我对它的能力和做事风格相当地熟悉，所以能很好地彼此配合完成任务。因此在接触 GLM 4.6 的期间，我认为我是很有话语权把它们两个进行对比的。</p>
+<p>首先是速度，GLM 4.6 在速度和质量取得了很好的平衡，平均速度我认为比 sonnet 4 更快一点点，偶尔抽风会特别慢。</p>
+<p>质量上，我认为从 bug 的数量上来看，和 sonnet 4 没有我能感知到的差别。我的代码主要以前端 TypeScript 和 Rust 为主，在生成 Rust 代码时，GLM 和 sonnet 4 基本一样一气呵成，偶尔会有错误，但把错误日志再输入给它时，就能修好。</p>
+<p>无论是前端还是后端还是什么语言，对于这两个模型，我的经验认为，只要你能给到足够的文档作为上下文（例如使用 exa, context7）, 效果都会非常好。因为生成功能性的代码主要需要的能力是按照文档进行推理，对于目前旗舰级的模型来说已经不是特别难的事。</p>
+<p><img src="https://lutaonan.com/images/7354206639d34c284a8f08540459813c.png" alt="claude code" /></p>
+<p>而我认为最能体现一个模型真正的编程智能的任务是重构。因为模型 agent 需要自己对整个 codebase 进行理解、搜索、规划重构方案的流程不是照着文档抄那么简单。我特意使用了 GLM 对某个项目进行了技术栈的重构，比如在一个充满 useEffect 的 React 应用，我让它用 @tanstack/react-query 进行重构，GLM 十分出色地完成了任务，而且速度相当快，准确率很高，偶尔出错时，它自动参考 lint error 重新修改也能完成任务。</p>
+<p>用一个比喻来总结 GLM 4.6 和 Sonnet 的对比，<strong>我认为如果说 Sonnet 是 P7 级别的工程师，那么 GLM 4.6 是 P6+ 级别的。有时候 GLM 完成的任务，你需要再提醒多那么一句，它才能达到完美。</strong></p>
+<p>但考虑到这是一个只需要 40 人民币一个月（首月 20）的模型，我觉得完全可以接受了。</p>
+<h2>如何配置 Claude Code 使用 GLM</h2>
+<p>顺便分享一下如果要在 Claude Code 中使用 GLM 需要怎么配置。</p>
+<h3>使用 CC Mate</h3>
+<p>最简单的方法是使用我最近做的 <a href="https://randynamic.org/ccmate">CC Mate</a> 这个小工具。安装好 Claude Code 后，在 CC Mate 填一下 API Key, 所有的配置都会帮你处理好，这时打开 Claude Code 就已经是在使用 GLM 了。</p>
+<p><img src="https://lutaonan.com/images/FlhhtmzT@2x.png" alt="CC Mate" /></p>
+<p>CC Mate 支持多个配置随意切换，所以如果你想用 Kimi 也可以创建一个 Kimi 的配置。</p>
+<p>另外 CC Mate 还有管理全局 MCP 的功能，你可以一键把我文中提到的 context7 和 exa 安装到全局 MCP 当中。</p>
+<p><img src="https://lutaonan.com/images/vqCNRWhu@2x.png" alt="MCP" /></p>
+<p>注意：安装完 MCP 后，需要在 Claude Code 中使用 <code>/mcp</code> 给它们登录授权。</p>
+<h3>手动配置</h3>
+<p>首先购买<a href="https://www.bigmodel.cn/claude-code?ic=UP1VEQEATH">「编码畅玩套餐」</a>, 然后新建一个 API key.</p>
+<p>然后手动修改配置文件 <code>~/.claude/settings.json</code> 如下：</p>
+<pre><code>{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "your-api-key",
+    "ANTHROPIC_BASE_URL": "https://open.bigmodel.cn/api/anthropic",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "GLM-4.5-Air",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "GLM-4.6",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "GLM-4.6",
+    "ANTHROPIC_MODEL": "GLM-4.6"
+  }
+}
+</code></pre>
+<p>配置后，你能正常使用 Claude Code, 但你会发现，如果你使用 Claude Code 的 VS Code 插件，你是进不去的，它强制要求你先登录 Claude 账号。所以你需要再添加一个文件 <code>~/.claude/config.json</code>:</p>
+<pre><code>{
+  "primaryApiKey": "xxx"
+}
+</code></pre>
+<p><code>xxx</code> 只是一个占位符，什么内容都无所谓。</p>
+<p>这时你就可以正常使用 Claude Code 的 VS Code 插件了 (这个配置在 <a href="https://randynamic.org/ccmate">CC Mate</a> 中也已经帮你做好了)。</p>
+<p>P.S. CC Mate 的开发过程完全使用 Claude Code + GLM 4.6, 基本 80% 的代码都是 AI 编写的，我只作为架构设计以及 UI 设计。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/glm-with-claude-code" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2025/4/9</div>
+            <h2 class="title">现代浏览器插件开发指南</h2>
+            <p class="desc">
+最近又写了一本小书。
+这本小书定价 29 元，你可以在 这里 购买 PDF 版本。如果你有特殊需求，也可以购买 Markdown + PDF 版本，价格是 49 元（为了增加盗版成本）。
+
+这本书篇幅不长，但因为比较小众，所以定价稍高，请读者自行斟酌购买。
+
+这是一本关于浏览器...</p>
+          </summary>
+          <div class="content">
+            <p><img src="https://lutaonan.com/images/wxt-book-cover.png" alt="" /></p>
+<p>最近又写了一本小书。</p>
+<p>这本小书定价 29 元，你可以在 <a href="https://mbd.pub/o/bread/aJeUkpZq">这里</a> 购买 PDF 版本。如果你有特殊需求，也可以购买 <a href="https://mbd.pub/o/bread/aJeUkppu">Markdown + PDF 版本</a>，价格是 49 元（为了增加盗版成本）。</p>
+<blockquote>
+<p>这本书篇幅不长，但因为比较小众，所以定价稍高，请读者自行斟酌购买。</p>
+</blockquote>
+<p>这是一本关于浏览器插件开发的书。这本书面向的是那些希望开发自己的浏览器插件满足自己需求的，也许你是专业的前端程序员，或是略懂前端代码的后端人员，在 AI 的加持下，大概都能从中受益。</p>
+<p>之所以想写这本书，是因为我在过去一两年开发过不少浏览器插件（如微信读书笔记同步助手 <a href="https://notepal.randynamic.org">Notepal</a>, 浏览器 AI 助手 <a href="https://sumbuddy.app">SumBuddy</a>, 专注插件 <a href="https://dengtab.com/cn">等等标签</a> 等等），积累了不少经验。这几年越来越多人开始做浏览器插件，尤其是在 AI 时代，浏览器插件作为重要的输入入口，能做的事情越来越多。我想可以把这些经验分享出来，让更多人可以开发满足自己需求的插件。</p>
+<p>插件开发其实不是一件很难的事，特别是现在出现了一些成熟的框架，比如 <a href="https://www.plasmo.com/docs">Plasmo</a>, <a href="https://wxt.dev/">WXT</a>, <a href="https://crxjs.dev/">CRXJS</a> 等。这些插件把代码构建、打包过程都封装得很好，开发者只需要关心插件的逻辑即可。</p>
+<p>我自己用过 Plasmo 和 WXT, 这本书我会使用 WXT 进行教学。因为经过自己的长期实践，我认为 WXT 比 Plasmo 的设计更加合理，配套的工具更好用。当然每个框架有每个框架的利弊，即使你想使用其它框架，你还是能从这本书收获很多框架以外的知识，因为框架只是辅助。</p>
+<p>另外，本书以 Manifest V3 为背景编写，不会讨论 Manifest V2 的内容。如果你不知道两者具体的区别，你也不需要知道（因为我也不知道）。简单来说 V3 比 V2 在安全性上做了更严格的控制，这一点虽然备受争议，但对于大部分的情况不会有太大的影响。</p>
+<p>本书在���及 UI 开发的部分我会使用 React, 这是我自己日常使用的库，对于使用 Vue, Svelte 等其它库的读者，也不需要担心，用什么框架并不是那么重要。并且 WXT 也支持不同的 UI 库。如果你想用其它库，翻看 WXT 的文档即可。</p>
+<p>本书的实战中，我不引入任何样式库，因为会增加额外的和插件开发无关的复杂度。请读者不要计较实例的美观性。</p>
+<p>读这本书前，我默认读者了解以下技术：</p>
+<ul>
+<li>了解 JSON 这种数据结构</li>
+<li>了解基本的 JavaScript/TypeScript, HTML, CSS 知识</li>
+<li>有能力搭建 Node.js 开发环境</li>
+</ul>
+<p>读完这本书后，读者能学习到开发一个浏览器最重要的几个知识点：</p>
+<ul>
+<li>数据存储</li>
+<li>content script UI 的构建</li>
+<li>消息传递</li>
+</ul>
+<p>这几个知识点贯穿了所有实际场景必需的元素，我在开发自己的插件时，基本是围绕这三个基本的功能展开。至于其它更多的插件 API, 读者应该自己按照需求查看文档使用。</p>
+<p>在讲解消息传递的实例中，我用 AI 消息流作为例子讲解，对于需要开发 AI 相关的浏览器插件的读者应该很有启发。</p>
+<h2>目录</h2>
+<ul>
+<li>概述</li>
+<li>插件的基本结构
+<ul>
+<li>manifest</li>
+<li>popup</li>
+<li>content script</li>
+<li>options</li>
+<li>background script</li>
+</ul>
+</li>
+<li>插件 API</li>
+<li>创建插件开发项目</li>
+<li>基本数据存储：Todo List 实战</li>
+<li>进阶数据存储
+<ul>
+<li>监听数据变动</li>
+<li>数据迁移 (Migration)</li>
+</ul>
+</li>
+<li>Content Script 基本知识
+<ul>
+<li>动态注入 content script</li>
+<li>在 content script 中渲染 UI</li>
+<li>真实环境中的一些经验</li>
+</ul>
+</li>
+<li>消息传递
+<ul>
+<li>单次传递</li>
+<li>长连接传递
+<ul>
+<li>实战： 渲染 AI 消息流</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>多语言支持
+<ul>
+<li>插件原生多语言机制</li>
+<li>使用 i18next</li>
+</ul>
+</li>
+<li>附录
+<ul>
+<li>最小权限原则</li>
+<li>处理用户登录</li>
+<li>host permissions</li>
+<li>���时任务</li>
+<li>自动生成不同尺寸的 icon</li>
+</ul>
+</li>
+</ul>
+<h2>一些预览</h2>
+<p><img src="https://lutaonan.com/images/NrGCU6G7@2x.png" alt="alt text" /></p>
+<p><img src="https://lutaonan.com/images/vqMFhDZC@2x.png" alt="alt text" /></p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/browser-extension-development-guide" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2025/4/1</div>
+            <h2 class="title">我们高估了智力的重要性</h2>
+            <p class="desc">在 AI 越来越强大的这段时间里，我思考得比较多的一个问题是，我们是否高估了智力的重要性。
+引起这个思考的原因有很多，一是大语言模型的进化程度让我感受到，语言模型在智能（推理、学习速度、知识广度等）方面已经远远超越人类，而这样的智能是每个人都能运用的。也就是说，人类完全可以把需要...</p>
+          </summary>
+          <div class="content">
+            <p>在 AI 越来越强大的这段时间里，我思考得比较多的一个问题是，我们是否高估了智力的重要性。</p>
+<p>引起这个思考的原因有很多，一是大语言模型的进化程度让我感受到，语言模型在智能（推理、学习速度、知识广度等）方面已经远远超越人类，而这样的智能是每个人都能运用的。也就是说，人类完全可以把需要智能的行动交给 AI 处理，人类更多地是负责决策层面的工作。</p>
+<p>二是因为我自己就是一个智力平平的人，小学当我学到除法的时候，我花了很长时间才理解除法是什么。我在开始学 JavaScript 的时候，也花了很长时间理解什么是 callback, ���什么函数能作为参数被传递和调用。</p>
+<p>但我这个智力平平的人还是得到了算是不错的成果。我总是对别人说，我不是一个很聪明的人，我只是 13 岁就开始学编程，笨鸟先飞罢了，很多人大学学一年就能超过我的水平。所以我才更深刻地体会到，正常水平的技术，往往通过时间可以弥补，在这条水平线，不需要很高的智力。</p>
+<p>不过，即使通过时间可以弥补智力的不足，但不是很多人能在这段时间里坚持下去。这也引出了我认为智力被高估的同时显现出来了另一个问题 —— 自我效能 (self-efficacy) 的重要性被远远低估了。</p>
+<p>所谓的自我效能，是指相信自己有能力成功完成特定任务或应对特定情况的信心。很多复杂的因素决定了一个人自我效能的高低，这并非天生的。成长过程中长辈的态度、通过对他人的观察、个体与环境互动等等都影响一个人的自我效能水平。</p>
+<p>在同样面对一个问题，自我效能低的人，看到的往往全是问题，最终放弃。而自我效能高的人，有强大的信念认为可以解决问题。前者也许在智力上比后者更高，但后者可以通过这种信念一直前进，超越前者。</p>
+<p><img src="https://lutaonan.com/images/sssdccc.png" alt="图由 gpt-4o 生成" /></p>
+<p>尤其是在 AI 时代，智力变成了一种更容易弥补的差距。我认为智力是边际效益递减的，除非超过了某个阈值。但这永远是很小一部分的人。像我这样智力平平的人是多数，我们只是站在了巨人的肩膀上。就像 Dijkstra 只有一个，这个世界也需要他这样的天才，但我们还是可以享受他给我们带来的成果。</p>
+<p>这不是反智，而是我认为，智力水平有一个临界点，对于临界点以下的人，智力的重要性被高估了，因为智能越来越不稀缺，稀缺的是自我效能，是主动利用智能的人。</p>
+<p>自我效能是完全可以通过后天训练的。自我效能是心理学家 Albert Bandura 提出的概念。他总结了影响自我效能的四种因素：</p>
+<h3>掌控经验 (Mastery Experiences)</h3>
+<p>个体通过亲身成功完成任务的经验来建立自信。反复的成功会增强自我效能，而失败（尤其是早期或没有应对策略时的失败）则会削弱它。</p>
+<p>我觉得这里指的「成功」并非大成功，而是细微的成功。例如在我学习编程的早期，我通过写出各种各样的��程序获得这种成功感，对我建立技术自信有很大的帮助。</p>
+<h3>替代经验 (Vicarious Experiences / Modeling)</h3>
+<p>观察与自己相似的人成功完成任务，会提升观察者对自己也能做到的信念。看到别人能行，会觉得“我也许也可以”。</p>
+<p>对我来说，小时候读的名人（科技精英）传记就是一种 Modeling, 尤其是李开复的《世界因你不同》，这些「洗脑」式的输入，会让我越来越希望自己能成为这样的人。</p>
+<p>乔布斯有一句广为流传的话，他说</p>
+<blockquote>
+<p>Life can be much broader once you discover one simple fact: Everything around you that you call life was made up by people that were no smarter than you.</p>
+<p>一旦你认识到一个简单的事实——你周围那些你称之为“生活”的东西，都是由并不比你聪明的人创造出来的——你的人生就会变得更为广阔。</p>
+</blockquote>
+<p>乔布斯从更极端的思路获得高度的自我效能感 —— 通过对比别人不行，觉得自己可以。</p>
+<h3>社会说服 (Social Persuasion):</h3>
+<p>受到他人的鼓励和积极评价可以增强自我效能感。而负面评价则会削弱它。</p>
+<p>这个条件比较被动，这里不谈。</p>
+<h3>生理与情绪状态 (Physiological and Emotional States)</h3>
+<p>个体在面对任务时的生理反应和情绪状态会被解读为自身能力的信号。如果将紧张解读为“我不行”的证据，自我效能会降低；如果解读为“兴奋”或“迎接挑战”，则可能不会降低甚至会提升。</p>
+<p>在这个方面，我面对舞台的经验可以充分论证。记得第一次面对众人做技术分享和第一次上台唱歌，我紧张得不行，表现都很糟糕。随着不断地强迫自己上台，我发现自信完全取决于自己的念头，我学会在上台前欺骗自己是一个有很多粉丝的人，台下的人对我非常崇拜，或很喜欢听我唱歌，这样的念头让我在台上的表现有很大很大的改进。</p>
+<p>人是事件的反应器，通过刻意训练，是可以掌控自己的反应的。</p>
+<p>以上是我对 AI 时代的到来的其中一点思考，希望能鼓励到和我一样智力平平的人。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/oi" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2025/2/9</div>
+            <h2 class="title">我如何使用 Apple Notes 做笔记</h2>
+            <p class="desc">我从两年前开始放弃了所有笔记软件，换用 Apple Notes 记录我的所有笔记。这个举动缘于我读了 Tiago Forte 的一本书 The PARA method.
+
+可能大家比较熟悉他的另一本书 Build The Second Brain, 是关于如何使用笔记软件构建自己...</p>
+          </summary>
+          <div class="content">
+            <p>我从两年前开始放弃了所有笔记软件，换用 Apple Notes 记录我的所有笔记。这个举动缘于我读了 Tiago Forte 的一本书 The PARA method.</p>
+<p><img src="https://lutaonan.com/images/4ti1KO8A@2x.png" alt="the para method" /></p>
+<p>可能大家比较熟悉他的另一本书 Build The Second Brain, 是关于如何使用笔记软件构建自己的「第二大脑」。这本书也有提到他的 PARA 理论（我在我之前的文章也有提到过<a href="/blog/how-do-i-take-note/">我如何应用这个理论</a>管理我的笔记）。两本书都读过以后，我认为 The PARA Method 这本书更偏向实操，我从中收获了更多的方法论。如果你只想读一本，那么我推荐读这一本。</p>
+<p>读完这本书后，我立即在 Apple Notes 中基于 PARA 方法建立起了笔记组织的形式，这一套组织形式一直用到了两年后的今天都没有改变过。也就是说，这两年来，在做笔记时我再也没有花过时间去想应该如何组织我的笔记，光从这一点，就让我受益颇深，我可以没有任何心智负担地迅速记下我需要的东西，不用担心我应该怎么记，一切都是那么的简单。</p>
+<p>这篇文章就是想和你分享我如何在 Apple Notes 记笔记，我在 PARA 的基础上根据我自己的实际场景做了一点小小的改良。希望对你也有所启发。</p>
+<h2>为什么是 Apple Notes</h2>
+<p>在分享方法论之前，我想先解释为什么我选择了 Apple Notes. 我认为 Apple Notes 有很多优点。</p>
+<ol>
+<li>它是系统自带的，我在手机、电脑上可以直接使用，不需要安装额外的 App</li>
+<li>它天然是支持同步的，不需要注册账号，不需要把资料上传到别人的服务器上。It just work.</li>
+<li>你可以直接在 Apple Notes 中粘贴文件、图片、音频，没有限额（严格地说这也占用你的 iCloud 存储，但我本身已经买了存储，这变成了边际成本）。</li>
+<li>Apple Notes 打开的速度很快。</li>
+</ol>
+<p>当然 Apple Notes 也有缺点，但两年使用下来，我没有因为这些缺点感到被限制，比如：</p>
+<p>Apple Notes 支持的格式有限，只有最基本的列表、标题、加粗等等的文字样式格式。但我用下来发现，我根本不需要使用什么高级的格式。有人问我 Apple Notes 不支持代码块，你是怎么记代码相关的笔记的？我说我基本不会把代码片段作为���记来记。比较多的场景是一些 JSON 格式的片段，我只会直接粘贴到笔记里，不加任何的格式。</p>
+<p>我找到了两条比较经典的笔记：</p>
+<p><img src="https://lutaonan.com/images/X0X6u4op@2x.png" alt="" /></p>
+<p><img src="https://lutaonan.com/images/5ATMUUFq@2x.png" alt="" /></p>
+<p>可以看到，里面不仅有 JSON, 还有 toml, 还有命令行。甚至还会有 spell check 的红线让它显示得很丑。但是我一点也不在意。<strong>因为它们是拿来用的，不是拿来看的</strong>，我不在乎它好不好看，只要我需要用到的时候能找到拿来用就好了。</p>
+<p>也就是说，「美观」在我记笔记的需求里排不上什么优先级，我的最高优先级是能快速打开，快速记录，让我记东西的摩擦力降到最低。能帮我当下的想法、要处理的事情相关的信息记下来才是最重要的。所以我看过很多人把 Notion 模板做得很漂亮，也不为所动，因为对我来说这不是我需要的东西。不可否认，美观的笔记系统能给人情绪价值，它没有对错之分，只要合适自己就好。所以最重要的是知道自己是否需要，如果你认为这对你来说不是很重要，就回归简单吧。</p>
+<p>Apple Notes 也没有「双链」功能，这是现代流行的笔记软件中很重要的功能，我在用 Logseq 的时候也被这个功能打动，因为它能把相关的笔记自然地关联到一起，带来额外的启发。最初用 Apple Notes 时我也担心会不会因此失去了这个优势，但用下来才发现，我并不是那么的需要它，即使没有，也没有让我感觉因为没有了他而失去了灵感。</p>
+<p>Apple Notes 的标签功能也很弱，但我不使用标签。</p>
+<h2>PARA 是什么</h2>
+<p>虽然在之前的博客也提到过 PARA, 但我还是想在这里简短地解释一下我所理解的 PARA 是什么。</p>
+<p>PARA 的全称是 Project, Area, Resource, Archive. 翻译成中文就是「项目」「领域」「资源」「归档」。它代表了一个笔记应该放在什么地方以及一个笔记的流动过程。</p>
+<p><img src="https://lutaonan.com/images/PARA.jpg" alt="PARA" /></p>
+<p>没错，在 PARA 的方法论中，笔记是可以「流动」的，它有时候在 Project, 当项目结束后，它不再被需要，就会流动到 Archive. 如果它在以后有利用价值，它可能会流动到 Area 或者 Resource.</p>
+<ul>
+<li>Project 指的是你现在���在进行的项目，比如你正在构思的一篇文章，你正在做的一个项目等等</li>
+<li>Area 指的是和你有关的领域，比如如果你是设计师，那么设计就是一个你的领域。</li>
+<li>Resource 指的是你会用到的资源，个人理解它和 Area 是一样的，只是优先级的不同。假如你是设计师，你偶尔会了解数字货币，但它在你生活中的优先级比较低，那么数字货币相关的笔记应该归类为 Resource</li>
+<li>Archive 指的是不再需要的笔记。通过我会把 Project 中完成的或者难产的项目拖动到 Archive.</li>
+</ul>
+<p>理解 PARA 的关键是理解 PARA 的哲学：<strong>你记下的笔记应该要服务于你的行动</strong>。</p>
+<p>也就是说，在 PARA 的系统里，当你想要把东西记下来时，你的 mindset 应该是，这条笔记和我接下来的行动有什么关系？如果没有关系，那么它应该放在 Area 还是 Resource?</p>
+<p>在 The PARA Method 一书中，开篇的一句话能解释这个哲学： </p>
+<blockquote>
+<p>Every word in this book is designed to do one thing: propel you forward into taking action</p>
+<p>这本书中的每一个词都是为了一个目的：推动你付诸��动。</p>
+</blockquote>
+<h2>Apple Notes 中的 PARA</h2>
+<p>简单了解了 PARA 后，看看我如何在 Apple Notes 中使用 PARA.</p>
+<p>我在 Apple Notes 中会单独建立一个 PARA 目录：</p>
+<p><img src="https://lutaonan.com/images/Projects.png" alt="PARA 目录" /></p>
+<p>里面有基本的 Projects, Areas, Resources, Archived 文件夹。在这个基础上，我有两个改良，第一个是添加了一个 Drafts 文件夹，用于记录我日常的零碎想法：</p>
+<p><img src="https://lutaonan.com/images/cdvrCv2v@2x.png" alt="" /></p>
+<p>这些想法一般是在手机上记录下来，在有空的时候进行深度思考和研究，有些会最终成为一篇推文，或者基于想法变成一篇博客文章。</p>
+<p>第二个改良是增加了一个 Inbox 文件夹，用来存放打算做的项目，这些项目还没进行深入的思考，不确定是否立项来做。如果想清楚要做，我会把它拖动到 Projects 中。否则直接拖到 Archive 归档。</p>
+<p>Projects 目录是我最常用的，因为里面都是当前正在进行的项目：</p>
+<p><img src="https://lutaonan.com/images/P.A.R.A.png" alt="" /></p>
+<p>比如，当我��定要写一篇长文，就会在 Projects 中新建一个文件夹，比如现在这篇文章，就是在 Apple Notes 里写的。有了这个文件夹后，当我看到任何和这个项目相关的信息，就会把它记在这个文件夹当中：</p>
+<p><img src="https://lutaonan.com/images/1sxlvYq4@2x.png" alt="" /></p>
+<p>也就是说，当我看到任何关于 Note taking 主题的值得记下来的东西时，我很清楚要把它放在哪里，因为它和我正在进行的项目有关系。</p>
+<p>这也解决了一个很普遍的问题，很多人想记笔记，想有「第二大脑」，却不知道应该记什么，或者记下来很多，最后都只是放在自己的笔记软件里，发挥不出任何作用。<strong>而在 PARA 的系统中，你清楚地知道你应该记什么笔记，因为你知道哪些信息和你正在做的事情有关系。这些笔记才是真正能发挥作用的</strong>。</p>
+<p>比如我即将写一篇在我 30 岁时发布的博客文章，虽然还没开始写，但它是我的一个 Project, 那么当我读到和这个主题相关的信息，就会把它记在这个 Project 里，当我真正写这篇文章的时候，能直接参考它们，对于我来说，这才是有用的笔记：</p>
+<p><img src="https://lutaonan.com/images/LMTx8pv0@2x.png" alt="" /></p>
+<p>Projects 不仅仅是项目，它还可以是即将到来的一个事件(Event)，也可以是你正在研究的一个课题。比如你约了一个重要的人，你需要记下来这次约会需要准备点什么。约会结束后，就把它拖动到 Archive.</p>
+<p>再举一个例子，比如你正在开发一个软件，可能需要记一些技术相关的笔记。在以往，可能你会把这些笔记按主题记下来，比如 React, Vue, Rust, 前端, 后端之类的分类。但在 PARA 中，你应该为你正在开发的软件创建一个 Project，无论你想记下来的技术笔记是什么分类，都放到这个 Project 当中。这样记下来的笔记才是真正有价值的，因为它真实地服务于你正在开发的项目，你在开发时可以反复在一个地方参考。</p>
+<p>项目结束后，你可以将整个 Project 拖到 Archive, 不需要再管它。如果你认为 Project 中的一些笔记有复用的价值，就把它拖到 Areas 或 Resources 当中。Apple Notes 的拖动十分方便。但按照我的经验，一般来说直接 Archive 整个 Project 也没什么问题，因为它不是被删了，你还是能通过搜索重新找到它。这时 Archive 的笔记又会「流动」到 Project 当中。</p>
+<p>我自己的 Areas 和 Resources 其实很少碰，基本只在 Projects 和 Archive 中活跃：</p>
+<p><img src="https://lutaonan.com/images/JKnjEHF5@2x.png" alt="" /></p>
+<p>使用 PARA 的另一个好处在于，只要展开我的 Projects 目录，我能一目了然我正在做的事情。我不再需要单独的 Todo 工具，因为 Projects 就是我的 Todo, 而且 Apple Notes 也有 checklist 功能。这也是 The PARA Method 中所说的：</p>
+<blockquote>
+<p>You will gain greater focus on what matters most: You will have greater clarity about what’s important so you can intentionally move your life into alignment with your interests and goals.</p>
+<p>你将更加专注于最重要的事情:你会更清晰地了解什么是重要的,从而有意识地将你的生活与自身兴趣和目标协调一致。</p>
+</blockquote>
+<h2>常见问题</h2>
+<h3>没有双链，如何找回笔记</h3>
+<p>善用搜索。虽然只是关键字查询，但按照我的经验来看，这就足够了。比如我在 Apple Notes 记过我常用的 API key, 我只要搜索 azure 这个词，我就能立刻找到，我甚至都不知道它被我放在哪里了：</p>
+<p><img src="https://lutaonan.com/images/bdraKqUz@2x.png" alt="" /></p>
+<h3>怎么把旧的笔记迁移过来</h3>
+<p>不需要迁移。在新的工具重新开始，需要用到的时候才在旧的工具重新找回，有必要时再复制过来。反正没人要求你用新的工具就把旧的数据都删掉。而且，我相信你最后会发现，你并不怎么需要找回你的旧数据 😂 这两年我就没打开过我以前一直用的 Logseq, 也没有做任何迁移。</p>
+<h2>结论</h2>
+<p>以上的分享不一定适合所有人，但它非常适合我，我也从这套系统中得到了很大的解放。你甚至可以什么系统都不用，在同一个文件夹记下来所有东西，最后你会意识到，重要的不是把笔记放在哪里，而是感谢自己当初记了下来。这就是为什么降低记录的摩擦力是如此地重要。</p>
+<p>PARA 是一个方法，你不一定要用 Apple Notes, 你可以在所有的工具用它。不要让工具阻碍了自己最重要的事 —— take action. 真正有用的笔记是帮助你 take action 的笔记。</p>
+<p>P.S. 这篇文章在 Apple Notes 写成：</p>
+<p><img src="https://lutaonan.com/images/InD52HXe@2x.png" alt="" /></p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/apple-notes-and-para" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2025/2/8</div>
+            <h2 class="title">新 MacBook 的设置和软件</h2>
+            <p class="desc">趁着国补，把手头用了 5 年的 MacBook Air M1 换成了 MacBook Pro 14 寸 M4. 顺便手动重新配置新电脑，在此记录一下每次设置新电脑时我会做的一些设置和必装的软件。
+设置
+把点按切换成轻点：
+
+我不喜欢用触摸板点按拖动来移动窗口，觉得有点费力，所以我...</p>
+          </summary>
+          <div class="content">
+            <p>趁着国补，把手头用了 5 年的 MacBook Air M1 换成了 MacBook Pro 14 寸 M4. 顺便手动重新配置新电脑，在此记录一下每次设置新电脑时我会做的一些设置和必装的软件。</p>
+<h2>设置</h2>
+<p>把点按切换成轻点：</p>
+<p><img src="https://lutaonan.com/images/%E6%88%AA%E5%B1%8F2025-02-08%2015.17.32.png" alt="点按切换成轻点" /></p>
+<p>我不喜欢用触摸板点按拖动来移动窗口，觉得有点费力，所以我会调整为三指拖移。旧版本的 OS X 可以直接在系统设置中调整，新版本的 macOS 竟然把它归类到辅助功能里了：</p>
+<p><img src="https://lutaonan.com/images/yTz2V0M4@2x.png" alt="三指拖移" /></p>
+<p>把 Control 键和 Caps Lock 键互换。因为我需要频繁使用 Control 键，Caps Lock 的位置是最合适的，这也是 HHKB 的默认布局：</p>
+<p><img src="https://lutaonan.com/images/%E6%88%AA%E5%B1%8F2025-02-08%2015.23.55.png" alt="Control 和 Caps Lock 互换" /></p>
+<p>取消 Spotlight ���所有索引，因为我用 Raycast, Spotlight 的索引会浪费计算资源:</p>
+<p><img src="https://lutaonan.com/images/EubH3SpF@2x.png" alt="取消 Spotlight 的所有索引" /></p>
+<h2>软件</h2>
+<ul>
+<li><a href="https://www.microsoft.com/en-us/edge">Microsoft Edge</a>: 用了很多年的主力浏览器</li>
+<li><a href="https://qingg.im/">清歌五笔输入法</a>: 最好用的五笔输入法</li>
+<li><a href="https://www.raycast.com/">Raycast</a>: 不必多说</li>
+<li><a href="https://www.cursor.com/">Cursor</a>: 目前主力 IDE, 也是 Cursor 长期的订阅用户</li>
+<li><a href="https://cleanshot.com/">CleanShotX</a>: 最好用的截图软件，除了截图还有很多好用的小功能（比如 OCR, 录屏）</li>
+<li><a href="https://1password.com/">1Password</a>: 密码管理</li>
+<li><a href="https://www.warp.dev/">Warp</a>: 主力 Terminal Emulator, 已经离不开通过 AI 写复杂的命令</li>
+<li><a href="https://bjango.com/mac/istatmenus/">iStat Menus</a>: 在 Menu bar 显示系统信息，我用来实时看���网络传输速度和内存使用情况</li>
+</ul>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/2024-new-macbook-setup" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2024/12/28</div>
+            <h2 class="title">2024: 在夜海中观望浪潮</h2>
+            <p class="desc">高中时我读吴军的《浪潮之巅》，觉得很可惜，我出生太晚，错过了一个又一个的浪潮。我总是想，如果我身处这些浪潮，是否也会造就一点什么？我是不是也能创造一家了不起的企业而为人常道?
+那时我才 17 岁，我在沙滩上观望浪潮，抱怨生不逢时。而现在，我 29 岁，已经在海中游泳多时。就在这几...</p>
+          </summary>
+          <div class="content">
+            <p>高中时我读吴军的《浪潮之巅》，觉得很可惜，我出生太晚，错过了一个又一个的浪潮。我总是想，如果我身处这些浪潮，是否也会造就一点什么？我是不是也能创造一家了不起的企业而为人常道?</p>
+<p>那时我才 17 岁，我在沙滩上观望浪潮，抱怨生不逢时。而现在，我 29 岁，已经在海中游泳多时。就在这几年，OpenAI 发布 ChatGPT 后，这片海似乎又卷起了一波巨大的浪潮，又有人站在了浪潮之巅，但我还没有。我已经无法再抱怨生不逢时，因为我已经在海里了。在很多个深夜，我差点就想承认，我这辈子只能是一个普通人，我太高估自己。但到了第二天，我又开始不服气，还是不能接受作为一个普通人活着，想做出伟大的产品，想做一家伟大的公司，想在世界上留下一点美妙的痕迹。</p>
+<p>知道答案的人只有未来的我自己，所以每当这些迷茫时刻，我总会��起昨夜派对的《夜海的秘密》：</p>
+<blockquote>
+<p>生命中所有来去 都是月亮的潮汐</p>
+<p>只有闭上眼才能看到 夜海的秘密</p>
+<p>你会看到有船从身旁驶去</p>
+<p>船上站着来自未来的自己</p>
+<p>他逆着霞光 看不清模样</p>
+<p>如一尊塑像 带着先知般的哀伤</p>
+<p>只是沉默望着你 一句未讲</p>
+<p>你蓦然落泪 想一路追上</p>
+<p>跟随他去往 那迢遥未知的远方
+可是未来还未来 唯有此刻
+是真实</p>
+</blockquote>
+<p>昨夜派对的歌的歌词，就像诗一样，能给我一点疗愈。我习惯通过文学作品自我疗愈。别人问我，为什么还能保持阅读的习惯？我都会回答：如果你发现我某一段时间读特别多的书，那就是因为我这段时间过得非常不好，我需要从书中寻找答案。</p>
+<p>2024，我读了 30 多本书。</p>
+<p>因为想做一家伟大的公司，我读了柯林斯的《基业长青》和《卓越基因》，研究那些成功的企业是怎么走过来的。</p>
+<p>因为想做出伟大的产品，我读了梁宁的《真需求》，lululemon 创始人的《lululemon 方法》，张小龙的《微信背后的��品观》。</p>
+<p>其中一本叫做《做难而正确的事》（英文名是 Fall in Love with the Problem, Not he Solution） 让我印象很深刻，它不仅是一本给我打兴奋剂的创业鸡汤，它还教会了我，什么是真正的 Make something people want.</p>
+<p>这些书让我对做产品有了另一个体会：如果我想做一个影响范围非常大的产品，我就需要做让人上瘾的「毒品」，要做满足用户「贪嗔痴」的产品。因为 PMF (product-market fit) 的最重要的指标是用户留存率。</p>
+<p>恰好我读到了一本《玩家思维：游戏设计师的自我修养》，了解到了游戏让人沉迷的原理，大概也能运用到产品中去。</p>
+<p>今年上半年我的朋友启师傅来佛山，我们在先行书店见了一面，期间我们聊到，做互联网产品有点厌倦，想做一些真正看得见摸得着的东西，能让用户在手上把玩，然后赞叹一句 wonderful 的东西，而不是拿着手机给别人看，说「你看我写的这个 App…」。</p>
+<p>于是我想到 18 年我曾经卖过一段时间的程序员贴纸，那时我发现国内没有人在做，在国外买又非常贵，动辄一张几美元。那时我联系了一家质量非常好的厂家，做了一批质量很好的开���项目 logo 贴纸，卖得非常不错。更重要的是，中国的程序员终于可以在国内买到质量又好又便宜的贴纸。不过因为我还在上班，有点忙不过来，最后关掉了店铺。</p>
+<p>后来我在杭州参加 AdventurX 的活动，趁着机会又见了多年的网友 Linmi, 他是 Notion 中文社区的负责人。我们也聊到了这件事。他鼓励我重新把这件事做下去。</p>
+<p>回到家后，我重新认真思考了这件事。我确实应该重新捡起来卖贴纸这门生意，但不能像几年前一样只卖贴纸。我相信程序员（或者泛互联网从业者）需要的不止是贴纸，我们有我们独特的文化，我们有我们真正发自内心热爱的东西，我们乐意把它展示出来。</p>
+<p>所以我决定把这件事用经营一个品牌的方式重新去做，贴纸只是其中一个产品。无论在后来是卖贴纸还是卖其它东西，我希望能聚集一群有相同文化认同的朋友，做出这个群体喜欢的产品。我想了很久品牌的名字，最终还是冒了一个风险，取了一个只有程序员会懂的名字 PaddingLeft, 这是一个 CSS 属性的名字。幸运的是，我居然能买到 <a href="https://padding-left.com">padding-left.com</a> 这个域名。</p>
+<p>我花了些时间选择工厂，甚至跑到了工厂观察他们的机器，和工厂聊价格排期。终于重新上线了店铺。</p>
+<p>贴纸卖了一段时间后，其实没有赚到多少钱。期间我一直在想下一个单品应该做什么。恰好那段时间我一直想给自己买一条项链，何不就做项链？</p>
+<p>起初我跟一些人聊这个想法，他们都不认可做项链，认为程序员没有戴项链的习惯。这个观察其实不无道理，可是在做这个品牌的时候，我其中的一个想法是可以通过 PaddingLeft 的产品，让用户在使用我们的产品的同时能增加自己的时尚属性，摆脱大众对互联网工作者的刻板印象。而且项链可以做得非常精致，也适合送礼。</p>
+<p>这个想法有点自大，但我认为值得尝试。</p>
+<p>第一批项链做出来后，卖得也不错。</p>
+<p><a href="https://pdlft.taobao.com"><img src="https://lutaonan.com/images/lecklace.png" alt="项链" /></a></p>
+<p>做 PaddingLeft 的这段经历，虽然也和互联网有点关系，但后来我才慢慢意识到，我在做和做软件截然不同的东西。我对供应链、库存有了新的认识，这些是在做软件的时候不需要处理的问��。和传统行业的人打交道，沟通的方式也和在互联网公司里沟通的方式截然不同。关于这些，我想在以后可以专门再写一篇和大家分享。</p>
+<p>在开单的喜悦过后，我又开始想，这到底是一门多大规模的生意？18 年我卖贴纸，我只是把它当作赚外快来看待，如果一个月能带来 2000 块的收入，我会觉得是不错的零花钱钱。但是现在，我是在为自己的生计赚钱，我要思考的问题变成了，从商业上来讲，这是一个值 2 万人民币的 market, 还是值 5 万，还是值 10 万？如果它只是一门值 5 万的生意，我有必要做下去吗？或者说，它有可能发展成价值 20 万规模的生意吗？它是一个可以「流动」的生意吗？</p>
+<p>就在刚刚，又有人在店里下单买了些程序员贴纸，于是我走到工作台一张一张地放进包装袋。我边发货，边盘算这单赚了多少钱，得到的数字是 8 块。我忍不住笑了。我曾经的日薪是这一单的 100 多倍。我做的这件事情，它真的有意义吗？</p>
+<p>没有人知道答案，我只能安慰自己，这件事总得有人做，而我适合做。我了解程序员、设计师、产品经理这些人喜欢什么，因为我就是程序员。每卖出一张贴纸，我都会给对应的开源项目捐一块钱，以现在的定价，我基本是在做慈善。现在也有很多店做程序员贴纸，但没有人这么做过，<strong>因为我做过开源，我知道开源项目的窘境，这就是文化的一部份，也是做这个品牌的意义</strong>。如果你曾经买过 PaddingLeft 的贴纸，你会发现我用的自封袋和普通的透明袋有点不同，因为我用的是环保可降解的自封袋。这对用户来说没有丝毫影响，但我挺享受这种自我感动，这也是其中的意义。</p>
+<hr />
+<p>直到现在，我还不知道，我还要在海里游多久，才能游到浪潮之巅。我想起曾经的一场梦，梦到在一个饭局，张一鸣就坐我旁边，我说我会有一天像你这样的。张一鸣笑了笑，我也笑了笑，然后梦就醒了。</p>
+<p>我的这些执着在多年后是否会成为笑话？Think different 广告中的那句「只有那些疯狂到认为自己能改变世界的人，才真正改变了世界」这句话，到底是不是真的？妈妈，你 10 年前和我说的，算命的说我 30 岁会创业成功，到底是不是真的？</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/2024-summary" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2024/10/9</div>
+            <h2 class="title">AI 和写作</h2>
+            <p class="desc">Sam Altman 最近有一个关于 AI 和写作的访谈，让我开始思考 AI 辅助写作这个课题。
+在辅助生产代码方面，Cursor 和 GitHub Copilot 已经证明了 AI 和人类在编程方面的协作非常有效。通过代码的上下文和注释，加上人类显示声明需求，AI 能很好地完成...</p>
+          </summary>
+          <div class="content">
+            <p>Sam Altman 最近有一个<a href="https://www.bilibili.com/video/BV1C31qYFEiW">关于 AI 和写作的访谈</a>，让我开始思考 AI 辅助写作这个课题。</p>
+<p>在辅助生产代码方面，Cursor 和 GitHub Copilot 已经证明了 AI 和人类在编程方面的协作非常有效。通过代码的上下文和注释，加上人类显示声明需求，AI 能很好地完成写代码任务。</p>
+<p>我在思考在写作的时候，是否也能有一个 Copilot 辅助人类更好地写作。</p>
+<p>大部分人不会进行深度写作，根据二八法则，80% 的人在消费 20% 的人生产的内容。这 80% 的人，偶尔进行浅度写作，例如写社交网络的动态、写用于工作中用于信息同步的文档。这类写作，我认为 AI 可以辅助的地方非常有限，用户基本不会主动为这样的场景寻找专门的写作工具或到 ChatGPT 这样的聊天窗口专门改写润色。这样的场景将来会被系统级的 AI (如 Apple Intelligent) 解决。</p>
+<p>有的人希望写作，但不知道应该写什么。我曾经在书店看到过一本书，叫《642件可写的小事》，如标题所言，里面有 642 个开头，可以随便选一个续写。现在也有一些这样类型的 App. 这些书和 App 乍看起来很有意思，能解决不知道���什么的问题，但用起来我发现我根本不想写，因为我对里面的话题毫无兴趣。</p>
+<p>我认为 AI 能很好地解决这个问题，因为我们可以在 prompt 中告诉 AI 自己的爱好和关注的领域，来定制化地生成自己会感兴趣的创意写作话题。</p>
+<p>Notion 流行后，很多笔记工具开始标榜自己是「思维的工具」(Tools for thought). 其实写作这个行为本身就是「思维的工具」。Sam Altman 在访谈中说「写作是思考的外化」(writing is externalize thinking)，而且「写作是模糊想法的放大器」。应该有不少人有同样的感觉，我们每天有很多想法和灵感，我们以为我们对这些想法非常清晰，但其实如果试着把想法写下来（或说出来），才发现很多思考在头脑内部其实处于非常混沌的状态。只有通过思考的外化（交流、写作），才会发现思维的漏洞、连结零散的思维。在修补思维漏洞的过程中，混沌的想法会逐渐变得健壮 (robust). 思考和灵感就像一颗种子，它非常迷人，但在播种前，它什么也不是。写作就是播种，认知是你的土壤，它会长出你意想不到的枝叶，然后又生长出新的枝叶，这就是为什么「写作是模糊想法的放大器」。</p>
+<blockquote>
+<p>造成在头脑中的想法非常混沌的原因，是人脑无法承受过高的「认知负荷」 (John Sweller 提出的理论) 。借助书写可以把信息扩展到外部记忆，使得人在处理复杂信息时能更好地理解和思考。</p>
+</blockquote>
+<p>很多人害怕写作，认为写作有门槛，但我不这么认为。我认为只要会思考，就会写作；只要能和人正常沟通，就会写作。写作只有把文字变成作品被品味被评价才是一种有门槛的艺术。我们受学校教育的影响，把写作完全视作一种文学艺术，才让人对写作感到害怕。却没有人教育我们，写作是一种思维的工具，写作可以帮助我们思考。我们其实可以只为自己写作，它是没有门槛的。把写作视作和自己对话，你就会发现写作也就是那么一回事儿。和自己对话需要遣詞造句吗？不需要。需要遵循什么文章结构吗？不需要。</p>
+<p>把写作看作是思维的工具后，我对 AI 辅助写作有了全新的思考角度。从表面看，我们似乎需要的是辅助我写作的 Copilot, 但在本质上我们需要的是辅助思考的 Copilot.</p>
+<p>现在很多文本编辑器都有 AI 功能：自动补全、自动总结、选中文本 Ask AI, 重写、润色等等。但我对这些功能在写作中的作用非常失望，真正在写作时，这些功能都是非常 annoying 的，而这不止我一个人有这样的感受：</p>
+<p><img src="https://lutaonan.com/images/CleanShot%202024-10-09%20at%2015.54.33@2x.png" alt="" /></p>
+<p>这些功能，完全不能称作写作辅助，它们只不过是文本处理辅助罢了。它们对写作毫无用处，甚至有反作用。它们对思考也毫无用处，无法「放大」我的思考。</p>
+<p>当写作作为一种思维工具时，我不需要 AI 辅助我自动补全，甚至有些可以生成一个段落的文字。这不是写作，这是在制造垃圾。</p>
+<p>到底什么样的形式是一个好的写作 Copilot, 我也没有答案，但我认为它一定不能是侵入式的。它应该在一旁默默地观察我写出来的想法，然后在合适的时候告诉我它对此的观点。它有比我多得多的知识量，可以做到：</p>
+<ul>
+<li>在我提出一个观点时，找出其中可能的逻辑漏洞，帮助我更完整地思考。</li>
+<li>在我提出一个观点时，找出其在学术研究中对应的名词可以解释这个观点，甚至找出对应的科学实验、论文、现实中的案例。这在非虚构类写作中十分有帮助。我最近在读 Ali Abdaal 的 Feel good productivity 一书，里面十个观点有八个都能举出一个科学��验来论证，我基本可以单方面认为 Ali 一定是在用 GPT 来辅助他写这本书的。</li>
+<li>找出我在写作风格中的缺点，比如过于冗长，信息密度过低，句子难以理解等等。</li>
+</ul>
+<p>也就是说，写作除了和自己对话以外，增加了和 AI 对话的一层。它可以提供灵感、帮助做 research, 写作风格指导等等的帮助。</p>
+<p>虽然我希望有这么一个写作 Copilot 出现，但我觉得很难做出一个这样的 Copilot 出来。它的难点在于，不同类型的写作有着截然不同的需求，如果需要匹配不同的需求，最终还是会变成一个 Chat IM 的形态。上面提到的需求，其实直接使用对话也能解决，能进一步做的无非是在文本编辑器里加上选中文字展开对话，预设一些跟写作相关的 prompt 而已。</p>
+<p>至于 AI 是否会扼杀写作，我不这么认为。Sam Altman 在访谈中也提到了这点：当你读到很好的作品，你会想去了解作者，这个作者经历的事情，他的思考方式，慢慢地和作者形成一个连结。这是 AI 做不到的。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/ai-writing" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2024/8/10</div>
+            <h2 class="title">「代码艺术家」不会被 AI 取代</h2>
+            <p class="desc">最近大量地使用 Cursor 替代了 VS Code, 开始习惯直接在编辑器里告诉 AI 我的需求，让它来代替我写出代码段。
+请注意，我用了「代码段」这个词，而不是「代码」，因为我想做一个区分 —— 按照我目前的经验来看，生成式 AI 非常擅长生成一段内聚的代码，而不是一整个应用...</p>
+          </summary>
+          <div class="content">
+            <p>最近大量地使用 <a href="https://www.cursor.com/">Cursor</a> 替代了 VS Code, 开始习惯直接在编辑器里告诉 AI 我的需求，让它来代替我写出代码段。</p>
+<p>请注意，我用了「代码段」这个词，而不是「代码」，因为我想做一个区分 —— 按照我目前的经验来看，生成式 AI 非常擅长生成一段内聚的代码，而不是一整个应用程序。</p>
+<p>在没有 AI 生成代码前，我写代码也是这样的一个流程：</p>
+<ol>
+<li>思考整个应用的架构、模块</li>
+<li>选择适合的技术栈</li>
+<li>开始写代码，设计目录结构、抽象</li>
+<li>真正开始实现实现</li>
+</ol>
+<p>AI 也许能为第 1 和第 2 点提出建议，但我目前不需要。第 3 点我认为对于稍微复杂一点的生产级应用， AI 还做不到把这一块也做到。可能很多人看到现在 Claude 直接能写出一个全功能的 Todo List 就惊叹 AI 要取代程序员了，我觉得真正写过一个完整的给用户使用的「应用」的朋友对此都会很淡定。</p>
+<p>对于我来说，只有在第 4 步（实现） 的阶段才真正能杠杆 AI 的能力。我会尽可能地描述清楚我的需求，让 AI 能理解我要做的任务，让它来生成满足我的抽象的代码，或修改现有的代码。</p>
+<p>这里我提到的<strong>描述清楚我的需求</strong>是用 AI 生成代码中最重要的一点。所谓的「需求」不仅仅是描述这个函数需要做什么事情，还需要包含这个函数应该接收什么参数，返回的是什么数据结构。</p>
+<p>例如，我在做的一个应用，其中我需要一个上传文件到 S3 的函数。在这个需求中，如果我单纯告诉 AI它要做什么，那我很有可能得到一个可以实现功能但不适合我调用的函数，因为 AI 没有上下文去确定我可以传哪些参数给它。</p>
+<p>![cursor 截图]../../../images/telegram-cloud-photo-size-5-6168067452672523878-y.jpg</p>
+<p>在深度和 AI 「结对编程」后，我对于「AI 是否能取代程序员」这个问题有了更深刻的思考。</p>
+<p>有了 AI, 我现在写代码花的精力主要是在「设计」上，例如思考这个应用的交互设计，例如整个应用的架构设计。所谓的架构设计，一部分的工作是决定这个系统里要有什么模块，一部分的工作是决定这些模块如何串联在一起。而这些设计工作恰恰是我写代码的时候最喜欢做的，对我来说，写代码就���该是一个设计的过程，设计出优雅、易用、易扩展的接口是一件很有成就感的事。这也是我当初看 Head First Design Patter 这本书时的感受。 
+如果写软件变成了一个只需要花精力在设计而不是实现上的过程，那么写软件的人就是「代码艺术家」了。我觉得「代码艺术家」是不会被 AI 取代的，因为<strong>设计的起点和终点都是人类</strong>，AI 可以给你 100 个设计上的答案，但只有人类最终能感知到现实和当下的环境和信息，创造出能触动另一群人类的产品。</p>
+<p>如果你从现在开始，开始把 AI 当作是你的员工，就像某一天你突然只需要 $20 一个月就能招无数多愿意帮你打工的人，你很快就会发现，你最终会面临两种局面：</p>
+<p><strong>局面1</strong>：你将手足无措，你突然发现如果你不是实现函数的那个人，你就不知道你应该做什么了。从前你沾沾自喜的手写快排，手写红黑树突然变得一文不值，无处施展。</p>
+<p><strong>局面2</strong>：你将如虎添翼，你突然发现你曾经有很多想法没有精力和时间去实现，现在突然有这么多廉价劳动力将不厌其烦地帮你写代码，而你要做的只是设计好整个系统的结构，把具体实现外包给 AI. 然后把产品推出市场，去碰壁，去失败，去成功。显然，AI 不能替代你去碰壁，去失败，去成功，<strong>但真正让你变得强大的不是你手写快排有多烂熟于心，而是去碰壁之后学习到的东西</strong>。</p>
+<p><strong>AI 不会替代「代码艺术家」，因为 AI 是「代码艺术家」的喷射机</strong>。</p>
+<p>读到这里，可能有人要说，Randy, 你飘了，你开始技术虚无主义了。在这里我要申明，这篇文章我是写给有一定经验的程序员看的。对于没有什么经验的程序员，多写点代码总是好的（至少目前来看）。AI 能力的上限是由用的人的上限决定的。无论是任何行业，充分掌握领域知识后配合 AI 才是最好的做法。</p>
+<p>就像下面这个例子，我只要说一句 add tanstack query provider 就能让 AI 帮我把 @tanstack/query 加到我的程序里。我自己会写，但我自己写可能要花一两分钟，但 AI 一下子就好了。</p>
+<p>![cursor 截图]../../../images/telegram-cloud-photo-size-5-6165685253356765301-y.jpg</p>
+<p>但如果你没有任何代码经验，你连 tanstack query 是什么都不知道，也不知道要放在程序的哪个地方，那用 AI 还是有点困难。</p>
+<p>写下这篇文章是因为最近用 Cursor 有感，加上刚好看到 Daniel Nguyen 发了一篇 <a href="https://danielnguyen.me/software-is-art-2/">Software is Art</a>, 有感而发，不吐不快。在此粗浅翻译（非 GPT），作为结尾：</p>
+<blockquote>
+<p>I realize the reason I like building is not just because I’m a builder.</p>
+<p>我意识到我一直喜欢创造点东西的原因不只是因为我就是个创造者.</p>
+<p>It’s because software products are how I express my creativity.</p>
+<p>而是因为写软件产品是我表达我的创意的一种方式</p>
+<p>It’s like a poem to a poet, a song to a songwriter, a painting to a painter…</p>
+<p>就像诗人的诗，歌手的歌，画家的画</p>
+<p>Software is my art form, my medium of expression.</p>
+<p>软件是属于我的一种艺术形式，是我表达（创造力）的媒介。</p>
+</blockquote>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/code-artists" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2024/5/14</div>
+            <h2 class="title">不上班的第一年</h2>
+            <p class="desc">2023 年的 5 月，我离开了微软，开始了自己做产品的旅程。到现在刚好满了一年，这��年发生了不少事情，有些在 2023 年终总结里提到过，这一篇我想更详细地列出在这一年我具体做了什么、对自由职业的思考、对做产品的一些思考等等。
+首先是我的产出，这一年我的产出主要是两个产品、一...</p>
+          </summary>
+          <div class="content">
+            <p>2023 年的 5 月，我离开了微软，开始了自己做产品的旅程。到现在刚好满了一年，这��年发生了不少事情，有些在 <a href="/blog/2023-summary/">2023 年终总结</a>里提到过，这一篇我想更详细地列出在这一年我具体做了什么、对自由职业的思考、对做产品的一些思考等等。</p>
+<p>首先是我的产出，这一年我的产出主要是两个产品、一个播客。</p>
+<h2>两个产品</h2>
+<h3>Notepal</h3>
+<p><img src="https://lutaonan.com/images/image-20240514220123411.jpeg" alt="" /></p>
+<p>离职后第一个认真做的产品是 <a href="https://notepal.randynamic.org/">Notepal</a>, 这是一个用于把微信读书笔记同步到各个笔记应用的插件。我在<a href="https://lutaonan.com/blog/my-extension-sold-1k-yuan">这篇文章</a>详细写过这个产品的起源和在做这个产品的时候的一些思考。我在做这个产品的时候完全没有想到，这个只卖 50 块的插件，在这一年帮我付了我一整年的房租。</p>
+<h3>EpubKit</h3>
+<p><img src="https://lutaonan.com/images/intro-CPIiIzFW.png" alt="epubkit" /></p>
+<p><a href="https://epubkit.app/zh">EpubKit</a> 是另外一个我投入比较多的产品。这是一个把网页转成 ePub 电子书的工具。正式上线不到一个月，收获了几十个付费用户。</p>
+<h2>一个播客</h2>
+<p>刚好今年的 5 月份也是我和 <a href="https://geekplux.com">GeekPlux</a> 一起做的播客节目<a href="https://www.xiaoyuzhoufm.com/podcast/6194d973c14c9a0db82de1ea">《代码之外》</a> 的一周年。起初我们只是玩票性地做闲聊节目，后来因为有了听众来信的栏目，我们慢慢会讲更多职业发展方向的主题，这些主题意外地无形中对很多听众有不少的帮助。后来还邀请我刚工作就很欣赏的前辈<a href="https://jiongks.name/">勾股</a>作为来信栏目的常驻嘉宾，为节目带来了很多很好的观点。今年在参加一些线下活动时，有些听众会跟我说从节目中得到了启发。从统计数字上看，我们好像的确是做了一件影响力不算小的事：</p>
+<ul>
+<li>小宇宙订阅数 6000+, 总播放量 11万+</li>
+<li>Bilibili 粉丝 6000+，总播放量 13万+</li>
+<li>YouTube 订阅数 2500+, 总播放量 3万+</li>
+</ul>
+<p>在这一年，我对于做产品和生活都有了很多思考。对于不上班这件事，有人羡慕，有人好奇，刚好在这篇总结里，我想跟大家分享不上班的好处和缺点。</p>
+<h2>不上班的好处</h2>
+<h3>时间自由</h3>
+<p>不上班的好处对我来说最明显的是时间自由。我是一个喜欢晚睡晚起的人，所以对我来说，准时上班是一件很难的事。不上班可以让我睡到自然醒，有充足的睡眠时间。</p>
+<h3>认识不同的人</h3>
+<p>上班的时候基本只能认识职场环境里面的同事朋友，或者在网络上交流的朋友。但是在自己做产品后，我开始认识一些同样是在做产品的朋友，和这些朋友可以聊得更深入。这些人往往对很多事情都有自己独特的思考。我从他们身上学习到非常多。我经常觉得如果我只是和以前一样在公司上班，业余写写博客和开源，我可能很难和这些朋友有共同话题，最多也只是互相点赞之交。</p>
+<h3>赤裸地直面市场</h3>
+<p>不上班后只能完全依靠自己赚钱，这代表我需要很赤裸地直面市场。</p>
+<p>第一层赤裸，指的是脱离公司，作为一个个体，我可以给消费者提供什么他们认为值得为我付费的价值？</p>
+<p>第二层赤裸，指的是一个产品如果脱离大公司本来就有的入口红利，我靠什么给我的产品带来自然流量？</p>
+<p>这些都是很难的问题，但一旦开始学习，收获都是巨大的，而且都是属于自己的。在公司里最可怕的地方在于，我们很容易把公司给的平台误以为是自己的能力，很容易把流量看成是理所当然会有的。</p>
+<p>也正因为如此，在这个过程中，我可以学习到很多以前不会主动学习的技能。</p>
+<h3>学习到更多技能</h3>
+<p>自己做产品的时候，没有公司平台给的入口，首先需要学习的就是如何做 marketing. 也是只有在自己做产品的时候，才会发现要别人发现你的产品是一件多么难的事。回想以前在阿里做业务，我们写一个营销活动页面，只要把入口放到某个栏位，基本不需要担心没有流量。</p>
+<p>为了获客，我学会了研究 SEO, 学会了怎么做小红书，读了很多关于 marketing 的书。这让我学习了很多技术之外的知识，我觉得这些知识是终生受用的，而且它们不仅可以在互联网行业受用。</p>
+<h2>不上班的缺点</h2>
+<h3>没有固定收入</h3>
+<p>不上班最大的缺点就是没有固定收入，这是很现实的问题。坦率地说，我以前买东西基本不看价格，只要觉得有价值，我就会买。没有固定收入之后，我买东西变得更加谨慎了。比如最近我很想买一台 Studio Display, 换作以前，无需多想，直接下单。但是现在，我会想我要卖多少份软件才能 cover 这台显示器，想想还是算了。</p>
+<p>有时候我的朋友说羡慕我不用上班，我就跟他们说我这一年的收入还没有你们一个月赚得多，他们心理也就平衡了🤣。</p>
+<h3>孤独</h3>
+<p>可能有些人就是喜欢不用和别人交流，但对我来说，我是喜欢社交的，我在适当的社交中可以获取能量。不上班的时候，大部份的时间都是在家里写代码，看书，在网上和朋友聊天。有时候一整天都不需要开口说一句话。到后来我有点受不了，开始到外面的咖啡厅办公，只要能见到旁边有活人，就能有所缓解这种孤独感。</p>
+<h3>不确定性</h3>
+<p>上班有上班的不确定性要面对，不上班也有不上班的不确定性要面对。你无法确定这种生活可以维持多久，你的产品是否能卖得出去，就算卖得出去，它是否能养活自己，这些都是要面对的问题。</p>
+<p>这些就是我体会到的不上班的一些优缺点，接下来，我想讲讲这一年在做产品的过程中我的一些思考和感受。</p>
+<h2>思考和感受</h2>
+<h3>独立开发？</h3>
+<p>「独立开发」这个词在这一年非常火，用来标签像我这样自己做产品的开发者。其实我一直不称自己为「独立开发者」，因为我根本不想「独立」开发。我想做 scope 更大的事情，只是现在还没有条件。如果可以，我更愿意和两三个志同道合的人一起做产品。就像 61 的谜底科技，像少楠的 flomo.</p>
+<p>而且自己做产品这一年，让我深刻地意识到，真正要做「独立」开发是很难的，因为<strong>没有人能擅长所有技能</strong>。</p>
+<h3>没有人擅长所有技能</h3>
+<p>曾经我觉得只要我愿意去学，我就能做好。比如设计。我很注重产品的 UI/UX 设计，但我一直没有经过认真的设计学习和训练。我读了些关于 UI/UX 的书，以为就可以成为一个设计还不错的程序员。后来发现我错了，<strong>理论和实践之间原来有一条很大的鸿沟</strong>。<strong>我虽然知道很多设计和用户体验的理论，但是一旦真正动手做页面，这些理论完全无法转换成实际的设计。</strong></p>
+<p>这是因为设计和写代码一样，是需要长期积累的。优秀的设计师可能有审美天赋，但他们一定也是每天都观察大量的设计，在自己的脑中内化了很多设计的模式（我不知道有没有专业的术语来形容），这些积累使���们可以面对一个新的需求的时候，根据自己内化的东西产生新的设计，这是我这种只读过一些理论的人无法做到的。正如会写代码的设计师，可能可以写一点能跑的代码，但缺乏多年的代码实践经验，是不可能像真正的专业程序员一样根据经验做好技术选型和想应该用什么设计模式（design pattern）的。</p>
+<p>不过，我还是学会了在看到一些设计的时候，比以往更深入地去思考这个设计，这些元素为什么会这么摆放，颜色是怎么运用的，等等。</p>
+<h3>人的时间和精力是有限的</h3>
+<p>Notepal 和 EpubKit 同时做，让我更能体会到人的时间和精力是有限的。把时间放在一个产品 4 小时，那么另外一个产品投入的时间就永远少了 4 小时。而且上下文切换（context switch）是非常耗精力的。比如你正在修产品 A 的 bug, 这时用户报了产品 B 的 bug, 要从产品 A 跳转到产品 B 的开发，是很难一下子切换过来的。</p>
+<p>所以不是自己一个人做产品就不需要项目管理，还是得学会充当自己的 manager 管理自己。给项目列好 roadmap, 排好需求优先级。</p>
+<p>关于这个问题我还专门请教了图拉鼎，他告诉我要把自己当成不同的角色来用，比如规定上午作为客服，专门处理用户反馈，下午是程序员，专注写代码。这个方法也让我很受用。</p>
+<p>自己做产品，同时要充当开发、marketing、客服、产品设计，我觉得这是「独立」开发的最大挑战。</p>
+<h3>学会专注</h3>
+<p>开发完 Notepal 后，我曾经陷入了很长时间的 burnout. 眼下赚的钱也不多，但又不知道应该做什么。期间有一些零星的 idea, 开发完后也不了了之。后来开发了第一版 EpubKit, 有了一些用户，之后又 burnout 了，因为开始觉得它做得不好，也很小众，渐渐又想放弃，想做点别的试试。</p>
+<p>后来一些朋友「批评」我说我不够专注，我也开始反思，其实自己做的东西不算很糟糕，只是自己太着急，没有把它们都做得极致就失去耐性。经过反思，我决定好好打磨自己现有的产品，才有了现在这一版自己比较满意的 EpubKit.</p>
+<p>乔布斯说<a href="https://www.youtube.com/watch?v=H8eP99neOVs">专注不是指只做最好的，而是对其它也很好的东西 say no</a>.</p>
+<p>另外，缺乏专注很有可能会消耗用户对你的信任。</p>
+<h3>警惕「快速试错」</h3>
+<p>「快速试错」、「快速验证想法」是很多人做产品的信条，我相信快速验证想法是重要的，但是更重要的是交给用户的这个产品不应该是一个半成品，它最好是一个 <a href="https://josem.co/the-beauty-of-finished-software/">Finished software</a>. 也就是说，即使你不再维护这个产品，它还依旧是个可用的软件。</p>
+<p>我曾经也「快速试错」，发布了一些产品，最终不再维护，甚至还有几个用户付费了。我对这种「试错」是愧疚的，因为这很有可能伤害支持你的用户。因此我现在反而发布新产品会更加谨慎，要把用户的感受放在第一位。</p>
+<p><a href="https://longform.asmartbear.com/slc">这篇文章</a>很好地表达了这个观点。</p>
+<h2>总结</h2>
+<p>以上就是不上班的一年我对自己的一些思考的总结，希望对读到的朋友有帮助。这一年我其实算是比较幸运的，虽然收入微薄，但做产品也算是能卖出去，能解决很多人的需求。但同时我还是处于迷茫的阶段，认为自己做的产品还是小打小闹，scope 太小。我还是希望将来能做出满足更大众需求的产品，覆盖面能更广。</p>
+<p>我的这些观点不一定对，但也能让读者感受到一个程序员脱离公司的其中一种可能性。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/a-year-off-work" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2024/4/22</div>
+            <h2 class="title">在 Electron 中使用 SQLite 的最好方式</h2>
+            <p class="desc">上周刚刚发布了一个用 Electron 的应用 EpubKit. EpubKit 是一个把网页制作成电子书的工具。在 EpubKit 里，我需要一个数据库来存储内容，最好的选择是 SQLite.
+
+但是，由于 Electron 有 renderer 和 main 区分开的机制，所...</p>
+          </summary>
+          <div class="content">
+            <p>上周刚刚发布了一个用 Electron 的应用 <a href="https://epubkit.app">EpubKit</a>. EpubKit 是一个把网页制作成电子书的工具。在 EpubKit 里，我需要一个数据库来存储内容，最好的选择是 SQLite.</p>
+<p><img src="https://epubkit.app/intro.png" alt="" /></p>
+<p>但是，由于 Electron 有 renderer 和 main 区分开的机制，所以在 Electron 中使用 SQLite 会非常麻烦 —— SQLite 的执行要在 Main process, 但调用要在 Renderer process. 在 Electron 里，Renderer 和 Main process 之间的通信是通过 IPC (Inter-Process Communication) 实现的。也就是说，我可能需要把每一个有关数据库操作的业务逻辑单独写成一个 IPC 通信的事件，然后在 Renderer 里调用这些事件。</p>
+<p>我想要做到的是，我在 Renderer process 中直接调用 ORM, 但实际的执行是在 Main process 中。这样一来我就不需要单独地写很多个 IPC 事件了。</p>
+<p>例如：</p>
+<p><img src="https://lutaonan.com/images/191923.png" alt="" /></p>
+<p>万幸的是 <a href="https://orm.drizzle.team/">drizzle</a> 居然有一个 <a href="https://orm.drizzle.team/docs/get-started-sqlite#http-proxy">HTTP Proxy</a> 的机制。这个机制能让你所有的 ORM 操作都流到一个地方，在这个地方你能拿到最终生成的 sql 语句，然后你可以自己决定怎么执行这个 sql 语句。</p>
+<p>也就是说，我可以在这个 proxy 里，把 sql 语句通过 IPC 发送到 Main process, 然后在 Main process 里执行这个 sql 语句。</p>
+<p>接下来我会简单描述一下我在 EpubKit 里是怎么做的。</p>
+<h2>编写 Schema</h2>
+<p>在你的项目里找一个地方，把 drizzle schema 写下来:</p>
+<pre><code>import { int, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const posts = sqliteTable('posts', {
+  id: int("id").primaryKey().default(0),
+  title: text("title").notNull().default(""),
+})
+</code></pre>
+<h2>在 Renderer 里创建一个 drizzle database 实例</h2>
+<p>根据 <a href="https://orm.drizzle.team/docs/get-started-sqlite#http-proxy">文档</a>, 在创建 drizzle db 实例的时候，可以传入一个函数，这就是 proxy 的本体。我们要做的是在这个 proxy 里，拿到 ORM 最终生成的 sql 语句、执行方法、变量，然后通过 IPC 发送到 Main process.</p>
+<pre><code>export const database = drizzle(async (...args) =&gt; {
+  try {
+    // 通过 IPC 把 SQL 发送到 Main process
+    const result = await window.api.execute(...args)
+    return {rows: result}
+  } catch (e: any) {
+    console.error('Error from sqlite proxy server: ', e.response.data)
+    return { rows: [] }
+  }
+}, {
+  schema: schema
+})
+</code></pre>
+<p>这里有一个 <code>window.api.execute()</code>, 是怎么来的呢？其实是在 <a href="https://www.electronjs.org/docs/latest/tutorial/tutorial-preload">preload</a> 进程里面定义然后暴露的, 它的作用就是通过 IPC 发送 sql 语句到 Main process:</p>
+<pre><code>// preload.ts
+
+const api = {
+  execute: (...args) =&gt; ipcRenderer.invoke('db:execute', ...args),
+}
+</code></pre>
+<p>也就是说，实际上我们以上做的事情就是，通过 proxy, 把 SQL 语句通过 Main process 里的 <code>db:execute</code> handler 最终执行。</p>
+<h2>Main process</h2>
+<p>在 Main process, 我们创建一个 IPC handler:</p>
+<pre><code>// main.ts
+ipcMain.handle('db:execute', execute)
+</code></pre>
+<p>这里的 <code>execute</code> 就是 Main process 里最终执行 SQL 语句的函数。</p>
+<pre><code>import { drizzle } from 'drizzle-orm/better-sqlite3'
+import Database from 'better-sqlite3'
+import { migrate } from 'drizzle-orm/better-sqlite3/migrator'
+import * as schema from '../renderer/src/db/schema'
+import fs from 'fs'
+import { app } from 'electron'
+import path from 'path'
+
+// 初始化 sqlite
+const dbPath = '../databse.db'
+
+fs.mkdirSync(path.dirname(dbPath), { recursive: true })
+
+const sqlite = new Database(
+  dbPath
+)
+
+// 创建 drizzle 实例
+export const db = drizzle(sqlite, { schema })
+
+// 这里是 execute 方法
+export const execute = async (e, sqlstr, params, method) =&gt; {
+  // 得到执行需要的参数后，用 better-sqlite3 执行
+  const result = sqlite.prepare(sqlstr)
+  const ret = result[method](...params)
+  return toDrizzleResult(ret)
+}
+
+function toDrizzleResult(row: Record&lt;string, any&gt;)
+function toDrizzleResult(rows: Record&lt;string, any&gt; | Array&lt;Record&lt;string, any&gt;&gt;) {
+   if (!rows) {
+    return []
+  }
+  if (Array.isArray(rows)) {
+    return rows.map((row) =&gt; {
+      return Object.keys(row).map((key) =&gt; row[key])
+    })
+  } else {
+    return Object.keys(rows).map((key) =&gt; rows[key])
+  }
+}
+
+</code></pre>
+<p>在上面的代码中，我额外实现了一个 <code>toDrizzleResult</code> 的方法，是为了把 better-sqlite3 的返回值按照 drizzle 需要的结构返回。</p>
+<p>到这里，你就已经可以在 Renderer process 里直接用 drizzle 了：</p>
+<pre><code>function App(): JSX.Element {
+
+  const [postList, setPosts] = useState([] as any[])
+
+  useEffect(() =&gt; {
+    database.query.posts.findMany().then(result =&gt; {
+      setPosts(result)
+    })
+  }, [])
+
+  return (
+    &lt;div&gt;
+      &lt;div&gt;
+        &lt;form onSubmit={async e =&gt; {
+          e.preventDefault()
+
+          const formData = new FormData(e.target as HTMLFormElement)
+          const title = formData.get('title') as string
+          if (title) {
+            await database.insert(posts).values({
+              id: Math.floor(Math.random() * 1000),
+              title
+            })
+
+            // refetch
+            const result = await database.query.posts.findMany()
+            setPosts(result)
+          }
+        }}&gt;
+          &lt;input name="title" type="text" placeholder="title" /&gt;
+          &lt;button&gt;add&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+      {postList.map(post =&gt; {
+        return (
+          &lt;div key={post.id}&gt;
+            {post.title}
+          &lt;/div&gt;
+        )
+      })}
+    &lt;/div&gt;
+  )
+}
+
+export default App
+</code></pre>
+<p>但这时候执行，会报错。原因是我们还没有初始化数据库。我们需要在 Main process 里初始化数据库。</p>
+<p>首先需要用 drizzle-kit 生成 migration 文件。在 <code>drizzle.config.ts</code> 中指定了 migration 文件的地址：</p>
+<pre><code>// drizzle.config.ts
+import type { Config } from 'drizzle-kit'
+
+export default {
+  schema: './src/db/schema.ts',
+  out: './drizzle',
+  driver: 'better-sqlite'
+} satisfies Config
+
+</code></pre>
+<p>然后写一个 <code>runMigrations</code> 方法，用来初始化数据库：</p>
+<pre><code>export const runMigrate = async () =&gt; {
+  migrate(db, {
+    // 在 drizzle.config.ts 里指定的路径
+    migrationsFolder: path.join(__dirname, '../../drizzle')
+  })
+}
+</code></pre>
+<p>这个方法需要在 Main process 启动时执行的：</p>
+<pre><code>async function createWindow() {
+  // ...
+
+  await runMigrate()
+  createWindow()
+
+  //...
+}
+</code></pre>
+<h2>实例源码</h2>
+<p>你可以在 <a href="https://github.com/djyde/electron-drizzle-sqlite-demo">这里</a> 找到这个示例的完整源码。</p>
+<p>特别感谢 <a href="https://github.com/egoist">EGOIST</a> 提供灵感。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/electron-sqlite" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2024/1/5</div>
+            <h2 class="title">读《岩田先生：任天堂传奇社长如是说》</h2>
+            <p class="desc">
+虽然我有 Switch 游戏机, 但我不是游戏的发烧友，对任天堂及其社长岩田聪更不甚了解。前些天听《半拿铁》的《任天堂往事》系列，对任天堂的发展有了一些了解，也听闻岩田聪同时是一个非常出色的程序员，所以开始对岩田聪产生了一些兴趣，于是找到了这本收集了岩田聪说过的话的书，希望能一...</p>
+          </summary>
+          <div class="content">
+            <p><img src="https://lutaonan.com/images/yan-tian-xian-sheng.png" alt="《岩田先生：任天堂传奇社长如是说》封面" /></p>
+<p>虽然我有 Switch 游戏机, 但我不是游戏的发烧友，对任天堂及其社长岩田聪更不甚了解。前些天听<a href="https://www.xiaoyuzhoufm.com/collection/episode/636a1c4e8903830010f36530">《半拿铁》的《任天堂往事》系列</a>，对任天堂的发展有了一些了解，也听闻岩田聪同时是一个非常出色的程序员，所以开始对岩田聪产生了一些兴趣，于是找到了这本收集了岩田聪说过的话的书，希望能一睹这位天才程序员对管理企业和写程序有哪些独特的见解。</p>
+<p>这本书不长，读完后我对岩田聪确实有了更多了解。首先是从他身上学到了一些管理企业的方法。</p>
+<p>岩田聪的管理风格非常务实和「接地气」，他讲到他喜欢和员工一对一面谈：</p>
+<blockquote>
+<p>我在与全体员工谈话的过程中，发现了许多“经过面谈才头一回意识到的事情”。就算对方是一向保持着沟通的人，也有在一对一的场合才讲得出口的话。这样说或许不太恰当，但我重新认识到：“假如不制造推心置腹的机会，人是不会敞开心扉的。”</p>
+</blockquote>
+<p>在书的最后有宫本茂和糸井重里谈岩田先生的追忆文章，其中糸井重里回忆说：</p>
+<blockquote>
+<p>虽然是第一次见面，但他的话语让人觉得值得信赖。岩田先生曾回忆说：“第一次见面时我也相当紧张。”但我一点也没看出来。“在已有基础上修改，还是从头做起？”这句话单从字面上看会让人觉得不够谦逊，但岩田先生完全没有居高临下的姿态，而是传递出十分看重对方自由选择的权利的感觉。怎么说呢，原本是我们请他来帮忙，但在技术问题之外，岩田先生工作方式的魅力也令我们深受感触，见面次数越多就越发信赖他。</p>
+</blockquote>
+<p>结合我从前被管理的感受来看，这让我意识到，管理者能给被管理者足够的信任感是非常重要的，而信任感可以来自于谦逊和务实。</p>
+<p>岩田聪还对公司的会议规定必须有一位「会议统筹」：</p>
+<blockquote>
+<p>所谓“会议统筹”，就是让会议良性运转的人。如果会议中缺少创意，就负责添加创意；如果创意太多，导致过于发散，就负责归纳总结。简言之，就是会议的指挥。无论什么会议，都必须有一个决心“要在会议上得出答案”的统筹者。</p>
+</blockquote>
+<p>我们在厂里工作过的都知道，很多时候会参加一些没有结论的无用会议，如果每次会议都能指派一个这样的「会议统筹」，相信大家的效率会提高很多。</p>
+<p>从岩田聪的谈话中，我感觉岩田聪是一个非常能够洞悉到他人内心感受的人，所以在推进项目的时候，也会非常照顾同事的感受：</p>
+<blockquote>
+<p>世界上许多改革都是运用否定现状的逻辑推行，但这样的做法会让很多人陷入不愉快。因为当下的现状正是许多人的心血、诚意、热情构成的。如果现状由不诚实的东西构成，去否定也无妨，但由诚实的产出构建的现状，不应该被否定。</p>
+</blockquote>
+<p>也许正是这样的性格，才能让岩田聪清楚洞悉玩家的感受，从而做出改变世界的游戏。同时，也是因为他是真正有「给别人带来快乐」的强大 passion:</p>
+<blockquote>
+<p>岩田先生发自内心地喜欢看到大家的笑容。他也将这个目标列入任天堂的经营理念。的确，他是一个希望给世界创造更多快乐的人。并且，他是一个为了实现这个目标不惜舍身奉献的人。他喜欢帮助他人，喜欢钻研各种事物，也喜欢为此而沟通交流的过程。所以说，每周一与宫本先生一起吃午饭的时间，凝聚着岩田先生所喜爱的一切。因为他们一起讨论着游戏创意，说着“我懂了”，试图给自己与玩家都带来笑容。</p>
+</blockquote>
+<p>我一直觉得，能成大事的人，都是那些内心有一种很强大的 passion 的人。我虽然不是资深玩家，很难从游戏中感觉到快乐，但从岩田先生的谈话中，我还是为他的这种 passion 所感动。</p>
+<p>如果你本身是一个玩家，可能会对这本书有更深刻的理解。</p>
+<p>最后，用岩田先生的话结束这篇读后感：</p>
+<blockquote>
+<p>在我的名片上，我是一名社长。在我的头脑中，我是一名游戏开发者。但在我心里，我是一个玩家。</p>
+</blockquote>
+<blockquote>
+<p>On my business card,I am a corporate president.In my mind,I am a game developer.But in my heart,I am a gamer.</p>
+</blockquote>
+<blockquote>
+<p>名刺のうえでは、わたしは社長です。頭のなかでは、わたしはゲーム開発者。しかし、こころのなかでは、わたしはゲーマーです。</p>
+</blockquote>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/yan-tian-xian-sheng" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2024/1/4</div>
+            <h2 class="title">读 React 18 文档有感</h2>
+            <p class="desc">昨天 Sixian 提到了 React 的新版官方文档，之前一直没有去读，今天抽空读了其中 Escape Hatches
+ 的部分，有一些收获，也有一点感想，在这里简单分享一下。
+声明：我经常使用 React, 但我不是 React 的专家，我也不再是一个对技术会进行非常深入探究...</p>
+          </summary>
+          <div class="content">
+            <p>昨天 Sixian <a href="https://twitter.com/noworkforsixian/status/1742574959241908434?s=20">提到了</a> React 的新版官方文档，之前一直没有去读，今天抽空读了其中 <a href="https://react.dev/learn/escape-hatches">Escape Hatches
+</a> 的部分，有一些收获，也有一点感想，在这里简单分享一下。</p>
+<p>声明：我经常使用 React, 但我不是 React 的专家，我也不再是一个对技术会进行非常深入探究的人了。所以对于 React 最新的一些 API, 可能对某些人来说是老生常谈，但对我来说是新鲜的。所以本文只是简单分享一下我看到的之前不知道的一些 API.</p>
+<p><img src="https://lutaonan.com/imgs/CleanShot%202024-01-04%20at%2017.41.15@2x.png" alt="sixian 的 Tweet" /></p>
+<h2>跑两次的 useEffect</h2>
+<p>开发环境 useEffect 跑两次是故意的，是为了帮助开发者在开发环境中发现你是否正确地给你的 effect 做了 teardown.</p>
+<blockquote>
+<p>The right question isn’t “how to run an Effect once”, but “how to fix my Effect so that it works after remounting”.</p>
+</blockquote>
+<p>如果你的代码因为 useEffect 跑两次所以出问题，很可能你用错了 useEffect.</p>
+<p><img src="https://lutaonan.com/imgs/CleanShot%202024-01-04%20at%2016.30.26@2x.png" alt="Alt text" /></p>
+<p>讨论这样的特性是否是一种傲慢对我来说意义不大，重要的是我理解了其动机。</p>
+<h2>flushSync API</h2>
+<p>React 有一个 flushSync API, 可以强制 update DOM. 在以前我们一般是把希望在 DOM 更新后才执行的代码放在一个 setTimeout 里.</p>
+<p><img src="https://lutaonan.com/imgs/CleanShot%202024-01-04%20at%2016.23.10@2x.png" alt="Alt text" /></p>
+<h2>如果想重置一个 Component, 直接给它一个新的 key</h2>
+<p>如果希望某个 component 的 props 被改变的时候做一些重置，应该直接给这个 component 赋一个新的 key, 使 React 直接重建整个 DOM, 而不是用 useEffect 手动做重置工作。</p>
+<p>其实以前我也经常这么干，比如 Modal 在关闭和打开后重置里面 Form 的值，我会直接给 Modal 一个新的 key. 一直不知道这是否是一个 best practice, 现在得到了官方认证。</p>
+<p><img src="https://lutaonan.com/imgs/CleanShot%202024-01-04%20at%2016.51.16@2x.png" alt="Alt text" /></p>
+<h2>useSyncExternalStore</h2>
+<p>这是一个我不知道的 Hook, 看起来很适合用于把别的库移植到 React 时使用，而且它对 SSR 非常友好。</p>
+<h2>一些感想</h2>
+<p>很多人觉得 React 繁琐，心智负担特别大，我也这么认为。但我一直觉得，这不是 React 本身的问题，而是 JavaScript 的问题。</p>
+<p>React 是一个特别函数式编程思维的框架，但很可惜，JavaScript 只是一个半吊子的函数式编程语言，它只是在被设计的时候学了一点 Lisp 的皮毛，也提供了一点点函数式的 API, 但它没有很多真正的函数式编程语言应该有的基本特性，才导致了我们要写额外的代码来解决一些问题。</p>
+<p>例如，<a href="https://www.wikiwand.com/en/Memoization">Memoization</a> 在一些函数式编程语言里是标配，但 JavaScript 里没有，所以你需要给函数手动套一层 <code>React.useCallback</code>.</p>
+<p>函数式编程语言里, Immutable 也是标配，而在 JavaScript 里，需要用 Immer 之类的第三方库。</p>
+<p>所以这就是为什么在多年前我很看好 ReasonML (现在叫 <a href="https://rescript-lang.org/">ReScript</a>) 这个语言，因为它本身就是真正的函数式编程语言（它是基于 OCaml 的 JavaScript 方言），你会发现，用它来写 React 是多么舒服的一件事，因为语言本身就提供了你在 JavaScript 里需要调 API 才能实现的功能。有趣的是，React 在刚开始设计的时候用的就是 OCaml.</p>
+<p>成也 JavaScript,  败也 JavaScript.</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/read-react-18-doc" target="_blank" rel="noopener">↗ 访问原始网页</a>
+            </div>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card" data-source="Randy's Blog">
+        <details>
+          <summary>
+            <div class="meta"><strong>Randy's Blog</strong> · 2023/12/22</div>
+            <h2 class="title">2023 年终总结: 和自己对话</h2>
+            <p class="desc">
+可在小宇宙收听本文音频版
+
+变化
+2023 年初，持续了 3 年的疫情封控结束了，整个社会迎来了一个转变的开端，没人知道会变好还是变更糟糕。随后 3 月，我决定离开微软，我自己也迎来了一个转变的开端，我也不知道会变好还是更糟糕。
+我财务自由了吗？如果财务自由有一个绝对值，那么无...</p>
+          </summary>
+          <div class="content">
+            <blockquote>
+<p>可在小宇宙<a href="https://www.xiaoyuzhoufm.com/episodes/65840dc73d5d24e9cb71cef7">收听本文音频版</a></p>
+</blockquote>
+<h2>变化</h2>
+<p>2023 年初，持续了 3 年的疫情封控结束了，整个社会迎来了一个转变的开端，没人知道会变好还是变更糟糕。随后 3 月，我决定离开微软，我自己也迎来了一个转变的开端，我也不知道会变好还是更糟糕。</p>
+<p>我财务自由了吗？如果财务自由有一个绝对值，那么无论是多少，我肯定都没有达到。离职后有很多朋友问过我这个问题，现在刚好可以在博客也��我的博客读者分享：<strong>当我在考虑不工作时，我在思考什么？</strong></p>
+<p><strong>1. 如果继续现在的状态，那么 3-5 年内我会有什么不同？</strong></p>
+<p>这是我在考虑是否入职微软之前用的同一个方法，是我朋友教我的。当年我觉得如果不入职微软见识见识，我一定会后悔，留在原来的公司也不会有太大的变化。今天即使我已经离职了，但我很感谢我有选择微软，我的收获非常多。所以我运用同一种决策方式来思考，即使我在微软继续工作 10 年，很大可能我得到的只是 title 和薪水的不同，这和我的目标背道而驰。这也引出了我的第二层思考：</p>
+<p><strong>2. 我正在做的事和我的长远目标是否对齐？</strong></p>
+<p>过去我会担忧和焦虑我达不到目标，后来我醒悟：没有人可以控制结果，只要我正在做的事是朝向我的长远目标就可以了。继续工作显然不是。</p>
+<p><strong>3. 没有固定收入怎么生活？</strong></p>
+<p>我有一点积蓄，虽然不多。很多人存了钱，买了房子。而我用我的积蓄买一段可以不工作的时间，我觉得还是很值得的。而且我不工作也不是天天躺着什么都不做，只要朝着我的目标在努力，这也算是一笔投资。</p>
+<h2>幸福之道</h2>
+<p>离开公司后，我的心情很复杂。我觉得我一直想寻找一个答案，但实际上我连问题是什么都不知道。我想起了年轻时读的《刀锋》，应该像书中的拉里一样去寻找，于是 7 月份我去了泰国，得到了一段<a href="/blog/7-days-meditation">出乎意料的佛教哲学之旅</a>。</p>
+<h2>创造</h2>
+<p>今年的输出比我预期的要更丰富一些。</p>
+<h3>视频创作</h3>
+<p>继 2022 年的 <a href="https://www.bilibili.com/video/BV1X44y1K7X1">Logseq 分享视频</a>，今年又做出了一个超 50,000 播放量的视频<a href="https://www.bilibili.com/video/BV1Zz4y1877J">《我如何做笔记》</a></p>
+<h3>《代码之外 Beyond Code》播客</h3>
+<p>今年终于和 <a href="https://geekplux.com/">GeekPlux</a> 一起把盘算了多年的项目真正做了出来，意外地得到了很不错的反响。甚至能在线下聚会的时候听到一些我们的听众表达的感谢。</p>
+<p>其实节目的制作形式受到了很多我喜欢的不同的播客节目，我由此也更深刻地感觉到，一个人能做出什么样的东西，很大程度上取决于其接触、输入的东西。只有吸收优秀的东西，才有机会做出优秀的东西。</p>
+<p>这跟做产品也很像，如果一个人从来没有体验过真正优秀的产品，那就很难做出优秀的产品。所以我总是鼓励一些朋友，不要因为一个产品要花钱所以不去用它，就算只买一个月，也要去体验一下。</p>
+<h3>Randynamic Studio</h3>
+<p>离职后我就计划把我之后做的所有小工具统一到 <a href="https://randynamic.org/">Randynamic Studio</a> 的名下. 很幸运，它的真正意义上的第一个产品 <a href="https://notepal.randynamic.org/">Notepal</a> 算是<a href="/blog/my-extension-sold-1k-yuan/">非常成功</a>。它没有为我赚巨额的钱，但它解决了很多人的需求，并且这些人愿意为它付费，这是我写在博客首页很多年的一个目标，在今年终于实现了。</p>
+<p>多年来我把 Y Combinator 的 slogan 一直放在心中，有很长一段时间我每天睡醒后心里就会自动播放这句话：</p>
+<blockquote>
+<p>Make something people want.</p>
+</blockquote>
+<p>很幸运我朝着这一个目标又迈进了一步。</p>
+<h2>线下聚会</h2>
+<p>解除封控后，终于可以参加一些技术圈子的线下聚会了，也有机会见到一些相识多年但从未谋面的网友。</p>
+<p>先是参加了佐玩开发者交流会，见到了很多很年轻的后辈，更惊喜的是很多是《代码之外》的听众，他们都说在节目中收获到了很多。在那一瞬间我觉得我做的很多事情都是有意义的。</p>
+<p>然后我到杭州找了<a href="https://twitter.com/tualatrix">图拉鼎</a>，见识了数字游民的聚合地「玉鸟集」。在那里还认识了非常多的独立开发者和做产品的人，大家都很有自己的想法，对自己做的事情有自己的理解，有自己的观点，自己的品味。这种类型的朋友是很难在工作的时候遇到的。</p>
+<h2>总结</h2>
+<p>2023 是我和自已对话的一年，我开始了解自己想要的是什么，了解自己的情绪，了解自己擅长的是什么，不擅长的是什么，了解自己追求的是什么，等等。在清迈，我学会了倾听内心的声音，我也意识到，在真正了解自己的情况下，做决定似乎没有那么难了。</p>
+<h2>展望</h2>
+<p>我其实很希望在 2024 年能做一些 scope 更大的事情，同时也需要找到和我有相同 passion 的人。我一直不称自己为「独立开发者」，一是我觉得我还没达到，二是这也不是我的目标。我的目标一直是两三个有同样追求的人组成一个小 team 做一个美且在商业上可行的产品。</p>
+<p>希望自己能往目标再迈进一大步。</p>
+            <div class="actions">
+              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
+              <a href="https://lutaonan.com/blog/2023-summary" target="_blank" rel="noopener">↗ 访问原始网页</a>
             </div>
           </div>
         </details>
