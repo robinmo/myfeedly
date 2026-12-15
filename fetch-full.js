@@ -20,8 +20,7 @@ function fetchUrl(url) {
 }
 
 function unescapeXml(str) {
-  return str
-    .replace(/<!\[CDATA\[|\]\]>/g, '')
+  return str.replace(/<!\[CDATA\[|\]\]>/g, '')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
     .replace(/&amp;/g, '&').trim();
@@ -42,16 +41,16 @@ function extractEntries(xml, feedUrl) {
     const s = b.match(/<(summary|description)[^>]*>([\s\S]*?)<\/\1>/i);
     if (!t || !l) continue;
 
-    let bodyHtml = c ? unescapeXml(c[2]) : (s ? unescapeXml(s[2]) : '');
-    bodyHtml = bodyHtml.replace(/src=["'](?:\.\.\/)+([^"']+)["']/gi, 'src="' + origin + '/$1"')
-                       .replace(/src=["']\/([^"']+)["']/gi, 'src="' + origin + '/$1"');
+    let html = c ? unescapeXml(c[2]) : (s ? unescapeXml(s[2]) : '');
+    html = html.replace(/src=["'](?:\.\.\/)+([^"']+)["']/gi, 'src="' + origin + '/$1"')
+               .replace(/src=["']\/([^"']+)["']/gi, 'src="' + origin + '/$1"');
 
     list.push({
       title: unescapeXml(t[1]).replace(/<[^>]+>/g, ''),
       link: unescapeXml(l[1]),
       date: d ? new Date(unescapeXml(d[2])).toISOString() : new Date().toISOString(),
-      snippet: bodyHtml.replace(/<[^>]+>/g, '').slice(0, 130) + '...',
-      html: bodyHtml,
+      snippet: html.replace(/<[^>]+>/g, '').slice(0, 120) + '...',
+      html,
       feedName
     });
   }
@@ -64,170 +63,105 @@ async function main() {
 
   let posts = [];
   for (const u of urls) {
-    try {
-      const xml = await fetchUrl(u);
-      posts = posts.concat(extractEntries(xml, u));
-    } catch (e) {
-      console.error('Skip:', u, e.message);
-    }
+    try { posts = posts.concat(extractEntries(await fetchUrl(u), u)); }
+    catch (e) { console.error('Skip:', u, e.message); }
   }
 
   posts.sort((a, b) => new Date(b.date) - new Date(a.date));
   if (!fs.existsSync('./public')) fs.mkdirSync('./public');
   const feeds = [...new Set(posts.map(p => p.feedName))];
 
-  const page = `<!DOCTYPE html>
+  const dataJson = JSON.stringify({ posts, feeds }).replace(/</g, '\\u003c');
+
+  const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RSS 阅读器</title>
-  <style>
-    :root { --green: #2bb24c; --line: #e1e4e8; --gray: #8c959f; }
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 840px; margin: 0 auto; padding: 20px 16px 60px; color: #24292f; line-height: 1.75; }
-    header { border-bottom: 2px solid var(--green); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    header h1 { margin: 0; font-size: 20px; }
-    .toolbar { display: flex; gap: 8px; }
-    .btn { padding: 5px 12px; border-radius: 6px; font-size: 13px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: #24292f; }
-    .btn.on { background: var(--green); color: #fff; border-color: var(--green); }
-    #tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-    .tag { padding: 4px 11px; border-radius: 15px; font-size: 13px; background: #f6f8fa; color: #57606a; border: 1px solid var(--line); cursor: pointer; }
-    .tag.active { background: var(--green); color: #fff; border-color: var(--green); }
-    .post { border-bottom: 1px solid var(--line); padding: 15px 0; }
-    summary { list-style: none; cursor: pointer; }
-    summary::-webkit-details-marker { display: none; }
-    .info { font-size: 13px; color: var(--gray); margin-bottom: 4px; }
-    .headline { font-size: 18px; font-weight: 600; margin: 0 0 6px; transition: color 0.15s; }
-    .post.is-read .headline { color: var(--gray); font-weight: 400; }
-    summary:hover .headline { color: var(--green); }
-    .brief { font-size: 14px; color: #57606a; margin: 0; }
-    details[open] .brief { display: none; }
-    .body { margin-top: 14px; padding: 18px; background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: break-word; }
-    .body img { max-width: 100% !important; height: auto !important; border-radius: 6px; }
-    .body pre { background: #f0f2f5; padding: 12px; border-radius: 6px; overflow-x: auto; }
-    .bar { margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; font-size: 13px; }
-    .bar a, .bar span { color: var(--green); text-decoration: none; cursor: pointer; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSS 阅读器</title>
+<style>
+:root{--g:#2bb24c;--l:#e1e4e8;--m:#8c959f}
+body{font-family:-apple-system,sans-serif;max-width:840px;margin:0 auto;padding:20px 16px 60px;color:#24292f;line-height:1.75}
+header{border-bottom:2px solid var(--g);padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:20px}
+.btn{padding:5px 12px;border-radius:6px;font-size:13px;border:1px solid var(--l);background:#fff;cursor:pointer}
+.btn.on{background:var(--g);color:#fff;border-color:var(--g)}
+#tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--l)}
+.tag{padding:4px 11px;border-radius:15px;font-size:13px;background:#f6f8fa;color:#57606a;border:1px solid var(--l);cursor:pointer}
+.tag.active{background:var(--g);color:#fff;border-color:var(--g)}
+.post{border-bottom:1px solid var(--l);padding:15px 0}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.info{font-size:13px;color:var(--m);margin-bottom:4px}
+.title{font-size:18px;font-weight:600;margin:0 0 6px}
+.post.read .title{color:var(--m);font-weight:400}
+summary:hover .title,details[open] .title{color:var(--g)}
+.brief{font-size:14px;color:#57606a;margin:0}details[open] .brief{display:none}
+.body{margin-top:14px;padding:18px;background:#fafbfc;border:1px solid var(--l);border-radius:8px;overflow-wrap:break-word}
+.body img{max-width:100%!important;height:auto!important;border-radius:6px}
+.body pre{background:#f0f2f5;padding:12px;border-radius:6px;overflow-x:auto}
+.bar{margin-top:18px;padding-top:12px;border-top:1px dashed var(--l);display:flex;justify-content:space-between;font-size:13px}
+.bar a,.bar span{color:var(--g);text-decoration:none;cursor:pointer}
+</style>
 </head>
 <body>
-  <header>
-    <h1>我的 RSS 阅读器 <span id="unread-badge" style="font-size:13px;color:var(--green);font-weight:normal;"></span></h1>
-    <div class="toolbar">
-      <button class="btn" id="unread-toggle" onclick="toggleUnreadOnly()">只看未读</button>
-      <button class="btn" onclick="markAllRead()">全部标为已读</button>
-    </div>
-  </header>
-  <div id="tags">
-    <button class="tag active" onclick="setFeed('ALL', this)">全部 (${posts.length})</button>
-    ${feeds.map(f => `<button class="tag" onclick="setFeed('${f.replace(/'/g, "\\'")}', this)">${f} (${posts.filter(p => p.feedName === f).length})</button>`).join('')}
-  </div>
-  <main>
-    ${posts.map(p => `
-      <article class="post" data-feed="${p.feedName}" data-url="${p.link}">
-        <details>
-          <summary>
-            <div class="info"><strong>${p.feedName}</strong> · ${new Date(p.date).toLocaleDateString('zh-CN')}</div>
-            <h2 class="headline">${p.title}</h2>
-            <p class="brief">${p.snippet}</p>
-          </summary>
-          <div class="body">
-            ${p.html}
-            <div class="bar">
-              <div>
-                <span onclick="this.closest('details').removeAttribute('open')">↑ 收起</span> · 
-                <span onclick="event.stopPropagation(); setRead('${p.link.replace(/'/g, "\\'")}', false); this.closest('details').removeAttribute('open')">标为未读</span>
-              </div>
-              <a href="${p.link}" target="_blank" rel="noopener">↗ 原文链接</a>
-            </div>
-          </div>
-        </details>
-      </article>
-    `).join('')}
-  </main>
-  <script>
-    const KEY = 'rss_read_urls_v1';
-    let readSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
-    let currentFeed = 'ALL';
-    let onlyUnread = true;
-    let activeOpenPost = null;
+<header>
+  <h1>我的 RSS 阅读器 <span id="badge" style="font-size:13px;color:var(--g);font-weight:normal"></span></h1>
+  <div><button class="btn" id="utog" onclick="onlyUnread=!onlyUnread;render()">只看未读</button> <button class="btn" onclick="markAll()">全部已读</button></div>
+</header>
+<div id="tags"></div>
+<main id="list"></main>
+<script>
+const DATA=${dataJson};
+const KEY='rss_read_v1';
+let readSet=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+let curFeed='ALL',onlyUnread=true,openUrl=null;
 
-    function save() {
-      localStorage.setItem(KEY, JSON.stringify([...readSet]));
-      renderState();
-    }
+function save(){localStorage.setItem(KEY,JSON.stringify([...readSet]));render();}
+function setRead(u,s){s?readSet.add(u):readSet.delete(u);save();}
+function markAll(){openUrl=null;document.querySelectorAll('.post').forEach(e=>{if(e.style.display!=='none')readSet.add(e.dataset.u)});save();}
 
-    function setRead(url, status) {
-      status ? readSet.add(url) : readSet.delete(url);
-      save();
-    }
+const listEl=document.getElementById('list');
+DATA.posts.forEach(p=>{
+  const art=document.createElement('article');
+  art.className='post';art.dataset.f=p.feedName;art.dataset.u=p.link;
+  const det=document.createElement('details');
+  det.innerHTML='<summary><div class="info"><strong>'+p.feedName+'</strong> · '+new Date(p.date).toLocaleDateString('zh-CN')+'</div><h2 class="title">'+p.title+'</h2><p class="brief">'+p.snippet+'</p></summary><div class="body">'+p.html+'<div class="bar"><div><span class="cls">↑ 收起</span> · <span class="unr">标为未读</span></div><a href="'+p.link+'" target="_blank">↗ 原文链接</a></div></div>';
+  det.querySelector('.cls').onclick=()=>det.removeAttribute('open');
+  det.querySelector('.unr').onclick=(e)=>{e.stopPropagation();setRead(p.link,false);det.removeAttribute('open');};
+  det.addEventListener('toggle',()=>{
+    if(det.open){openUrl=p.link;setRead(p.link,true);}
+    else{if(openUrl===p.link)openUrl=null;render();}
+  });
+  art.appendChild(det);listEl.appendChild(art);
+});
 
-    function markAllRead() {
-      activeOpenPost = null;
-      document.querySelectorAll('.post').forEach(el => {
-        if (el.style.display !== 'none') readSet.add(el.dataset.url);
-      });
-      save();
-    }
+function render(){
+  document.getElementById('utog').classList.toggle('on',onlyUnread);
+  let all=0,unr=0,fAll={},fUnr={};
+  document.querySelectorAll('.post').forEach(el=>{
+    const u=el.dataset.u,f=el.dataset.f,r=readSet.has(u);
+    el.classList.toggle('read',r);
+    all++;fAll[f]=(fAll[f]||0)+1;
+    if(!r){unr++;fUnr[f]=(fUnr[f]||0)+1;}
+    const show=(curFeed==='ALL'||f===curFeed)&&(!onlyUnread||!r||u===openUrl);
+    el.style.display=show?'':'none';
+  });
+  const tagsEl=document.getElementById('tags');tagsEl.innerHTML='';
+  ['ALL',...DATA.feeds].forEach(f=>{
+    const b=document.createElement('button');
+    b.className='tag'+(curFeed===f?' active':'');
+    const c=f==='ALL'?(onlyUnread?unr:all):(onlyUnread?(fUnr[f]||0):(fAll[f]||0));
+    b.textContent=(f==='ALL'?'全部':f)+' ('+c+')';
+    b.onclick=()=>{curFeed=f;render();};
+    tagsEl.appendChild(b);
+  });
+  document.getElementById('badge').textContent=unr?'('+unr+' 篇未读)':'(已全部读完)';
+}
+render();
+</script>
+</body>
+</html>`;
 
-    function toggleUnreadOnly() {
-      onlyUnread = !onlyUnread;
-      renderState();
-    }
-
-    function setFeed(feed, btn) {
-      currentFeed = feed;
-      document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      renderState();
-    }
-
-    function renderState() {
-      let totalAll = 0;
-      let totalUnread = 0;
-      const feedTotalMap = new Map();
-      const feedUnreadMap = new Map();
-
-      document.getElementById('unread-toggle').classList.toggle('on', onlyUnread);
-
-      document.querySelectorAll('.post').forEach(el => {
-        const isRead = readSet.has(el.dataset.url);
-        const detailsEl = el.querySelector('details');
-        const isReadingNow = (el === activeOpenPost) || (detailsEl && detailsEl.hasAttribute('open'));
-        const feed = el.dataset.feed;
-
-        el.classList.toggle('is-read', isRead);
-        totalAll++;
-        feedTotalMap.set(feed, (feedTotalMap.get(feed) || 0) + 1);
-
-        if (!isRead) {
-          totalUnread++;
-          feedUnreadMap.set(feed, (feedUnreadMap.get(feed) || 0) + 1);
-        }
-
-        const matchFeed = currentFeed === 'ALL' || feed === currentFeed;
-        const matchUnread = !onlyUnread || !isRead || isReadingNow;
-        el.style.display = (matchFeed && matchUnread) ? '' : 'none';
-      });
-
-      document.querySelectorAll('#tags .tag').forEach(btn => {
-        const onclickStr = btn.getAttribute('onclick') || '';
-        const match = onclickStr.match(/setFeed\\('(.*?)',\\s*this\\)/);
-        if (!match) return;
-        const feedKey = match[1].replace(/\\\\'/g, "'");
-        if (feedKey === 'ALL') {
-          const count = onlyUnread ? totalUnread : totalAll;
-          btn.textContent = '全部 (' + count + ')';
-        } else {
-          const count = onlyUnread ? (feedUnreadMap.get(feedKey) || 0) : (feedTotalMap.get(feedKey) || 0);
-          btn.textContent = feedKey + ' (' + count + ')';
-        }
-      });
-
-      document.getElementById('unread-badge').textContent = totalUnread ? '(' + totalUnread + ' 篇未读)' : '(已全部读完)';
-    }
-
-    document.querySelectorAll('.post details').forEach(d => {
-      d.addEventListener('toggle', () => {
-        const postEl = d.closest('.post');
-        if (d.open) {
-          activeOpenPost = postEl;
+  fs.writeFileSync('./public/index.html', html);
+  console.log('Done:', posts.length);
+}
+main();
