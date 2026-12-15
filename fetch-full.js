@@ -9,7 +9,7 @@ function fetchUrl(url) {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         return resolve(fetchUrl(new URL(res.headers.location, url).href));
       }
-      if (res.statusCode >= 400) return reject(new Error(`HTTP ${res.statusCode}`));
+      if (res.statusCode >= 400) return reject(new Error('HTTP ' + res.statusCode));
       let body = '';
       res.on('data', c => body += c);
       res.on('end', () => resolve(body));
@@ -43,8 +43,8 @@ function extractEntries(xml, feedUrl) {
     if (!t || !l) continue;
 
     let bodyHtml = c ? unescapeXml(c[2]) : (s ? unescapeXml(s[2]) : '');
-    bodyHtml = bodyHtml.replace(/src=["'](?:\.\.\/)+([^"']+)["']/gi, `src="${origin}/$1"`)
-                       .replace(/src=["']\/([^"']+)["']/gi, `src="${origin}/$1"`);
+    bodyHtml = bodyHtml.replace(/src=["'](?:\.\.\/)+([^"']+)["']/gi, 'src="' + origin + '/$1"')
+                       .replace(/src=["']\/([^"']+)["']/gi, 'src="' + origin + '/$1"');
 
     list.push({
       title: unescapeXml(t[1]).replace(/<[^>]+>/g, ''),
@@ -124,7 +124,7 @@ async function main() {
   <main>
     ${posts.map(p => `
       <article class="post" data-feed="${p.feedName}" data-url="${p.link}">
-        <details ontoggle="if(this.open) setRead('${p.link.replace(/'/g, "\\'")}', true)">
+        <details>
           <summary>
             <div class="info"><strong>${p.feedName}</strong> · ${new Date(p.date).toLocaleDateString('zh-CN')}</div>
             <h2 class="headline">${p.title}</h2>
@@ -144,12 +144,11 @@ async function main() {
       </article>
     `).join('')}
   </main>
-     <script>
+  <script>
     const KEY = 'rss_read_urls_v1';
     let readSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
     let currentFeed = 'ALL';
     let onlyUnread = true;
-    // 记录当前正在展开阅读的文章元素，确保阅读过程中绝不隐藏
     let activeOpenPost = null;
 
     function save() {
@@ -206,52 +205,29 @@ async function main() {
         }
 
         const matchFeed = currentFeed === 'ALL' || feed === currentFeed;
-        // 只要正在展开阅读（isReadingNow），强制保持显示，绝不消失
         const matchUnread = !onlyUnread || !isRead || isReadingNow;
         el.style.display = (matchFeed && matchUnread) ? '' : 'none';
       });
 
       document.querySelectorAll('#tags .tag').forEach(btn => {
         const onclickStr = btn.getAttribute('onclick') || '';
-        const match = onclickStr.match(/setFeed\('(.*?)',\s*this\)/);
+        const match = onclickStr.match(/setFeed\\('(.*?)',\\s*this\\)/);
         if (!match) return;
-        const feedKey = match[1].replace(/\\'/g, "'");
+        const feedKey = match[1].replace(/\\\\'/g, "'");
         if (feedKey === 'ALL') {
           const count = onlyUnread ? totalUnread : totalAll;
-          btn.textContent = `全部 (${count})`;
+          btn.textContent = '全部 (' + count + ')';
         } else {
           const count = onlyUnread ? (feedUnreadMap.get(feedKey) || 0) : (feedTotalMap.get(feedKey) || 0);
-          btn.textContent = `${feedKey} (${count})`;
+          btn.textContent = feedKey + ' (' + count + ')';
         }
       });
 
       document.getElementById('unread-badge').textContent = totalUnread ? '(' + totalUnread + ' 篇未读)' : '(已全部读完)';
     }
 
-    // 统一用事件监听接管展开与收起，避免内联 ontoggle 抢跑隐藏
     document.querySelectorAll('.post details').forEach(d => {
-      // 去掉原本内联的 ontoggle 属性防止冲突
-      d.removeAttribute('ontoggle');
-      
       d.addEventListener('toggle', () => {
         const postEl = d.closest('.post');
         if (d.open) {
           activeOpenPost = postEl;
-          setRead(postEl.dataset.url, true);
-        } else {
-          if (activeOpenPost === postEl) activeOpenPost = null;
-          renderState();
-        }
-      });
-    });
-
-    renderState();
-  </script>
-
-</body>
-</html>`;
-
-  fs.writeFileSync('./public/index.html', page);
-}
-
-main();
