@@ -5,11 +5,11 @@ on:
     branches:
       - main
   schedule:
-    # Adjust refresh schedule here. By default, it runs once per day.
-    # Syntax reference: https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule
-    # Recommended tool: https://crontab.guru/
     - cron: "0 0 * * *"
+  workflow_dispatch:
+
 permissions: write-all
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,6 +24,8 @@ jobs:
         run: npm i
       - name: Build the feed
         run: npm run build
+      - name: Inject full content
+        run: node fetch-full.js
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
