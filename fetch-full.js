@@ -144,11 +144,13 @@ async function main() {
       </article>
     `).join('')}
   </main>
-    <script>
+     <script>
     const KEY = 'rss_read_urls_v1';
     let readSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
     let currentFeed = 'ALL';
-    let onlyUnread = true; // 默认开启“只看未读”
+    let onlyUnread = true;
+    // 记录当前正在展开阅读的文章元素，确保阅读过程中绝不隐藏
+    let activeOpenPost = null;
 
     function save() {
       localStorage.setItem(KEY, JSON.stringify([...readSet]));
@@ -161,6 +163,7 @@ async function main() {
     }
 
     function markAllRead() {
+      activeOpenPost = null;
       document.querySelectorAll('.post').forEach(el => {
         if (el.style.display !== 'none') readSet.add(el.dataset.url);
       });
@@ -189,7 +192,8 @@ async function main() {
 
       document.querySelectorAll('.post').forEach(el => {
         const isRead = readSet.has(el.dataset.url);
-        const isOpen = el.querySelector('details')?.open;
+        const detailsEl = el.querySelector('details');
+        const isReadingNow = (el === activeOpenPost) || (detailsEl && detailsEl.hasAttribute('open'));
         const feed = el.dataset.feed;
 
         el.classList.toggle('is-read', isRead);
@@ -202,11 +206,11 @@ async function main() {
         }
 
         const matchFeed = currentFeed === 'ALL' || feed === currentFeed;
-        const matchUnread = !onlyUnread || !isRead || isOpen;
+        // 只要正在展开阅读（isReadingNow），强制保持显示，绝不消失
+        const matchUnread = !onlyUnread || !isRead || isReadingNow;
         el.style.display = (matchFeed && matchUnread) ? '' : 'none';
       });
 
-      // 动态更新顶部“全部”和各个订阅源标签上的数字
       document.querySelectorAll('#tags .tag').forEach(btn => {
         const onclickStr = btn.getAttribute('onclick') || '';
         const match = onclickStr.match(/setFeed\('(.*?)',\s*this\)/);
@@ -224,14 +228,26 @@ async function main() {
       document.getElementById('unread-badge').textContent = totalUnread ? '(' + totalUnread + ' 篇未读)' : '(已全部读完)';
     }
 
-    document.querySelectorAll('details').forEach(d => {
+    // 统一用事件监听接管展开与收起，避免内联 ontoggle 抢跑隐藏
+    document.querySelectorAll('.post details').forEach(d => {
+      // 去掉原本内联的 ontoggle 属性防止冲突
+      d.removeAttribute('ontoggle');
+      
       d.addEventListener('toggle', () => {
-        if (!d.open) renderState();
+        const postEl = d.closest('.post');
+        if (d.open) {
+          activeOpenPost = postEl;
+          setRead(postEl.dataset.url, true);
+        } else {
+          if (activeOpenPost === postEl) activeOpenPost = null;
+          renderState();
+        }
       });
     });
 
     renderState();
   </script>
+
 </body>
 </html>`;
 
