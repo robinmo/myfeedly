@@ -2,155 +2,142 @@ const fs = require('fs');
 const https = require('https');
 const http = require('http');
 
-function fetchText(url) {
+function fetchUrl(url) {
   return new Promise((resolve, reject) => {
-    const client = url.startsWith('https') ? https : http;
-    client.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
+    const mod = url.startsWith('https') ? https : http;
+    const req = mod.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 10000 }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        return resolve(fetchText(res.headers.location));
+        return resolve(fetchUrl(new URL(res.headers.location, url).href));
       }
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => resolve(data));
-    }).on('error', reject);
+      if (res.statusCode >= 400) return reject(new Error(`HTTP ${res.statusCode}`));
+      let body = '';
+      res.on('data', c => body += c);
+      res.on('end', () => resolve(body));
+    });
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('Timeout')); });
   });
 }
 
-// 解码 HTML 实体（解决庭说等博客 &lt;p&gt; 无法渲染的问题）
-function decodeHtml(str) {
+function unescapeXml(str) {
   return str
-    .replace(/<!\[CDATA\[/g, '')
-    .replace(/\]\]>/g, '')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, '&')
-    .trim();
+    .replace(/<!\[CDATA\[|\]\]>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&').trim();
 }
 
-// 通用 XML 解析器（兼容 Atom 和 RSS 2.0）
-function parseFeed(xml, feedUrl) {
-  const channelTitleMatch = xml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  const sourceTitle = channelTitleMatch ? decodeHtml(channelTitleMatch[1]).replace(/<[^>]+>/g, '') : feedUrl;
-  const siteOrigin = new URL(feedUrl).origin;
+function extractEntries(xml, feedUrl) {
+  const titleTag = xml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const feedName = titleTag ? unescapeXml(titleTag[1]).replace(/<[^>]+>/g, '') : feedUrl;
+  const origin = new URL(feedUrl).origin;
+  const list = [];
+  const blocks = xml.match(/<(entry|item)[\s\S]*?<\/\1>/gi) || [];
 
-  const articles = [];
-  const entries = xml.match(/<(entry|item)[\s\S]*?<\/\1>/gi) || [];
+  for (const b of blocks.slice(0, 15)) {
+    const t = b.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const l = b.match(/<link[^>]*href=["']([^"']+)["']/i) || b.match(/<link>([\s\S]*?)<\/link>/i);
+    const d = b.match(/<(published|pubDate|updated)[^>]*>([\s\S]*?)<\/\1>/i);
+    const c = b.match(/<(content|content:encoded)[^>]*>([\s\S]*?)<\/\1>/i);
+    const s = b.match(/<(summary|description)[^>]*>([\s\S]*?)<\/\1>/i);
+    if (!t || !l) continue;
 
-  for (const entry of entries.slice(0, 15)) { // 每个源取最新 15 篇
-    const titleMatch = entry.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-    const linkMatch = entry.match(/<link[^>]*href=["']([^"']+)["']/i) || entry.match(/<link>([\s\S]*?)<\/link>/i);
-    const dateMatch = entry.match(/<(published|pubDate|updated)[^>]*>([\s\S]*?)<\/\1>/i);
-    const contentMatch = entry.match(/<(content|content:encoded)[^>]*>([\s\S]*?)<\/\1>/i);
-    const descMatch = entry.match(/<(summary|description)[^>]*>([\s\S]*?)<\/\1>/i);
+    let bodyHtml = c ? unescapeXml(c[2]) : (s ? unescapeXml(s[2]) : '');
+    bodyHtml = bodyHtml.replace(/src=["'](?:\.\.\/)+([^"']+)["']/gi, `src="${origin}/$1"`)
+                       .replace(/src=["']\/([^"']+)["']/gi, `src="${origin}/$1"`);
 
-    if (!titleMatch || !linkMatch) continue;
-
-    const title = decodeHtml(titleMatch[1]).replace(/<[^>]+>/g, '');
-    const link = decodeHtml(linkMatch[1]);
-    const publishedOn = dateMatch ? new Date(decodeHtml(dateMatch[2])).toISOString() : new Date().toISOString();
-
-    let rawContent = contentMatch ? decodeHtml(contentMatch[2]) : (descMatch ? decodeHtml(descMatch[2]) : '');
-    // 修复博客中的相对路径图片（如 ../../../images/xxx.png）
-    rawContent = rawContent.replace(/src=["'](?:\.\.\/)+([^"']+)["']/gi, `src="${siteOrigin}/$1"`);
-    rawContent = rawContent.replace(/src=["']\/([^"']+)["']/gi, `src="${siteOrigin}/$1"`);
-
-    const plainDesc = rawContent.replace(/<[^>]+>/g, '').slice(0, 140) + '...';
-
-    articles.push({
-      title,
-      link,
-      publishedOn,
-      description: plainDesc,
-      content: rawContent,
-      sourceTitle
+    list.push({
+      title: unescapeXml(t[1]).replace(/<[^>]+>/g, ''),
+      link: unescapeXml(l[1]),
+      date: d ? new Date(unescapeXml(d[2])).toISOString() : new Date().toISOString(),
+      snippet: bodyHtml.replace(/<[^>]+>/g, '').slice(0, 130) + '...',
+      html: bodyHtml,
+      feedName
     });
   }
-  return articles;
+  return list;
 }
 
-async function run() {
-  // 直接从 osmosfeed.yaml 读取所有配置的订阅源
-  const yamlText = fs.readFileSync('./osmosfeed.yaml', 'utf8');
-  const feedUrls = [];
-  for (const line of yamlText.split('\n')) {
-    const match = line.trim().match(/^-\s*href:\s*(.+)$/);
-    if (match) feedUrls.push(match[1].trim());
-  }
+async function main() {
+  const cfg = fs.readFileSync('./osmosfeed.yaml', 'utf8');
+  const urls = cfg.split('\n').map(l => l.trim().match(/^-\s*href:\s*(.+)$/)?.[1]?.trim()).filter(Boolean);
 
-  let allArticles = [];
-  for (const url of feedUrls) {
+  let posts = [];
+  for (const u of urls) {
     try {
-      console.log('正在抓取:', url);
-      const xml = await fetchText(url);
-      const items = parseFeed(xml, url);
-      console.log(`成功获取 ${items.length} 篇: ${items[0]?.sourceTitle || url}`);
-      allArticles = allArticles.concat(items);
-    } catch (err) {
-      console.error('抓取失败:', url, err.message);
+      const xml = await fetchUrl(u);
+      posts = posts.concat(extractEntries(xml, u));
+    } catch (e) {
+      console.error('Skip:', u, e.message);
     }
   }
 
-  // 按发布时间倒序排列
-  allArticles.sort((a, b) => new Date(b.publishedOn) - new Date(a.publishedOn));
-
+  posts.sort((a, b) => new Date(b.date) - new Date(a.date));
   if (!fs.existsSync('./public')) fs.mkdirSync('./public');
-  const sourcesList = [...new Set(allArticles.map(a => a.sourceTitle))];
+  const feeds = [...new Set(posts.map(p => p.feedName))];
 
-  const html = `<!DOCTYPE html>
+  const page = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的 RSS 阅读器</title>
+  <title>RSS 阅读器</title>
   <style>
-    :root { --primary: #2bb24c; --border: #e1e4e8; --bg-sub: #f6f8fa; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 840px; margin: 0 auto; padding: 24px 16px 64px; color: #24292f; line-height: 1.75; }
-    header { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: baseline; }
-    header h1 { margin: 0; font-size: 22px; }
-    #filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .pill { padding: 4px 12px; border-radius: 16px; font-size: 13px; background: var(--bg-sub); color: #57606a; border: 1px solid var(--border); cursor: pointer; }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 500; }
-    .card { border-bottom: 1px solid var(--border); padding: 16px 0; }
-    summary { list-style: none; cursor: pointer; outline: none; }
+    :root { --green: #2bb24c; --line: #e1e4e8; --gray: #8c959f; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 840px; margin: 0 auto; padding: 20px 16px 60px; color: #24292f; line-height: 1.75; }
+    header { border-bottom: 2px solid var(--green); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { margin: 0; font-size: 20px; }
+    .toolbar { display: flex; gap: 8px; }
+    .btn { padding: 5px 12px; border-radius: 6px; font-size: 13px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: #24292f; }
+    .btn.on { background: var(--green); color: #fff; border-color: var(--green); }
+    #tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .tag { padding: 4px 11px; border-radius: 15px; font-size: 13px; background: #f6f8fa; color: #57606a; border: 1px solid var(--line); cursor: pointer; }
+    .tag.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .post { border-bottom: 1px solid var(--line); padding: 15px 0; }
+    summary { list-style: none; cursor: pointer; }
     summary::-webkit-details-marker { display: none; }
-    .meta { font-size: 13px; color: #8c959f; margin-bottom: 4px; }
-    .title { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
-    summary:hover .title, details[open] .title { color: var(--primary); }
-    .desc { font-size: 14px; color: #57606a; margin: 0; }
-    details[open] .desc { display: none; }
-    .content { margin-top: 16px; padding: 20px; background: #fafbfc; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: break-word; }
-    .content img { max-width: 100% !important; height: auto !important; border-radius: 6px; margin: 12px 0; }
-    .content pre { background: #f0f2f5; padding: 12px; border-radius: 6px; overflow-x: auto; }
-    .actions { margin-top: 20px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; font-size: 13px; }
-    .actions a, .actions span { color: var(--primary); text-decoration: none; cursor: pointer; font-weight: 500; }
+    .info { font-size: 13px; color: var(--gray); margin-bottom: 4px; }
+    .headline { font-size: 18px; font-weight: 600; margin: 0 0 6px; transition: color 0.15s; }
+    .post.is-read .headline { color: var(--gray); font-weight: 400; }
+    summary:hover .headline { color: var(--green); }
+    .brief { font-size: 14px; color: #57606a; margin: 0; }
+    details[open] .brief { display: none; }
+    .body { margin-top: 14px; padding: 18px; background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: break-word; }
+    .body img { max-width: 100% !important; height: auto !important; border-radius: 6px; }
+    .body pre { background: #f0f2f5; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    .bar { margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; font-size: 13px; }
+    .bar a, .bar span { color: var(--green); text-decoration: none; cursor: pointer; }
   </style>
 </head>
 <body>
   <header>
-    <h1>我的 RSS 阅读器</h1>
-    <span style="font-size:13px;color:#8c959f;">点击标题原地展开完整图文</span>
+    <h1>我的 RSS 阅读器 <span id="unread-badge" style="font-size:13px;color:var(--green);font-weight:normal;"></span></h1>
+    <div class="toolbar">
+      <button class="btn" id="unread-toggle" onclick="toggleUnreadOnly()">只看未读</button>
+      <button class="btn" onclick="markAllRead()">全部标为已读</button>
+    </div>
   </header>
-  <div id="filters">
-    <button class="pill active" onclick="filterSource('ALL', this)">全部 (${allArticles.length})</button>
-    ${sourcesList.map(s => `<button class="pill" onclick="filterSource('${s.replace(/'/g, "\\'")}', this)">${s} (${allArticles.filter(a => a.sourceTitle === s).length})</button>`).join('')}
+  <div id="tags">
+    <button class="tag active" onclick="setFeed('ALL', this)">全部 (${posts.length})</button>
+    ${feeds.map(f => `<button class="tag" onclick="setFeed('${f.replace(/'/g, "\\'")}', this)">${f} (${posts.filter(p => p.feedName === f).length})</button>`).join('')}
   </div>
   <main>
-    ${allArticles.map(a => `
-      <article class="card" data-source="${a.sourceTitle}">
-        <details>
+    ${posts.map(p => `
+      <article class="post" data-feed="${p.feedName}" data-url="${p.link}">
+        <details ontoggle="if(this.open) setRead('${p.link.replace(/'/g, "\\'")}', true)">
           <summary>
-            <div class="meta"><strong>${a.sourceTitle}</strong> · ${new Date(a.publishedOn).toLocaleDateString('zh-CN')}</div>
-            <h2 class="title">${a.title}</h2>
-            <p class="desc">${a.description}</p>
+            <div class="info"><strong>${p.feedName}</strong> · ${new Date(p.date).toLocaleDateString('zh-CN')}</div>
+            <h2 class="headline">${p.title}</h2>
+            <p class="brief">${p.snippet}</p>
           </summary>
-          <div class="content">
-            ${a.content}
-            <div class="actions">
-              <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
-              <a href="${a.link}" target="_blank" rel="noopener">↗ 访问原始网页</a>
+          <div class="body">
+            ${p.html}
+            <div class="bar">
+              <div>
+                <span onclick="this.closest('details').removeAttribute('open')">↑ 收起</span> · 
+                <span onclick="event.stopPropagation(); setRead('${p.link.replace(/'/g, "\\'")}', false); this.closest('details').removeAttribute('open')">标为未读</span>
+              </div>
+              <a href="${p.link}" target="_blank" rel="noopener">↗ 原文链接</a>
             </div>
           </div>
         </details>
@@ -158,19 +145,60 @@ async function run() {
     `).join('')}
   </main>
   <script>
-    function filterSource(src, btn) {
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.card').forEach(c => {
-        c.style.display = (src === 'ALL' || c.dataset.source === src) ? '' : 'none';
-      });
+    const KEY = 'rss_read_urls_v1';
+    let readSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+    let currentFeed = 'ALL';
+    let onlyUnread = false;
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify([...readSet]));
+      renderState();
     }
+
+    function setRead(url, status) {
+      status ? readSet.add(url) : readSet.delete(url);
+      save();
+    }
+
+    function markAllRead() {
+      document.querySelectorAll('.post').forEach(el => {
+        if (el.style.display !== 'none') readSet.add(el.dataset.url);
+      });
+      save();
+    }
+
+    function toggleUnreadOnly() {
+      onlyUnread = !onlyUnread;
+      document.getElementById('unread-toggle').classList.toggle('on', onlyUnread);
+      renderState();
+    }
+
+    function setFeed(feed, btn) {
+      currentFeed = feed;
+      document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderState();
+    }
+
+    function renderState() {
+      let unreadCount = 0;
+      document.querySelectorAll('.post').forEach(el => {
+        const isRead = readSet.has(el.dataset.url);
+        el.classList.toggle('is-read', isRead);
+        if (!isRead) unreadCount++;
+        const matchFeed = currentFeed === 'ALL' || el.dataset.feed === currentFeed;
+        const matchUnread = !onlyUnread || !isRead;
+        el.style.display = (matchFeed && matchUnread) ? '' : 'none';
+      });
+      document.getElementById('unread-badge').textContent = unreadCount ? '(' + unreadCount + ' 篇未读)' : '(已全部读完)';
+    }
+
+    renderState();
   </script>
 </body>
 </html>`;
 
-  fs.writeFileSync('./public/index.html', html);
-  console.log('全部源解析并生成网页完成！');
+  fs.writeFileSync('./public/index.html', page);
 }
 
-run();
+main();
