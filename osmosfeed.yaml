@@ -5,72 +5,78 @@
 
 cacheUrl: https://robinmo.github.io/myfeedly/cache.json
 sources:
-  # ================= 中文独立开发者与技术周刊 =================
-  # 阮一峰的网络日志（含每周五《科技爱好者周刊》）
-  - href: https://www.ruanyifeng.com/blog/atom.xml
+  # ================= 一、 科技综合与时代观察 =================
+  # 阮一峰的网络日志（科技爱好者周刊、AI 与开源趋势）
+  - href: https://ruanyifeng.com/blog/atom.xml
+  # 酷壳 - CoolShell（陈皓，技术架构与编程思想经典文库）
+  - href: https://coolshell.cn/feed
+  # 小土刀（前 Google/Apple 工程师，技术笔记与职场成长）
+  - href: https://wdxtub.com/atom.xml
+  # Manjusaka 的博客（知名 Python/Rust 开发者，技术与开源随笔）
+  - href: https://manjusaka.it/index.xml
 
-  # 椒盐豆豉（独立开发者，全栈与出海工具分享）
-  - href: https://blog.douchi.space/index.xml
-
-  # 庭说 / Randy's Blog（全栈独立开发者）
+  # ================= 二、 独立开发者与出海实战 =================
+  # 庭说 / Randy's Blog（全栈独立开发者，产品设计、AI 编程与生活）
   - href: https://lutaonan.com/rss.xml
+  # 椒盐豆豉（全栈独立开发者，出海工具、理财与长文游记）
+  - href: https://douchi.space/index.xml
+  # DIYgod（RSSHub、Folo 作者，独立产品与创作者经济）
+  - href: https://diygod.cc/feed
+  # Tw93（Pake、Mole 作者，前端架构与开源思考）
+  - href: https://tw93.fun/feed.xml
+  # 图拉鼎 / 扯氮集（知名独立开发者，Manico/IINA 开发者，macOS 生态）
+  - href: https://imtx.me/feed/
+  # 伪全栈开发 / Owen's Blog（独立开发与数字游民）
+  - href: https://owenyoung.com/atom.xml
+  # 吕立青 / 莫比乌斯（全栈与 AI 应用开发）
+  - href: https://jimmylv.name/atom.xml
 
-  # # 程序员的喵 / bang（iOS 资深开发者，JSPatch 作者）
-  # - href: https://cnbang.net
+  # ================= 三、 iOS 与苹果生态知名开发者 =================
+  # 肘子的 Swift 记事本（专注 SwiftUI、SwiftData 与苹果生态深度开发）
+  - href: https://fatbobman.com/zh/index.xml
+  # 肘子的 Swift 周报（每周精选 Apple 生态优质文章）
+  - href: https://fatbobman.com/zh/weekly/rss.xml
+  # OneV's Den / 王巍（国内知名 iOS 开发者，Swift 深度技术与独立工具心得）
+  - href: https://onevcat.com/feed.xml
+  # 程序员的喵 / bang（JSPatch 作者，深度技术架构与移动端思考）
+  - href: https://cnbang.net/feed/
+  # 戴铭的博客（专注 SwiftUI、编译原理与底层架构）
+  - href: https://github.io/atom.xml
 
-  # # 肘子的 Swift 记事本（专注 Apple 生态独立开发与 SwiftUI）
-  # - href: https://fatbobman.com
+  # ================= 四、 人文思考、设计美学与深度阅读 =================
+  # 池建强 / MacTalk（技术人视角、阅读随笔与商业观察）
+  - href: https://macshuo.com/?feed=rss2
+  # 一天世界（李如一，Apple 文化、设计美学与深度文化评论）
+  - href: https://yitianshijie.net/feed/
+  # 罗磊的独立博客（少数派作者，数码摄影、马拉松与生活美学）
+  - href: https://luolei.org/rss.xml
+  # 阳志平的网志（认知科学、心理学与个人成长方法论）
+  - href: https://yangzhiping.com/feed.xml
 
-  # # 肘子的 Swift 周报
-  # - href: https://fatbobman.com
+  # ================= 五、 中文 AI 独立开发、技术深度与前沿动态 =================
+  # 宝玉的分享（高质量 AI 论文、技术博客翻译与 Prompt/Agent 深度洞察）
+  - href: https://baoyu.io/feed.xml
 
-  # # OneV's Den / 王巍（知名 iOS 开发者）
-  # - href: https://onevcat.com
+  # 橘子汽水铺 / 归藏（专注 AI 绘画、多模态模型测评与 AI 产品落地实战）
+  - href: https://guizang.ai/rss.xml
 
-  # # 戴铭的博客（专注 SwiftUI 与编译原理）
-  # - href: https://github.io
+  # 拾象科技 / Sequoia & AI 前沿观察（深度大模型商业分析与硅谷一线研报）
+  - href: https://shixiang.ai/feed
 
-  # # DIYgod（RSSHub / Folo 作者）
-  # - href: https://diygod.cc
+  # 机器之心（国内最权威的 AI 学术论文、大模型发布与工程实践媒体）
+  # - href: https://jiqizhixin.com/rss
 
-  # # 伪全栈开发 / Owen's Blog（独立开发与数字游民）
-  # - href: https://owenyoung.com
+  # 量子位（更新极快的 AI 前沿动态、开源项目与行业应用资讯）
+  # - href: https://qbitai.com/feed
 
-  # # 莫比乌斯 / 吕立青（全栈与 AI 应用开发）
-  # - href: https://jimmylv.name
+  # 少数派 AI 专题（普通开发者与效率工具玩家视角下的 AI 实用工作流）
+  - href: https://sspai.com/feed
 
-  # # Tw93（Pake / Mole 作者）
-  # - href: https://tw93.fun
+  # 帆哥的独立开发笔记 / AI 编程与出海（专注 Cursor/Claude Code 与 AI 套壳变现）
+  - href: https://fange.dev/rss.xml
 
-  # # 酷壳 - CoolShell（陈皓，经典技术架构文库）
-  # - href: https://coolshell.cn
-
-  # # ================= Apple 官方与海外 iOS 开发者 =================
-  # # Apple 开发者官方版本发布动态
-  # - href: https://apple.com
-
-  # # Swift.org 官方博客
-  # - href: https://swift.org
-
-  # # iOS Dev Weekly（全球最权威 iOS 开发周刊）
-  # - href: https://iosdevweekly.com
-
-  # # SwiftLee（Antoine van der Lee）
-  # - href: https://avanderlee.com
-
-  # # Hacking with Swift（Paul Hudson）
-  # - href: https://hackingwithswift.com
-
-  # # Donny Wals
-  # - href: https://donnywals.com
-
-  # # Swift with Majid
-  # - href: https://swiftwithmajid.com
-
-  # # Hacker News 精选
-  # - href: https://hnrss.org
+  # 36氪 - 人工智能频道（AI 投融资、大厂模型发布与商业化动态）
+  # - href: https://36kr.com/feed-article
 
 
-  # 酷壳 - CoolShell（陈皓，虽然已停更但历史文章仍是中文独立与架构领域的经典）
-  - href: https://coolshell.cn
 
