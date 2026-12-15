@@ -70,23 +70,23 @@ async function main() {
   posts.sort((a, b) => new Date(b.date) - new Date(a.date));
   if (!fs.existsSync('./public')) fs.mkdirSync('./public');
   const feeds = [...new Set(posts.map(p => p.feedName))];
-
   const dataJson = JSON.stringify({ posts, feeds }).replace(/</g, '\\u003c');
 
   const html = `<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RSS 阅读器</title>
 <style>
-:root{--g:#2bb24c;--l:#e1e4e8;--m:#8c959f}
-body{font-family:-apple-system,sans-serif;max-width:840px;margin:0 auto;padding:20px 16px 60px;color:#24292f;line-height:1.75}
+:root{--g:#2bb24c;--bg:#ffffff;--card:#fafbfc;--tag:#f6f8fa;--txt:#24292f;--sub:#57606a;--m:#8c959f;--l:#e1e4e8;--code:#f0f2f5}
+html.dark{--g:#34c759;--bg:#121212;--card:#1c1c1e;--tag:#242426;--txt:#e4e6eb;--sub:#a1a6b0;--m:#6e737d;--l:#2c2c2e;--code:#2c2c2e}
+body{font-family:-apple-system,sans-serif;max-width:840px;margin:0 auto;padding:20px 16px 60px;background:var(--bg);color:var(--txt);line-height:1.75;transition:background .2s,color .2s}
 header{border-bottom:2px solid var(--g);padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 header h1{margin:0;font-size:20px}
-.btn{padding:5px 12px;border-radius:6px;font-size:13px;border:1px solid var(--l);background:#fff;cursor:pointer}
+.btn{padding:5px 11px;border-radius:6px;font-size:13px;border:1px solid var(--l);background:var(--tag);color:var(--txt);cursor:pointer}
 .btn.on{background:var(--g);color:#fff;border-color:var(--g)}
 #tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--l)}
-.tag{padding:4px 11px;border-radius:15px;font-size:13px;background:#f6f8fa;color:#57606a;border:1px solid var(--l);cursor:pointer}
+.tag{padding:4px 11px;border-radius:15px;font-size:13px;background:var(--tag);color:var(--sub);border:1px solid var(--l);cursor:pointer}
 .tag.active{background:var(--g);color:#fff;border-color:var(--g)}
 .post{border-bottom:1px solid var(--l);padding:15px 0}
 summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
@@ -94,10 +94,12 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 .title{font-size:18px;font-weight:600;margin:0 0 6px}
 .post.read .title{color:var(--m);font-weight:400}
 summary:hover .title,details[open] .title{color:var(--g)}
-.brief{font-size:14px;color:#57606a;margin:0}details[open] .brief{display:none}
-.body{margin-top:14px;padding:18px;background:#fafbfc;border:1px solid var(--l);border-radius:8px;overflow-wrap:break-word}
-.body img{max-width:100%!important;height:auto!important;border-radius:6px}
-.body pre{background:#f0f2f5;padding:12px;border-radius:6px;overflow-x:auto}
+.brief{font-size:14px;color:var(--sub);margin:0}details[open] .brief{display:none}
+.body{margin-top:14px;padding:18px;background:var(--card);border:1px solid var(--l);border-radius:8px;overflow-wrap:break-word;color:var(--txt)}
+.body a{color:var(--g)}
+.body img{max-width:100%!important;height:auto!important;border-radius:6px;opacity:.92}
+.body pre,.body code{background:var(--code);padding:2px 6px;border-radius:4px;overflow-x:auto}
+.body pre{padding:12px}
 .bar{margin-top:18px;padding-top:12px;border-top:1px dashed var(--l);display:flex;justify-content:space-between;font-size:13px}
 .bar a,.bar span{color:var(--g);text-decoration:none;cursor:pointer}
 </style>
@@ -105,15 +107,27 @@ summary:hover .title,details[open] .title{color:var(--g)}
 <body>
 <header>
   <h1>我的 RSS 阅读器 <span id="badge" style="font-size:13px;color:var(--g);font-weight:normal"></span></h1>
-  <div><button class="btn" id="utog" onclick="onlyUnread=!onlyUnread;render()">只看未读</button> <button class="btn" onclick="markAll()">全部已读</button></div>
+  <div style="display:flex;gap:6px">
+    <button class="btn" id="theme-btn" onclick="toggleTheme()">☀️ 白天</button>
+    <button class="btn" id="utog" onclick="onlyUnread=!onlyUnread;render()">只看未读</button>
+    <button class="btn" onclick="markAll()">全部已读</button>
+  </div>
 </header>
 <div id="tags"></div>
 <main id="list"></main>
 <script>
 const DATA=${dataJson};
-const KEY='rss_read_v1';
+const KEY='rss_read_v1',TKEY='rss_theme_v1';
 let readSet=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+let isDark=localStorage.getItem(TKEY)!=='light';
 let curFeed='ALL',onlyUnread=true,openUrl=null;
+
+function applyTheme(){
+  document.documentElement.classList.toggle('dark',isDark);
+  document.getElementById('theme-btn').textContent=isDark?'☀️ 白天':'🌙 夜览';
+}
+function toggleTheme(){isDark=!isDark;localStorage.setItem(TKEY,isDark?'dark':'light');applyTheme();}
+applyTheme();
 
 function save(){localStorage.setItem(KEY,JSON.stringify([...readSet]));render();}
 function setRead(u,s){s?readSet.add(u):readSet.delete(u);save();}
