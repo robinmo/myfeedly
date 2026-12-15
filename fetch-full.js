@@ -16,63 +16,95 @@ function fetchText(url) {
   });
 }
 
-function parseFullContent(xml) {
-  const map = new Map();
+// 解码 HTML 实体（解决庭说等博客 &lt;p&gt; 无法渲染的问题）
+function decodeHtml(str) {
+  return str
+    .replace(/<!\[CDATA\[/g, '')
+    .replace(/\]\]>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .trim();
+}
+
+// 通用 XML 解析器（兼容 Atom 和 RSS 2.0）
+function parseFeed(xml, feedUrl) {
+  const channelTitleMatch = xml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const sourceTitle = channelTitleMatch ? decodeHtml(channelTitleMatch[1]).replace(/<[^>]+>/g, '') : feedUrl;
+  const siteOrigin = new URL(feedUrl).origin;
+
+  const articles = [];
   const entries = xml.match(/<(entry|item)[\s\S]*?<\/\1>/gi) || [];
-  for (const entry of entries) {
-    const linkMatch = entry.match(/<link[^>]*href=["']([^"']+)["']/i) || entry.match(/<link>([^<]+)<\/link>/i);
+
+  for (const entry of entries.slice(0, 15)) { // 每个源取最新 15 篇
+    const titleMatch = entry.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const linkMatch = entry.match(/<link[^>]*href=["']([^"']+)["']/i) || entry.match(/<link>([\s\S]*?)<\/link>/i);
+    const dateMatch = entry.match(/<(published|pubDate|updated)[^>]*>([\s\S]*?)<\/\1>/i);
     const contentMatch = entry.match(/<(content|content:encoded)[^>]*>([\s\S]*?)<\/\1>/i);
-    if (linkMatch && contentMatch) {
-      const link = linkMatch[1].trim();
-      let rawHtml = contentMatch[2]
-        .replace(/<!\[CDATA\[/g, '')
-        .replace(/\]\]>/g, '')
-        .trim();
-      if (rawHtml.length > 50) {
-        map.set(link, rawHtml);
-      }
-    }
+    const descMatch = entry.match(/<(summary|description)[^>]*>([\s\S]*?)<\/\1>/i);
+
+    if (!titleMatch || !linkMatch) continue;
+
+    const title = decodeHtml(titleMatch[1]).replace(/<[^>]+>/g, '');
+    const link = decodeHtml(linkMatch[1]);
+    const publishedOn = dateMatch ? new Date(decodeHtml(dateMatch[2])).toISOString() : new Date().toISOString();
+
+    let rawContent = contentMatch ? decodeHtml(contentMatch[2]) : (descMatch ? decodeHtml(descMatch[2]) : '');
+    // 修复博客中的相对路径图片（如 ../../../images/xxx.png）
+    rawContent = rawContent.replace(/src=["'](?:\.\.\/)+([^"']+)["']/gi, `src="${siteOrigin}/$1"`);
+    rawContent = rawContent.replace(/src=["']\/([^"']+)["']/gi, `src="${siteOrigin}/$1"`);
+
+    const plainDesc = rawContent.replace(/<[^>]+>/g, '').slice(0, 140) + '...';
+
+    articles.push({
+      title,
+      link,
+      publishedOn,
+      description: plainDesc,
+      content: rawContent,
+      sourceTitle
+    });
   }
-  return map;
+  return articles;
 }
 
 async function run() {
-  const cachePath = './public/cache.json';
-  if (!fs.existsSync(cachePath)) return;
+  // 直接从 osmosfeed.yaml 读取所有配置的订阅源
+  const yamlText = fs.readFileSync('./osmosfeed.yaml', 'utf8');
+  const feedUrls = [];
+  for (const line of yamlText.split('\n')) {
+    const match = line.trim().match(/^-\s*href:\s*(.+)$/);
+    if (match) feedUrls.push(match[1].trim());
+  }
 
-  const cache = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-  const allArticles = [];
-
-  for (const source of cache.sources || []) {
+  let allArticles = [];
+  for (const url of feedUrls) {
     try {
-      const xml = await fetchText(source.feedUrl);
-      const fullMap = parseFullContent(xml);
-      for (const article of source.articles || []) {
-        if (fullMap.has(article.link)) {
-          article.content = fullMap.get(article.link);
-        }
-        allArticles.push({ ...article, sourceTitle: source.title });
-      }
+      console.log('正在抓取:', url);
+      const xml = await fetchText(url);
+      const items = parseFeed(xml, url);
+      console.log(`成功获取 ${items.length} 篇: ${items[0]?.sourceTitle || url}`);
+      allArticles = allArticles.concat(items);
     } catch (err) {
-      console.error(`抓取失败 ${source.title}:`, err.message);
-      for (const article of source.articles || []) {
-        allArticles.push({ ...article, sourceTitle: source.title });
-      }
+      console.error('抓取失败:', url, err.message);
     }
   }
 
   // 按发布时间倒序排列
   allArticles.sort((a, b) => new Date(b.publishedOn) - new Date(a.publishedOn));
-  fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2));
 
-  // 生成包含完整正文的 Feedly 风格网页
+  if (!fs.existsSync('./public')) fs.mkdirSync('./public');
   const sourcesList = [...new Set(allArticles.map(a => a.sourceTitle))];
+
   const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RSS 全文阅读器</title>
+  <title>我的 RSS 阅读器</title>
   <style>
     :root { --primary: #2bb24c; --border: #e1e4e8; --bg-sub: #f6f8fa; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 840px; margin: 0 auto; padding: 24px 16px 64px; color: #24292f; line-height: 1.75; }
@@ -112,10 +144,10 @@ async function run() {
           <summary>
             <div class="meta"><strong>${a.sourceTitle}</strong> · ${new Date(a.publishedOn).toLocaleDateString('zh-CN')}</div>
             <h2 class="title">${a.title}</h2>
-            <p class="desc">${a.description || ''}</p>
+            <p class="desc">${a.description}</p>
           </summary>
           <div class="content">
-            ${a.content || `<p>${a.description || ''}</p>`}
+            ${a.content}
             <div class="actions">
               <span onclick="this.closest('details').removeAttribute('open')">↑ 收起全文</span>
               <a href="${a.link}" target="_blank" rel="noopener">↗ 访问原始网页</a>
@@ -138,7 +170,7 @@ async function run() {
 </html>`;
 
   fs.writeFileSync('./public/index.html', html);
-  console.log('全文网页生成完毕！');
+  console.log('全部源解析并生成网页完成！');
 }
 
 run();
