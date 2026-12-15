@@ -1,278 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <title>osmos::feed</title>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="alternate" type="application/rss+xml" title="osmos::feed" href="feed.atom" />
-    <link href="index.css?v1.14.4" rel="stylesheet" />
-    <style>
-  :root {
-    --base00: #ffffff;
-    --base01: #f6f8fa;
-    --base02: #e1e4e8;
-    --base03: #6a737d;
-    --base04: #444d56;
-    --base05: #24292e;
-    --base08: #2bb24c;
-    --base0D: #2bb24c;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
-    line-height: 1.6 !important;
-  }
-
-  #feed-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 16px 0 24px 0;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #eaecef;
-  }
-
-  .feed-pill {
-    padding: 4px 12px;
-    border-radius: 16px;
-    font-size: 13px;
-    background-color: #f6f8fa;
-    color: #444d56;
-    border: 1px solid #e1e4e8;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .feed-pill:hover {
-    background-color: #ebedef;
-  }
-
-  .feed-pill.active {
-    background-color: #2bb24c;
-    color: #ffffff;
-    border-color: #2bb24c;
-    font-weight: 500;
-  }
-</style>
-
-<script>
-  window.addEventListener("DOMContentLoaded", () => {
-    // 1. 拦截所有外部文章标题的点击，改为触发 osmosfeed 自带的站内全文弹窗
-    document.body.addEventListener("click", (e) => {
-      const link = e.target.closest("a[href^='http']");
-      // 排除弹窗内部的正文链接，只拦截列表里的文章标题链接
-      if (link && !link.closest("dialog")) {
-        const card = link.closest("article, li, .article-item");
-        if (card) {
-          // 查找该文章卡片内负责触发站内阅读的按钮或摘要区域
-          const readerTrigger = card.querySelector("button, [data-action='read'], summary, p");
-          if (readerTrigger) {
-            e.preventDefault(); // 阻止跳转原网站
-            readerTrigger.click(); // 触发站内弹窗阅读
-          }
-        }
-      }
-    });
-
-    // 2. 生成顶部订阅源筛选胶囊栏
-    const items = Array.from(document.querySelectorAll("li, article, .article-item")).filter(el => {
-      return el.querySelector("a[href^='http']") && el.innerText.trim().length > 15;
-    });
-
-    if (items.length === 0) return;
-
-    const sourceMap = new Map();
-    items.forEach(item => {
-      const link = item.querySelector("a[href^='http']");
-      let host = "其他";
-      try {
-        host = new URL(link.href).hostname.replace(/^www\./, "");
-      } catch (e) {}
-      item.dataset.sourceHost = host;
-      sourceMap.set(host, (sourceMap.get(host) || 0) + 1);
-    });
-
-    const bar = document.createElement("div");
-    bar.id = "feed-filter-bar";
-
-    const createPill = (text, count, hostKey, isActive = false) => {
-      const btn = document.createElement("button");
-      btn.className = "feed-pill" + (isActive ? " active" : "");
-      btn.textContent = `${text} (${count})`;
-      btn.onclick = () => {
-        document.querySelectorAll(".feed-pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        items.forEach(item => {
-          item.style.display = (hostKey === "ALL" || item.dataset.sourceHost === hostKey) ? "" : "none";
-        });
-      };
-      return btn;
-    };
-
-    bar.appendChild(createPill("全部文章", items.length, "ALL", true));
-    sourceMap.forEach((count, host) => {
-      bar.appendChild(createPill(host, count, host));
-    });
-
-    const container = items[0].parentElement;
-    if (container) {
-      container.parentElement.insertBefore(bar, container);
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>osmos::feed</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #24292f;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      line-height: 1.7;
     }
-  });
-</script>
+    header {
+      border-bottom: 2px solid #2bb24c;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #1b1f23;
+    }
+    .article-card {
+      border-bottom: 1px solid #eaecef;
+      padding: 16px 0;
+    }
+    /* 使用原生 details/summary 实现点击标题原地展开全文 */
+    details summary {
+      list-style: none;
+      cursor: pointer;
+      outline: none;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    .article-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #24292f;
+      margin: 0 0 6px 0;
+      transition: color 0.15s;
+    }
+    details summary:hover .article-title,
+    details[open] .article-title {
+      color: #2bb24c;
+    }
+    .article-meta {
+      font-size: 13px;
+      color: #6a737d;
+      margin-bottom: 8px;
+    }
+    .article-summary {
+      font-size: 14px;
+      color: #57606a;
+      margin: 0;
+    }
+    /* 展开后的完整正文样式 */
+    .article-full-content {
+      margin-top: 16px;
+      padding: 20px;
+      background-color: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid #eaecef;
+      overflow-x: auto;
+    }
+    .article-full-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .origin-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #2bb24c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>osmos::feed</h1>
+    <span style="font-size:13px;color:#6a737d;">点击标题即可原地展开全文</span>
+  </header>
 
-  </head>
-
-  <body>
-    <!-- %after-body-begin.html% -->
-      <section class="daily-content js-toggle-accordions-scope">
-        <h2 class="daily-heading">
-          <button
-            class="daily-heading-toggle"
-            data-action="toggle-accordions"
-            title="Click to toggle the day, Ctrl + click to toggle all."
-          >
-            <time class="daily-heading-toggle__weekday js-offset-weekday" data-offset-date=2026-12-10 datetime="2026-12-10T23:55:00.000Z">2026-12-10</time>
-            <time class="daily-heading-toggle__date js-offset-date" data-offset-date=2026-12-10 datetime="2026-12-10T23:55:00.000Z"></time>
-          </button>
-        </h2>
-        <ul class="sources card">
-            <li class="card__section">
-              <section class="js-toggle-accordions-scope">
-                <h3 class="source-heading">
-                  <button
-                    class="source-heading__name"
-                    data-action="toggle-accordions"
-                    title="Click to toggle the source, Ctrl + click to toggle all."
-                  >阮一峰的网络日志</button>
-                  <a class="source-heading__link" href="http://www.ruanyifeng.com/blog/">Open</a>
-                </h3>
-                <section class="articles-per-source">
-                    <article>
-                      <details
-                        class="article-expander"
-                        data-action="toggle-native-accordion"
-                        data-accordion-key="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html"
-                        open
-                      >
-                        <summary class="article-expander__title">科技爱好者周刊（第 423 期）：密码学发生了什么事</summary>
-                        <a class="article-summary-link article-summary-box-outer" href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html">
-                          <div class="article-summary-box-inner media-object">
-                            <span class="media-object__text">
-                              <span>这里记录每周值得分享的科技内容，周五发布。...</span>
-                            </span>
-                          </div>
-                        </a>
-                      </details>
-                    </article>
-                </section>
-              </section>
-            </li>
-        </ul>
-      </section>
-      <section class="daily-content js-toggle-accordions-scope">
-        <h2 class="daily-heading">
-          <button
-            class="daily-heading-toggle"
-            data-action="toggle-accordions"
-            title="Click to toggle the day, Ctrl + click to toggle all."
-          >
-            <time class="daily-heading-toggle__weekday js-offset-weekday" data-offset-date=2026-12-04 datetime="2026-12-04T00:08:05.000Z">2026-12-04</time>
-            <time class="daily-heading-toggle__date js-offset-date" data-offset-date=2026-12-04 datetime="2026-12-04T00:08:05.000Z"></time>
-          </button>
-        </h2>
-        <ul class="sources card">
-            <li class="card__section">
-              <section class="js-toggle-accordions-scope">
-                <h3 class="source-heading">
-                  <button
-                    class="source-heading__name"
-                    data-action="toggle-accordions"
-                    title="Click to toggle the source, Ctrl + click to toggle all."
-                  >阮一峰的网络日志</button>
-                  <a class="source-heading__link" href="http://www.ruanyifeng.com/blog/">Open</a>
-                </h3>
-                <section class="articles-per-source">
-                    <article>
-                      <details
-                        class="article-expander"
-                        data-action="toggle-native-accordion"
-                        data-accordion-key="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html"
-                        open
-                      >
-                        <summary class="article-expander__title">科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI</summary>
-                        <a class="article-summary-link article-summary-box-outer" href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html">
-                          <div class="article-summary-box-inner media-object">
-                            <span class="media-object__text">
-                              <span>这里记录每周值得分享的科技内容，周五发布。...</span>
-                            </span>
-                          </div>
-                        </a>
-                      </details>
-                    </article>
-                </section>
-              </section>
-            </li>
-        </ul>
-      </section>
-      <section class="daily-content js-toggle-accordions-scope">
-        <h2 class="daily-heading">
-          <button
-            class="daily-heading-toggle"
-            data-action="toggle-accordions"
-            title="Click to toggle the day, Ctrl + click to toggle all."
-          >
-            <time class="daily-heading-toggle__weekday js-offset-weekday" data-offset-date=2026-11-27 datetime="2026-11-27T00:10:30.000Z">2026-11-27</time>
-            <time class="daily-heading-toggle__date js-offset-date" data-offset-date=2026-11-27 datetime="2026-11-27T00:10:30.000Z"></time>
-          </button>
-        </h2>
-        <ul class="sources card">
-            <li class="card__section">
-              <section class="js-toggle-accordions-scope">
-                <h3 class="source-heading">
-                  <button
-                    class="source-heading__name"
-                    data-action="toggle-accordions"
-                    title="Click to toggle the source, Ctrl + click to toggle all."
-                  >阮一峰的网络日志</button>
-                  <a class="source-heading__link" href="http://www.ruanyifeng.com/blog/">Open</a>
-                </h3>
-                <section class="articles-per-source">
-                    <article>
-                      <details
-                        class="article-expander"
-                        data-action="toggle-native-accordion"
-                        data-accordion-key="http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html"
-                        open
-                      >
-                        <summary class="article-expander__title">科技爱好者周刊（第 421 期）：AI 的疯狂造富</summary>
-                        <a class="article-summary-link article-summary-box-outer" href="http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html">
-                          <div class="article-summary-box-inner media-object">
-                            <span class="media-object__text">
-                              <span>这里记录每周值得分享的科技内容，周五发布。...</span>
-                            </span>
-                          </div>
-                        </a>
-                      </details>
-                    </article>
-                </section>
-              </section>
-            </li>
-        </ul>
-      </section>
-
-    <footer>
-      <a class="footer-link" href="https://github.com/robinmo/myfeedly/actions/runs/49256103308">
-        <time id="build-timestamp" datetime="2026-12-14T09:38:14.896Z">2026-12-14T09:38:14.896Z</time>
-      </a>
-      <a class="footer-link" href="https://github.com/osmoscraft/osmosfeed">osmosfeed 1.15.1</a>
-    </footer>
-    <script src="index.js?v1.14.4"></script>
-    <!-- %before-body-end.html% -->
-  </body>
-
+  <main>
+        <article class="article-card">
+          <details>
+            <summary>
+              <div class="article-meta">
+                <span>阮一峰的网络日志</span> · <time>2026-12-10T23:55:00.000Z</time>
+              </div>
+              <h2 class="article-title">科技爱好者周刊（第 423 期）：密码学发生了什么事</h2>
+                <p class="article-summary">这里记录每周值得分享的科技内容，周五发布。...</p>
+            </summary>
+            
+            <div class="article-full-content">
+                <p>这里记录每周值得分享的科技内容，周五发布。...</p>
+              <hr style="border:none;border-top:1px solid #e1e4e8;margin:16px 0;">
+              <a class="origin-link" href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html" target="_blank" rel="noopener">↗ 跳转到原网页查看</a>
+            </div>
+          </details>
+        </article>
+        <article class="article-card">
+          <details>
+            <summary>
+              <div class="article-meta">
+                <span>阮一峰的网络日志</span> · <time>2026-12-04T00:08:05.000Z</time>
+              </div>
+              <h2 class="article-title">科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI</h2>
+                <p class="article-summary">这里记录每周值得分享的科技内容，周五发布。...</p>
+            </summary>
+            
+            <div class="article-full-content">
+                <p>这里记录每周值得分享的科技内容，周五发布。...</p>
+              <hr style="border:none;border-top:1px solid #e1e4e8;margin:16px 0;">
+              <a class="origin-link" href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html" target="_blank" rel="noopener">↗ 跳转到原网页查看</a>
+            </div>
+          </details>
+        </article>
+        <article class="article-card">
+          <details>
+            <summary>
+              <div class="article-meta">
+                <span>阮一峰的网络日志</span> · <time>2026-11-27T00:10:30.000Z</time>
+              </div>
+              <h2 class="article-title">科技爱好者周刊（第 421 期）：AI 的疯狂造富</h2>
+                <p class="article-summary">这里记录每周值得分享的科技内容，周五发布。...</p>
+            </summary>
+            
+            <div class="article-full-content">
+                <p>这里记录每周值得分享的科技内容，周五发布。...</p>
+              <hr style="border:none;border-top:1px solid #e1e4e8;margin:16px 0;">
+              <a class="origin-link" href="http://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html" target="_blank" rel="noopener">↗ 跳转到原网页查看</a>
+            </div>
+          </details>
+        </article>
+  </main>
+</body>
 </html>
