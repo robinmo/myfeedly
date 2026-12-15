@@ -144,11 +144,11 @@ async function main() {
       </article>
     `).join('')}
   </main>
-  <script>
+    <script>
     const KEY = 'rss_read_urls_v1';
     let readSet = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
     let currentFeed = 'ALL';
-    let onlyUnread = false;
+    let onlyUnread = true; // 默认开启“只看未读”
 
     function save() {
       localStorage.setItem(KEY, JSON.stringify([...readSet]));
@@ -169,7 +169,6 @@ async function main() {
 
     function toggleUnreadOnly() {
       onlyUnread = !onlyUnread;
-      document.getElementById('unread-toggle').classList.toggle('on', onlyUnread);
       renderState();
     }
 
@@ -181,17 +180,55 @@ async function main() {
     }
 
     function renderState() {
-      let unreadCount = 0;
+      let totalAll = 0;
+      let totalUnread = 0;
+      const feedTotalMap = new Map();
+      const feedUnreadMap = new Map();
+
+      document.getElementById('unread-toggle').classList.toggle('on', onlyUnread);
+
       document.querySelectorAll('.post').forEach(el => {
         const isRead = readSet.has(el.dataset.url);
+        const isOpen = el.querySelector('details')?.open;
+        const feed = el.dataset.feed;
+
         el.classList.toggle('is-read', isRead);
-        if (!isRead) unreadCount++;
-        const matchFeed = currentFeed === 'ALL' || el.dataset.feed === currentFeed;
-        const matchUnread = !onlyUnread || !isRead;
+        totalAll++;
+        feedTotalMap.set(feed, (feedTotalMap.get(feed) || 0) + 1);
+
+        if (!isRead) {
+          totalUnread++;
+          feedUnreadMap.set(feed, (feedUnreadMap.get(feed) || 0) + 1);
+        }
+
+        const matchFeed = currentFeed === 'ALL' || feed === currentFeed;
+        const matchUnread = !onlyUnread || !isRead || isOpen;
         el.style.display = (matchFeed && matchUnread) ? '' : 'none';
       });
-      document.getElementById('unread-badge').textContent = unreadCount ? '(' + unreadCount + ' 篇未读)' : '(已全部读完)';
+
+      // 动态更新顶部“全部”和各个订阅源标签上的数字
+      document.querySelectorAll('#tags .tag').forEach(btn => {
+        const onclickStr = btn.getAttribute('onclick') || '';
+        const match = onclickStr.match(/setFeed\('(.*?)',\s*this\)/);
+        if (!match) return;
+        const feedKey = match[1].replace(/\\'/g, "'");
+        if (feedKey === 'ALL') {
+          const count = onlyUnread ? totalUnread : totalAll;
+          btn.textContent = `全部 (${count})`;
+        } else {
+          const count = onlyUnread ? (feedUnreadMap.get(feedKey) || 0) : (feedTotalMap.get(feedKey) || 0);
+          btn.textContent = `${feedKey} (${count})`;
+        }
+      });
+
+      document.getElementById('unread-badge').textContent = totalUnread ? '(' + totalUnread + ' 篇未读)' : '(已全部读完)';
     }
+
+    document.querySelectorAll('details').forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (!d.open) renderState();
+      });
+    });
 
     renderState();
   </script>
